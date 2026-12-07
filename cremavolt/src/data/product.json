@@ -1,0 +1,740 @@
+{
+  "_readme": "ALL editable content lives here. Anything in [BRACKETS] is a placeholder: replace it before going live. Set showConfirmTags to false once every spec has been verified on the sample.",
+  "showSocialProof": false,
+  "showConfirmTags": true,
+  "meta": {
+    "siteUrl": "https://cremavolt.com",
+    "title": "CremaVolt Portable Espresso | Cordless Self-Heating Espresso Maker",
+    "description": "A cordless, rechargeable espresso maker that heats its own water. Works with ground coffee and capsules — at your desk, in the car or outdoors.",
+    "ogImage": "/og-image.jpg",
+    "ogImageAlt": "CremaVolt Portable Espresso, a black cylinder with a copper ring, next to a glass of espresso",
+    "twitterHandle": "",
+    "themeColor": "#0A0908",
+    "locale": "en_US"
+  },
+  "brand": {
+    "name": "CremaVolt",
+    "wordmark": "CREMAVOLT",
+    "productName": "CremaVolt Portable Espresso",
+    "taglines": [
+      "Real espresso. No outlet required.",
+      "Your espresso, unplugged."
+    ]
+  },
+  "pricing": {
+    "currency": "USD",
+    "price": 84.99,
+    "sku": "CV-PE-001",
+    "availability": "InStock",
+    "shippingNote": "Free US shipping"
+  },
+  "announcement": {
+    "enabled": true,
+    "text": "Free US shipping · 30-day returns [PLACEHOLDER: confirm policy]"
+  },
+  "nav": [
+    {
+      "label": "Features",
+      "href": "#features"
+    },
+    {
+      "label": "How it works",
+      "href": "#how-it-works"
+    },
+    {
+      "label": "Specs",
+      "href": "#specs"
+    },
+    {
+      "label": "FAQ",
+      "href": "#faq"
+    }
+  ],
+  "hero": {
+    "eyebrow": "Cordless · Self-heating · Rechargeable",
+    "headline": {
+      "before": "Real ",
+      "accent": "espresso.",
+      "after": " No outlet required."
+    },
+    "subhead": "A cordless espresso maker that heats its own water and brews at your desk, in your car, or out in the wild.",
+    "primaryCta": "Get yours — $84.99",
+    "secondaryCta": {
+      "label": "Watch it brew",
+      "href": "#watch"
+    },
+    "trust": [
+      "Ships from a US warehouse",
+      "30-day returns [PLACEHOLDER]",
+      "Secure checkout"
+    ],
+    "media": {
+      "video": "",
+      "poster": "",
+      "image": "",
+      "imageWidth": 1200,
+      "imageHeight": 1500,
+      "alt": "CremaVolt Portable Espresso — black cylinder with a copper ring, beside a glass of fresh espresso with crema",
+      "placeholderLabel": "[HERO VIDEO 4:5 or 9:16 — ESPRESSO POURING INTO THE CUP, MUTED LOOP, POSTER REQUIRED · 1080×1350 / 1080×1920]"
+    },
+    "callouts": [
+      {
+        "value": 20,
+        "unit": "BAR",
+        "label": "Extraction",
+        "confirm": true
+      },
+      {
+        "value": 7500,
+        "unit": "mAh",
+        "label": "Battery",
+        "confirm": true,
+        "battery": true
+      },
+      {
+        "value": 176,
+        "unit": "°F",
+        "label": "Heats to 80 °C",
+        "confirm": true
+      }
+    ]
+  },
+  "proof": {
+    "_note": "[PRESS / CREATOR LOGOS — ONLY IF REAL]. Leave the array empty to hide the strip.",
+    "label": "As seen on",
+    "logos": []
+  },
+  "problem": {
+    "eyebrow": "The problem",
+    "heading": "Great coffee shouldn't depend on a countertop machine.",
+    "body": "Most espresso is tied to a kitchen and a wall socket. CremaVolt carries its own heat and its own power, so the shot comes to you.",
+    "points": [
+      {
+        "icon": "heat",
+        "title": "Heats its own water",
+        "body": "Pour in cold water. The built-in heater takes it from there."
+      },
+      {
+        "icon": "capsule",
+        "title": "Works with grounds or capsules",
+        "body": "Your favorite ground coffee, NS or DG capsules."
+      },
+      {
+        "icon": "plug",
+        "title": "Charges by USB or in the car",
+        "body": "Top up from a laptop, a power bank or a 12 V outlet."
+      }
+    ]
+  },
+  "benefits": {
+    "eyebrow": "Features",
+    "heading": "Everything a shot needs. Nothing it doesn't.",
+    "items": [
+      {
+        "icon": "heat",
+        "title": "Self-heating",
+        "body": "Add cold water — the built-in heater does the rest.",
+        "confirm": false
+      },
+      {
+        "icon": "gauge",
+        "title": "20-bar extraction",
+        "body": "Pressure for a rich shot with crema.",
+        "stat": {
+          "value": 20,
+          "unit": "bar"
+        },
+        "confirm": true
+      },
+      {
+        "icon": "battery",
+        "title": "Rechargeable battery",
+        "body": "7500 mAh — about 4 hot shots per charge.",
+        "stat": {
+          "value": 7500,
+          "unit": "mAh"
+        },
+        "confirm": true
+      },
+      {
+        "icon": "capsule",
+        "title": "Grounds or capsules",
+        "body": "Ground coffee, NS and DG capsules.",
+        "confirm": false
+      },
+      {
+        "icon": "car",
+        "title": "Charge anywhere",
+        "body": "USB cable and 12 V car charger included.",
+        "confirm": true
+      },
+      {
+        "icon": "shield",
+        "title": "Dry-burn protection",
+        "body": "Shuts the heater off if there's no water inside.",
+        "confirm": true
+      }
+    ],
+    "video": {
+      "src": "",
+      "poster": "",
+      "alt": "Close-up of espresso pouring into a glass as crema forms",
+      "caption": "Crema, on the go.",
+      "placeholderLabel": "[VIDEO LOOP — CLOSE-UP ESPRESSO POURING, CREMA FORMING · 6–10 s · 1:1 or 4:5 · 1080×1350]"
+    }
+  },
+  "howItWorks": {
+    "eyebrow": "How it works",
+    "heading": "Three steps. One button.",
+    "steps": [
+      {
+        "num": "01",
+        "title": "Fill",
+        "body": "Add water and your coffee — grounds or capsule."
+      },
+      {
+        "num": "02",
+        "title": "Heat",
+        "body": "Press the power button to heat."
+      },
+      {
+        "num": "03",
+        "title": "Brew",
+        "body": "Brew and enjoy — [BREW TIME FROM COLD WATER: CONFIRM]."
+      }
+    ],
+    "media": {
+      "src": "",
+      "type": "video",
+      "poster": "",
+      "alt": "Three-step sequence: filling the water tank, pressing the power button, espresso pouring",
+      "placeholderLabel": "[IMAGE/VIDEO — 3-STEP SEQUENCE · 4:5 · 1080×1350]"
+    }
+  },
+  "anatomy": {
+    "eyebrow": "Anatomy",
+    "heading": "Engineered for the road.",
+    "sub": "One sealed cylinder. Every part has one job.",
+    "media": {
+      "src": "",
+      "alt": "Three-quarter view of the CremaVolt with labeled parts",
+      "placeholderLabel": "[PRODUCT IMAGE — EXPLODED OR 3/4 VIEW ON DARK BACKGROUND · 1:1 · 1600×1600]"
+    },
+    "callouts": [
+      {
+        "id": "cup",
+        "label": "Cup",
+        "detail": "Matte black base, clear upper half. Doubles as the lid.",
+        "x": 50,
+        "y": 17,
+        "side": "left"
+      },
+      {
+        "id": "chamber",
+        "label": "Water chamber",
+        "detail": "60 ml tank [CONFIRM], heated in place.",
+        "x": 50,
+        "y": 42,
+        "side": "left"
+      },
+      {
+        "id": "ring",
+        "label": "Copper ring",
+        "detail": "Twist point between the brew head and the body.",
+        "x": 41,
+        "y": 58,
+        "side": "left"
+      },
+      {
+        "id": "basket",
+        "label": "Grounds / capsule basket",
+        "detail": "Swap between ground coffee and NS or DG capsules.",
+        "x": 59,
+        "y": 31,
+        "side": "right"
+      },
+      {
+        "id": "button",
+        "label": "Power button",
+        "detail": "One touch to heat, one touch to brew.",
+        "x": 50,
+        "y": 71.5,
+        "side": "right"
+      },
+      {
+        "id": "port",
+        "label": "Charging port",
+        "detail": "USB charging; 12 V car charger included [CONFIRM].",
+        "x": 50,
+        "y": 87,
+        "side": "right"
+      }
+    ],
+    "_coords": "x/y are percentages of the product image box (0–100). Adjust them if you swap in a real photo."
+  },
+  "useCases": {
+    "eyebrow": "Where it goes",
+    "heading": "Wherever the day takes you.",
+    "items": [
+      {
+        "title": "At your desk",
+        "caption": "A real shot between calls, no office kitchen required.",
+        "media": {
+          "src": "",
+          "alt": "CremaVolt on a desk beside a laptop",
+          "placeholderLabel": "[LIFESTYLE — DESK · 4:5 · 1080×1350]"
+        }
+      },
+      {
+        "title": "In the car",
+        "caption": "Charges from the 12 V outlet. Brew at the rest stop.",
+        "media": {
+          "src": "",
+          "alt": "CremaVolt in a car cup holder",
+          "placeholderLabel": "[LIFESTYLE — CAR · 4:5 · 1080×1350]"
+        }
+      },
+      {
+        "title": "Hotel room",
+        "caption": "Skip the pod machine in the room. Bring your own.",
+        "media": {
+          "src": "",
+          "alt": "CremaVolt on a hotel nightstand",
+          "placeholderLabel": "[LIFESTYLE — HOTEL · 4:5 · 1080×1350]"
+        }
+      },
+      {
+        "title": "Camping & road trips",
+        "caption": "Sunrise espresso, miles from an outlet.",
+        "media": {
+          "src": "",
+          "alt": "CremaVolt on a camping table at sunrise",
+          "placeholderLabel": "[LIFESTYLE — CAMPING · 4:5 · 1080×1350]"
+        }
+      }
+    ]
+  },
+  "specs": {
+    "eyebrow": "Specs",
+    "heading": "The details.",
+    "note": "Specifications are supplier figures pending verification on our own sample.",
+    "rows": [
+      {
+        "label": "Pressure",
+        "value": "20 bar",
+        "confirm": true
+      },
+      {
+        "label": "Battery",
+        "value": "7500 mAh rechargeable",
+        "confirm": true
+      },
+      {
+        "label": "Shots per charge",
+        "value": "About 4 hot shots",
+        "confirm": true
+      },
+      {
+        "label": "Heater power",
+        "value": "72 W",
+        "confirm": true
+      },
+      {
+        "label": "Water tank",
+        "value": "60 ml",
+        "confirm": true
+      },
+      {
+        "label": "Heating temperature",
+        "value": "80 °C / 176 °F",
+        "confirm": true
+      },
+      {
+        "label": "Charging time",
+        "value": "3–5 h",
+        "confirm": true
+      },
+      {
+        "label": "Charging options",
+        "value": "USB cable · 12 V car charger",
+        "confirm": true
+      },
+      {
+        "label": "Use while charging",
+        "value": "[YES/NO]",
+        "confirm": true
+      },
+      {
+        "label": "Compatibility",
+        "value": "Ground coffee · NS capsules · DG capsules",
+        "confirm": false
+      },
+      {
+        "label": "Dimensions",
+        "value": "2.95 × 2.95 × 9.65 in",
+        "confirm": true
+      },
+      {
+        "label": "Weight",
+        "value": "1.58 lb",
+        "confirm": true
+      },
+      {
+        "label": "Materials",
+        "value": "ABS · 304 stainless steel · silicone",
+        "confirm": true
+      },
+      {
+        "label": "Safety",
+        "value": "Dry-burn protection",
+        "confirm": true
+      },
+      {
+        "label": "In the box",
+        "value": "[LIST — e.g. machine, cup, USB cable, 12 V car charger, capsule adapters]",
+        "confirm": true
+      }
+    ]
+  },
+  "compatibility": {
+    "eyebrow": "Compatibility",
+    "heading": "Bring the coffee you already love.",
+    "cards": [
+      {
+        "icon": "grounds",
+        "title": "Ground coffee",
+        "body": "Fill the basket with your favorite fine-ground espresso. Tamp lightly and brew."
+      },
+      {
+        "icon": "capsule",
+        "title": "Capsules (NS / DG)",
+        "body": "Nespresso® Original-style (NS) and DG capsules with the included adapters [LIST ADAPTERS]."
+      }
+    ],
+    "smallPrint": "Coffee and capsules not included. Nespresso® is a trademark of its owner. CremaVolt is not affiliated with or endorsed by Nespresso."
+  },
+  "comparison": {
+    "eyebrow": "Compare",
+    "heading": "How it stacks up.",
+    "columns": [
+      "CremaVolt",
+      "Manual portable espresso maker",
+      "Countertop espresso machine"
+    ],
+    "rows": [
+      {
+        "label": "Cordless",
+        "values": [
+          "yes",
+          "yes",
+          "no"
+        ]
+      },
+      {
+        "label": "Heats its own water",
+        "values": [
+          "yes",
+          "no",
+          "yes"
+        ]
+      },
+      {
+        "label": "Pressure extraction",
+        "values": [
+          "yes",
+          "yes",
+          "yes"
+        ]
+      },
+      {
+        "label": "Grounds + capsules",
+        "values": [
+          "yes",
+          "Varies",
+          "Varies"
+        ]
+      },
+      {
+        "label": "Size / portability",
+        "values": [
+          "Bag-sized",
+          "Bag-sized",
+          "Countertop"
+        ]
+      },
+      {
+        "label": "Price",
+        "values": [
+          "$84.99",
+          "Varies",
+          "Varies"
+        ]
+      }
+    ],
+    "note": "Generic product categories. Features vary by model."
+  },
+  "offers": [
+    {
+      "id": "single",
+      "qty": 1,
+      "title": "1 CremaVolt",
+      "subtitle": "Just for you",
+      "price": 84.99,
+      "priceIsPlaceholder": false,
+      "badge": "",
+      "recommended": false,
+      "checkoutUrl": "",
+      "shopifyVariantId": ""
+    },
+    {
+      "id": "duo",
+      "qty": 2,
+      "title": "2 CremaVolts",
+      "subtitle": "One for the desk, one for the car",
+      "price": 149.99,
+      "priceIsPlaceholder": true,
+      "badge": "One for the desk, one for the car",
+      "recommended": true,
+      "checkoutUrl": "",
+      "shopifyVariantId": ""
+    }
+  ],
+  "bundle": {
+    "eyebrow": "Order",
+    "heading": "Choose your setup.",
+    "cta": "Add to cart",
+    "perks": [
+      "Free US shipping",
+      "30-day returns [PLACEHOLDER]",
+      "Secure checkout"
+    ]
+  },
+  "addOn": {
+    "enabled": false,
+    "id": "addon",
+    "title": "[ADD-ON PLACEHOLDER — e.g. travel case]",
+    "subtitle": "[ONE-LINE DESCRIPTION]",
+    "price": 14.99,
+    "checkoutUrl": "",
+    "shopifyVariantId": ""
+  },
+  "socialProof": {
+    "eyebrow": "Reviews",
+    "heading": "From the first cups.",
+    "rating": "[STAR RATING — only once real reviews exist]",
+    "testimonials": [
+      {
+        "quote": "[TESTIMONIAL 1 — quote]",
+        "name": "[FIRST NAME]",
+        "city": "[CITY]"
+      },
+      {
+        "quote": "[TESTIMONIAL 2 — quote]",
+        "name": "[FIRST NAME]",
+        "city": "[CITY]"
+      },
+      {
+        "quote": "[TESTIMONIAL 3 — quote]",
+        "name": "[FIRST NAME]",
+        "city": "[CITY]"
+      }
+    ],
+    "ugc": [
+      {
+        "src": "",
+        "poster": "",
+        "alt": "Customer video 1",
+        "placeholderLabel": "[UGC VIDEO 1 · 9:16 · 1080×1920]"
+      },
+      {
+        "src": "",
+        "poster": "",
+        "alt": "Customer video 2",
+        "placeholderLabel": "[UGC VIDEO 2 · 9:16 · 1080×1920]"
+      },
+      {
+        "src": "",
+        "poster": "",
+        "alt": "Customer video 3",
+        "placeholderLabel": "[UGC VIDEO 3 · 9:16 · 1080×1920]"
+      }
+    ]
+  },
+  "guarantee": {
+    "eyebrow": "Peace of mind",
+    "heading": "Shipping, returns, checkout.",
+    "cards": [
+      {
+        "icon": "truck",
+        "title": "Ships from a US warehouse",
+        "body": "[SHIPS FROM A US WAREHOUSE · DELIVERY IN X–Y DAYS]"
+      },
+      {
+        "icon": "return",
+        "title": "30-day returns",
+        "body": "[PLACEHOLDER — return window, condition and who pays return shipping]"
+      },
+      {
+        "icon": "lock",
+        "title": "Secure checkout",
+        "body": "Encrypted checkout with the payment methods you already use.",
+        "payments": true
+      }
+    ]
+  },
+  "payments": [
+    "Visa",
+    "Mastercard",
+    "Amex",
+    "PayPal",
+    "Apple Pay",
+    "Google Pay"
+  ],
+  "faq": {
+    "eyebrow": "FAQ",
+    "heading": "Questions, answered.",
+    "items": [
+      {
+        "q": "Does it heat cold water?",
+        "a": "Yes. CremaVolt is self-heating: pour in cold water and the built-in heater warms it before brewing."
+      },
+      {
+        "q": "How many shots per charge?",
+        "a": "[ABOUT 4 HOT SHOTS — CONFIRM]"
+      },
+      {
+        "q": "How long does it take to brew?",
+        "a": "[BREW TIME FROM COLD WATER — CONFIRM]"
+      },
+      {
+        "q": "Which coffee can I use?",
+        "a": "Ground coffee, Nespresso® Original-style (NS) capsules and DG capsules. Coffee and capsules are not included."
+      },
+      {
+        "q": "Can I use it while charging?",
+        "a": "[YES/NO — CONFIRM]"
+      },
+      {
+        "q": "How do I charge it?",
+        "a": "With the included USB cable from a wall adapter, laptop or power bank. A 12 V car charger is also included [CONFIRM]. A full charge takes about 3–5 hours [CONFIRM]."
+      },
+      {
+        "q": "How do I clean it?",
+        "a": "Disassemble the brew parts and rinse them under warm water. Wipe the main unit with a damp cloth. Do not submerge the main unit in water."
+      },
+      {
+        "q": "Is it allowed on planes?",
+        "a": "[CONFIRM BATTERY RULES BEFORE ANSWERING — placeholder]"
+      },
+      {
+        "q": "How long does shipping take?",
+        "a": "[SHIPS FROM A US WAREHOUSE · DELIVERY IN X–Y DAYS]. Shipping is free within the US."
+      },
+      {
+        "q": "What is your return policy?",
+        "a": "[PLACEHOLDER — 30-day returns: confirm window, condition and process]"
+      },
+      {
+        "q": "California Prop 65 notice",
+        "a": "[PLACEHOLDER — add the Prop 65 warning here if applicable to this product]"
+      }
+    ]
+  },
+  "finalCta": {
+    "heading": "Unplug your espresso.",
+    "sub": "Cordless. Self-heating. Ready when you are.",
+    "cta": "Get yours — $84.99"
+  },
+  "stickyBar": {
+    "label": "CremaVolt Portable Espresso",
+    "cta": "Add to cart"
+  },
+  "cart": {
+    "title": "Your cart",
+    "empty": "Your cart is empty.",
+    "shippingLabel": "Shipping",
+    "shippingValue": "Free",
+    "checkoutLabel": "Checkout",
+    "note": "Taxes calculated at checkout."
+  },
+  "checkout": {
+    "_note": "CHECKOUT: connect Shopify Buy Button / Shopify Storefront API checkout URL, or Stripe Payment Link. Priority: (1) shopifyDomain + every line has a shopifyVariantId → Shopify cart permalink; (2) a single line whose offer has its own checkoutUrl (e.g. one Stripe Payment Link per offer); (3) the url below.",
+    "url": "[CHECKOUT_URL_PLACEHOLDER]",
+    "shopifyDomain": ""
+  },
+  "tracking": {
+    "_note": "IDs left as placeholders are ignored, nothing loads. Use EITHER GTM (then configure GA4/Ads tags inside GTM) OR direct gtag (GA4 + Ads IDs) to avoid double counting.",
+    "loadStrategy": "interaction",
+    "fallbackDelayMs": 3500,
+    "googleAdsId": "[GOOGLE_ADS_ID — AW-XXXXXXXXX]",
+    "conversionLabel": "[CONVERSION_LABEL]",
+    "ga4Id": "[G-XXXXXXXXXX]",
+    "gtmId": "[GTM-XXXXXXX]",
+    "metaPixelId": "[META_PIXEL_ID]"
+  },
+  "footer": {
+    "tagline": "Your espresso, unplugged.",
+    "links": [
+      {
+        "label": "Shipping",
+        "href": "/shipping"
+      },
+      {
+        "label": "Returns",
+        "href": "/returns"
+      },
+      {
+        "label": "Privacy Policy",
+        "href": "/privacy-policy"
+      },
+      {
+        "label": "Terms of Service",
+        "href": "/terms-of-service"
+      },
+      {
+        "label": "Contact",
+        "href": "/contact"
+      }
+    ],
+    "contactEmail": "[CONTACT EMAIL PLACEHOLDER]",
+    "disclaimer": "Nespresso® is a trademark of its owner. CremaVolt is not affiliated with or endorsed by Nespresso.",
+    "copyright": "© 2026 CremaVolt. All rights reserved."
+  },
+  "policies": {
+    "shipping": {
+      "title": "Shipping",
+      "updated": "[DATE]",
+      "body": [
+        "[SHIPPING POLICY PLACEHOLDER — origin warehouse, processing time, delivery window X–Y business days, carriers, tracking, US-only coverage.]"
+      ]
+    },
+    "returns": {
+      "title": "Returns",
+      "updated": "[DATE]",
+      "body": [
+        "[RETURN POLICY PLACEHOLDER — 30-day window, item condition, how to start a return, who pays return shipping, refund timing.]"
+      ]
+    },
+    "privacy-policy": {
+      "title": "Privacy Policy",
+      "updated": "[DATE]",
+      "body": [
+        "[PRIVACY POLICY PLACEHOLDER — data collected, cookies and analytics (Google Ads, GA4, GTM, Meta), how to opt out, CCPA/CPRA rights for California residents, contact.]"
+      ]
+    },
+    "terms-of-service": {
+      "title": "Terms of Service",
+      "updated": "[DATE]",
+      "body": [
+        "[TERMS OF SERVICE PLACEHOLDER — seller identity, pricing, payment, warranty, limitation of liability, governing law.]"
+      ]
+    },
+    "contact": {
+      "title": "Contact",
+      "updated": "",
+      "body": [
+        "Questions about your order or the product? Email us at [CONTACT EMAIL PLACEHOLDER]. We reply within [X] business days."
+      ]
+    }
+  }
+}

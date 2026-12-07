@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <!--SEO-->
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+
+    <!-- Fonts: preconnect + preload stylesheet, font-display: swap.
+         Space Grotesk (display) · Inter (body) · JetBrains Mono (data) · Instrument Serif italic (one accent word). -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="preload"
+      as="style"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600&family=Instrument+Serif:ital@1&display=swap"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600&family=Instrument+Serif:ital@1&display=swap"
+      media="print"
+      onload="this.media='all'"
+    />
+    <noscript>
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600&family=Instrument+Serif:ital@1&display=swap" />
+    </noscript>
+
+    <!-- HERO MEDIA PRELOAD: once you have a real poster/image, uncomment and point to it so it never blocks LCP.
+    <link rel="preload" as="image" href="/media/hero-poster.avif" type="image/avif" fetchpriority="high" />
+    -->
+
+    <!-- TRACKING: Google tag (gtag.js), GA4 and GTM are loaded asynchronously by src/lib/tracking.js
+         after the first user interaction (or a short fallback delay). IDs live in src/data/product.json → tracking.
+         CONSENT: if you serve regions that require consent, set Google Consent Mode defaults in tracking.js
+         (see the CONSENT comment there) and wire a CMP before enabling ad_storage. -->
+
+    <!-- CHECKOUT: connect Shopify Buy Button / Shopify Storefront API checkout URL, or Stripe Payment Link.
+         Configured in src/data/product.json → checkout; logic in src/lib/cart.jsx (checkoutUrlFor). -->
+  </head>
+  <body class="bg-base text-fg antialiased">
+    <a href="#main" class="skip-link">Skip to content</a>
+    <div id="root"></div>
+    <noscript>
+      <p style="padding:24px;font-family:sans-serif;color:#F6F1EB">
+        CremaVolt Portable Espresso — cordless, self-heating espresso maker. $84.99, free US shipping. Please enable JavaScript to order.
+      </p>
+    </noscript>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
