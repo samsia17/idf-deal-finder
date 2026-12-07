@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <radialGradient id="g" cx="0.72" cy="0.55" r="0.5"><stop offset="0" stop-color="#C8FF3D" stop-opacity="0.28"/><stop offset="1" stop-color="#C8FF3D" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="#07080A"/>
+  <rect width="1200" height="630" fill="url(#g)"/>
+  <ellipse cx="860" cy="340" rx="300" ry="110" fill="none" stroke="#ffffff" stroke-opacity="0.12"/>
+  <ellipse cx="860" cy="340" rx="230" ry="82" fill="none" stroke="#C8FF3D" stroke-opacity="0.4" stroke-dasharray="3 9"/>
+  <rect x="660" y="140" width="400" height="400" rx="24" fill="none" stroke="#ffffff" stroke-opacity="0.18" stroke-dasharray="8 8"/>
+  <text x="860" y="335" text-anchor="middle" font-family="monospace" font-size="18" fill="#FFB020">[OG IMAGE 1200×630 PLACEHOLDER]</text>
+  <text x="860" y="362" text-anchor="middle" font-family="monospace" font-size="14" fill="#A3A8B0">replace with product photo</text>
+  <text x="80" y="150" font-family="Helvetica, Arial, sans-serif" font-weight="700" font-size="22" letter-spacing="4" fill="#F5F6F7">NUVASTRIDE</text>
+  <text x="80" y="290" font-family="Helvetica, Arial, sans-serif" font-weight="700" font-size="64" fill="#F5F6F7">Keep moving.</text>
+  <text x="80" y="366" font-family="Helvetica, Arial, sans-serif" font-weight="700" font-size="64" fill="#F5F6F7">Stay in flow.</text>
+  <text x="80" y="440" font-family="monospace" font-size="20" letter-spacing="2" fill="#A3A8B0">UNDER-DESK ELECTRIC ELLIPTICAL</text>
+  <rect x="80" y="480" width="210" height="52" rx="26" fill="#C8FF3D"/>
+  <text x="185" y="513" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-weight="700" font-size="20" fill="#000">$129.99</text>
+</svg>

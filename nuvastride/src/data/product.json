@@ -1,0 +1,359 @@
+{
+  "_readme": "ALL editable content lives here. Any text inside [SQUARE BRACKETS] is rendered on the site as a visible amber placeholder tag. Use {price} in any string to insert the current single-unit price. After editing, run `npm run dev` (live) or `npm run build` (deploy).",
+
+  "site": {
+    "brandName": "Nuvastride",
+    "wordmark": "NUVASTRIDE",
+    "productName": "Nuvastride Desk Elliptical",
+    "productShortName": "Desk Elliptical",
+    "url": "https://nuvastride.com",
+    "lang": "en-US",
+    "currency": "USD",
+    "contactEmail": "[CONTACT EMAIL PLACEHOLDER]",
+    "themeColor": "#07080A"
+  },
+
+  "seo": {
+    "title": "Nuvastride Desk Elliptical | Electric Under-Desk Elliptical with Remote & LED Display",
+    "description": "A compact electric under-desk elliptical with 12 speeds, remote control and LED display. Keep moving through your workday. Free US shipping.",
+    "ogImage": "/og-placeholder.png",
+    "ogImageAlt": "Nuvastride Desk Elliptical, a matte black under-desk elliptical with lime light strips",
+    "twitterHandle": "",
+    "schemaImage": "/og-placeholder.png",
+    "sku": "NVS-DE-01",
+    "gtin": ""
+  },
+
+  "flags": {
+    "showAnnouncement": true,
+    "showProofStrip": false,
+    "showSocialProof": false,
+    "showAddOn": false,
+    "showProp65": true,
+    "showPlaceholderTags": true
+  },
+
+  "tracking": {
+    "_comment": "Leave a value empty (or containing X placeholders) to skip loading that script. Events are still pushed to window.dataLayer.",
+    "gtmId": "GTM-XXXXXXX",
+    "ga4Id": "G-XXXXXXXXXX",
+    "googleAdsId": "AW-XXXXXXXXX",
+    "googleAdsConversionLabel": "CONVERSION_LABEL",
+    "metaPixelId": "",
+    "loadStrategy": "interaction",
+    "loadTimeoutMs": 4000
+  },
+
+  "checkout": {
+    "_comment": "Paste a Shopify cart permalink / Storefront checkout URL or a Stripe Payment Link. Per-offer URLs in offers[].checkoutUrl override this one. Tokens {qty} and {offer} are replaced.",
+    "url": "[CHECKOUT_URL_PLACEHOLDER]",
+    "notConnectedMessage": "Checkout isn't connected yet. Add your checkout URL in src/data/product.json."
+  },
+
+  "pricing": {
+    "price": 129.99,
+    "compareAtPrice": null,
+    "shippingLabel": "Free US shipping",
+    "availability": "https://schema.org/InStock"
+  },
+
+  "announcement": {
+    "text": "Free US shipping · 30-day returns [PLACEHOLDER: confirm policy]",
+    "dismissLabel": "Dismiss announcement"
+  },
+
+  "nav": [
+    { "label": "Features", "href": "#features" },
+    { "label": "How it works", "href": "#how-it-works" },
+    { "label": "Specs", "href": "#specs" },
+    { "label": "FAQ", "href": "#faq" }
+  ],
+  "headerCta": "Shop now",
+
+  "hero": {
+    "eyebrow": "Under-desk electric elliptical",
+    "title": "Keep moving. Stay in flow.",
+    "subtitle": "A compact electric elliptical that slides under your desk, so your legs keep moving through calls, emails and editing sessions.",
+    "primaryCta": "Get yours — {price}",
+    "secondaryCta": "Watch it in action",
+    "secondaryHref": "#features",
+    "priceNote": "Free US shipping · 30-day returns",
+    "trust": [
+      { "icon": "truck", "text": "Ships from a US warehouse" },
+      { "icon": "return", "text": "30-day returns [PLACEHOLDER]" },
+      { "icon": "lock", "text": "Secure checkout" }
+    ],
+    "console": { "label": "SPEED", "value": "07", "max": "12" },
+    "media": {
+      "video": {
+        "src": "",
+        "poster": "",
+        "placeholder": "[HERO VIDEO 9:16 or 4:5 — MUTED LOOP, POSTER IMAGE REQUIRED]",
+        "ratio": "4/5",
+        "size": "1080×1350, ≤ 2 MB MP4 (H.264) + WebM"
+      },
+      "image": {
+        "src": "",
+        "sources": [],
+        "width": 1200,
+        "height": 1200,
+        "alt": "Nuvastride Desk Elliptical in matte black with glowing lime light strips",
+        "placeholder": "[HERO PRODUCT IMAGE — BLACK ELLIPTICAL, 3/4 ANGLE, DARK BACKGROUND]",
+        "size": "1600×1600 transparent PNG → AVIF/WebP"
+      }
+    }
+  },
+
+  "proofStrip": {
+    "label": "As seen with",
+    "placeholder": "[PRESS / CREATOR LOGOS — ONLY IF REAL]",
+    "logos": []
+  },
+
+  "problem": {
+    "eyebrow": "The desk day",
+    "title": "Sitting all day is the default. It doesn't have to be.",
+    "body": "Back-to-back calls. A long edit. One more email thread. Desk days stack up, and most of them happen in the same chair, legs parked under the same desk. Nuvastride gives your legs something to do while your hands and head stay on the work.",
+    "points": [
+      { "icon": "motion", "title": "Move while you work", "text": "Steady, low-effort motion under the desk while you type, read or talk." },
+      { "icon": "remote", "title": "Change speed from the remote", "text": "Start, stop and adjust pace without reaching under the desk." },
+      { "icon": "desk", "title": "Fits under most desks [CONFIRM CLEARANCE]", "text": "A low profile designed to slide beneath a standard desk. Unit height: [H]." }
+    ]
+  },
+
+  "benefits": {
+    "eyebrow": "Features",
+    "title": "Everything you need. Nothing you'll trip over.",
+    "feature": {
+      "title": "Built for the workday",
+      "text": "Keep a steady rhythm under the desk while you stay on the call.",
+      "media": {
+        "src": "",
+        "poster": "",
+        "placeholder": "[VIDEO LOOP: feet pedaling under a desk during a video call, 6–10s]",
+        "ratio": "16/10",
+        "size": "1600×1000, 6–10 s, ≤ 3 MB"
+      }
+    },
+    "cards": [
+      { "icon": "gauge", "title": "12 speed levels", "text": "Find your pace, from gentle to brisk.", "stat": 12 },
+      { "icon": "remote", "title": "Remote control", "text": "Start, stop, change mode and direction without bending down." },
+      { "icon": "display", "title": "LED console", "text": "Time, distance, speed, count and estimated calories at a glance." },
+      { "icon": "direction", "title": "Forward or reverse", "text": "Switch direction with the remote." },
+      { "icon": "grip", "title": "Textured non-slip footplates", "text": "Stable footing, session after session." },
+      { "icon": "layers", "title": "Low-profile design", "text": "Sits under the desk and out of the way." }
+    ]
+  },
+
+  "howItWorks": {
+    "eyebrow": "How it works",
+    "title": "Three steps. That's it.",
+    "steps": [
+      { "n": "01", "title": "Slide it under your desk.", "text": "Place it on a flat floor and plug it in." },
+      { "n": "02", "title": "Sit down and place your feet.", "text": "Rest each foot flat on a textured footplate." },
+      { "n": "03", "title": "Press start — on the console or the remote.", "text": "Pick a speed and a direction. Adjust any time." }
+    ],
+    "media": {
+      "src": "",
+      "poster": "",
+      "placeholder": "[IMAGE/VIDEO: setup sequence]",
+      "ratio": "4/5",
+      "size": "1080×1350"
+    }
+  },
+
+  "anatomy": {
+    "eyebrow": "Product anatomy",
+    "title": "Every part, considered.",
+    "subtitle": "A closer look at what sits under your desk.",
+    "media": {
+      "src": "",
+      "width": 1400,
+      "height": 1400,
+      "alt": "Top view of the Nuvastride Desk Elliptical with remote",
+      "placeholder": "[PRODUCT IMAGE — TOP/3-4 VIEW ON DARK BACKGROUND]",
+      "size": "1600×1600"
+    },
+    "callouts": [
+      { "id": "console", "label": "LED console", "detail": "Amber readout: scan, time, distance, speed, count, est. calories.", "x": 50, "y": 52, "side": "left" },
+      { "id": "footplates", "label": "Footplates", "detail": "Long, textured, non-slip surfaces.", "x": 75, "y": 42, "side": "right" },
+      { "id": "remote", "label": "Remote", "detail": "Start/stop, mode, direction, time/speed, function, power.", "x": 88, "y": 12, "side": "right" },
+      { "id": "strips", "label": "Light strips", "detail": "Lime accent lines along the base rails.", "x": 27, "y": 84, "side": "left" },
+      { "id": "arms", "label": "Pedal arms", "detail": "Pivot points that drive the elliptical motion.", "x": 39, "y": 24, "side": "left" },
+      { "id": "power", "label": "Power input", "detail": "Wall-powered [120 V — CONFIRM].", "x": 79, "y": 66, "side": "right" }
+    ]
+  },
+
+  "specs": {
+    "eyebrow": "Specifications",
+    "title": "The details.",
+    "highlights": [
+      { "value": 12, "label": "Speed levels" },
+      { "value": 6, "label": "Console readouts" },
+      { "value": 2, "label": "Directions" }
+    ],
+    "rows": [
+      { "label": "Speeds", "value": "12 levels" },
+      { "label": "Modes", "value": "Manual & auto [CONFIRM]" },
+      { "label": "Display", "value": "LED console — scan, time, distance, speed, count, est. calories" },
+      { "label": "Direction", "value": "Forward / reverse (via remote)" },
+      { "label": "Remote", "value": "Start/stop, mode, direction, time/speed ▲▼, function, power" },
+      { "label": "Dimensions", "value": "[L × W × H]" },
+      { "label": "Height under desk", "value": "[H]" },
+      { "label": "Item weight", "value": "[WEIGHT]" },
+      { "label": "Motor power", "value": "[W]" },
+      { "label": "Voltage", "value": "[120 V — CONFIRM]" },
+      { "label": "Max user weight", "value": "[LBS]" },
+      { "label": "Materials", "value": "[MATERIALS]" },
+      { "label": "Assembly", "value": "[YES/NO]" },
+      { "label": "Remote batteries", "value": "[TYPE, included?]" },
+      { "label": "In the box", "value": "[LIST]" }
+    ]
+  },
+
+  "deskFit": {
+    "eyebrow": "Desk fit guide",
+    "title": "Will it fit? Measure once.",
+    "body": "Measure the space from the floor to the underside of your desk and under your chair. Our unit is [HEIGHT] high and [LENGTH] long.",
+    "tips": [
+      "Leave a little extra clearance above your knees at the highest pedal position. [CONFIRM MIN CLEARANCE]",
+      "Use on a flat, hard floor or a low-pile rug.",
+      "A chair without casters, or with locking casters, keeps you steady."
+    ],
+    "labels": { "height": "[HEIGHT]", "length": "[LENGTH]", "clearance": "Desk clearance" }
+  },
+
+  "comparison": {
+    "eyebrow": "Compare",
+    "title": "Between a pedaler and a gym machine.",
+    "columns": ["Nuvastride", "Manual under-desk pedaler", "Full-size elliptical"],
+    "rows": [
+      { "label": "Electric motor", "values": [true, false, true] },
+      { "label": "Speed levels", "values": ["12", "—", "Varies"] },
+      { "label": "Remote control", "values": [true, false, false] },
+      { "label": "LED display", "values": [true, "Some models", true] },
+      { "label": "Footprint at home", "values": ["Under the desk", "Under the desk", "Dedicated floor space"] },
+      { "label": "Price", "values": ["{price}", "Lower", "Typically much higher"] }
+    ],
+    "footnote": "Generic product categories. Features vary by model."
+  },
+
+  "offers": {
+    "eyebrow": "Choose your setup",
+    "title": "One for the office. One for home.",
+    "recommendedOfferId": "single",
+    "items": [
+      {
+        "id": "single",
+        "title": "1 Desk Elliptical",
+        "qty": 1,
+        "price": 129.99,
+        "compareAtPrice": null,
+        "badge": "",
+        "priceNote": "Free US shipping",
+        "checkoutUrl": ""
+      },
+      {
+        "id": "duo",
+        "title": "2 Desk Ellipticals",
+        "qty": 2,
+        "price": 229.99,
+        "priceIsPlaceholder": true,
+        "priceLabel": "[BUNDLE PRICE — PLACEHOLDER, e.g. $229.99]",
+        "compareAtPrice": 259.98,
+        "discountConfirmed": false,
+        "badge": "Best for home + office",
+        "priceNote": "Free US shipping",
+        "checkoutUrl": ""
+      }
+    ],
+    "addOn": {
+      "id": "addon",
+      "title": "[ADD-ON PLACEHOLDER — e.g. portable espresso]",
+      "price": 0,
+      "text": "Add to your order."
+    },
+    "cta": "Add to cart",
+    "secureNote": "Secure checkout · Free US shipping"
+  },
+
+  "socialProof": {
+    "eyebrow": "From the desk",
+    "title": "What people say.",
+    "rating": "[STAR RATING — only once real reviews exist]",
+    "testimonials": [
+      { "quote": "[TESTIMONIAL 1 — quote]", "name": "[First name]", "city": "[City]" },
+      { "quote": "[TESTIMONIAL 2 — quote]", "name": "[First name]", "city": "[City]" },
+      { "quote": "[TESTIMONIAL 3 — quote]", "name": "[First name]", "city": "[City]" }
+    ],
+    "videos": [
+      { "src": "", "poster": "", "placeholder": "[UGC VIDEO 1 — vertical]", "ratio": "9/16", "size": "1080×1920" },
+      { "src": "", "poster": "", "placeholder": "[UGC VIDEO 2 — vertical]", "ratio": "9/16", "size": "1080×1920" },
+      { "src": "", "poster": "", "placeholder": "[UGC VIDEO 3 — vertical]", "ratio": "9/16", "size": "1080×1920" }
+    ]
+  },
+
+  "guarantee": {
+    "eyebrow": "Peace of mind",
+    "title": "Ordered with confidence.",
+    "cards": [
+      { "icon": "truck", "title": "Ships from a US warehouse", "text": "Delivery in [X–Y days]." },
+      { "icon": "return", "title": "30-day returns", "text": "[PLACEHOLDER: confirm return policy and who pays return shipping]" },
+      { "icon": "lock", "title": "Secure checkout", "text": "Encrypted payment by our checkout provider.", "payments": true }
+    ]
+  },
+
+  "payments": ["Visa", "Mastercard", "Amex", "PayPal", "Apple Pay", "Google Pay"],
+
+  "faq": {
+    "eyebrow": "FAQ",
+    "title": "Questions, answered.",
+    "items": [
+      { "q": "Will it fit under my desk?", "a": "Measure from the floor to the underside of your desk. The unit is [HEIGHT] high and [LENGTH] long, and you'll want some extra room for your knees at the top of each stride. See the desk fit guide above." },
+      { "q": "Is it quiet enough for calls?", "a": "It's designed for seated desk use and designed to be quiet. [CONFIRM NOISE LEVEL ON SAMPLE]" },
+      { "q": "Does the motor move my legs, or do I pedal?", "a": "In auto mode the motor drives the footplates at the speed you choose and your legs follow the motion. [CONFIRM MANUAL MODE BEHAVIOR ON SAMPLE]" },
+      { "q": "How many speeds are there?", "a": "12 speed levels, adjustable from the console or the remote." },
+      { "q": "Does the remote need batteries?", "a": "[CONFIRM battery type and whether batteries are included]" },
+      { "q": "Is assembly required?", "a": "[CONFIRM]" },
+      { "q": "Can I use it standing?", "a": "No. It's designed for seated use only. Never stand on the footplates." },
+      { "q": "How long does shipping take?", "a": "Orders ship from a US warehouse. Delivery takes [X–Y business days]." },
+      { "q": "What is your return policy?", "a": "[PLACEHOLDER: confirm return window, condition requirements and who pays return shipping]" },
+      { "q": "California Prop 65 notice", "a": "[PLACEHOLDER: add the exact Prop 65 warning text if the supplier provides one]", "flag": "showProp65" }
+    ]
+  },
+
+  "finalCta": {
+    "title": "Your desk. Your pace.",
+    "text": "Free US shipping. 30-day returns [PLACEHOLDER].",
+    "cta": "Get yours — {price}"
+  },
+
+  "footer": {
+    "tagline": "Motion for the desk generation.",
+    "links": [
+      { "label": "Shipping", "href": "#shipping" },
+      { "label": "Returns", "href": "#shipping" },
+      { "label": "Privacy Policy", "href": "/privacy.html" },
+      { "label": "Terms of Service", "href": "/terms.html" },
+      { "label": "Contact", "href": "mailto:{contactEmail}" }
+    ],
+    "disclaimer": "Seated use only. Read all instructions before use. Calorie readings are estimates.",
+    "smallPrint": "Nuvastride is not affiliated with any other elliptical brand."
+  },
+
+  "stickyBar": {
+    "label": "Desk Elliptical",
+    "cta": "Add to cart"
+  },
+
+  "cart": {
+    "title": "Your cart",
+    "empty": "Your cart is empty.",
+    "subtotal": "Subtotal",
+    "shipping": "Shipping",
+    "shippingValue": "Free",
+    "checkout": "Checkout",
+    "note": "Taxes calculated at checkout.",
+    "close": "Close cart"
+  }
+}

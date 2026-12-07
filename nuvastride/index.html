@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cut" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <!--
+      SEO, Open Graph, Twitter, canonical, preloads and JSON-LD (Product + FAQPage)
+      are injected here from src/data/product.json by vite.config.js.
+    -->
+    <!--app-head-->
+    <!--preload-fonts-->
+    <!--
+      TRACKING: Google tag (gtag.js), GA4, Google Ads, GTM and the optional Meta pixel are
+      loaded by src/lib/tracking.js AFTER the first user interaction (or a short timeout),
+      using the IDs in product.json → "tracking". Nothing render-blocking lives here.
+      CONSENT: if you add a consent banner (CMP), call gtag('consent', 'update', {...})
+      from it. Default consent state is set in src/lib/tracking.js.
+    -->
+  </head>
+  <body>
+    <div id="root"><!--app-html--></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
