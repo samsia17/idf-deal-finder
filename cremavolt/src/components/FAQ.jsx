@@ -42,7 +42,7 @@ export default function FAQ() {
           <Reveal as="p" className="eyebrow mb-4 !text-copper-deep">{f.eyebrow}</Reveal>
           <Reveal as="h2" i={1} id="faq-title" className="h2 text-ink">{f.heading}</Reveal>
           <Reveal as="p" i={2} className="mt-5 text-[15px] text-ink/70">
-            Still curious? Email <span className="font-medium text-ink">{data.footer.contactEmail}</span>
+            Still curious? Email <span className="font-medium text-ink">{data.business.email}</span>
           </Reveal>
         </div>
         <Reveal i={1} className="border-t border-ink/15 lg:col-span-8">

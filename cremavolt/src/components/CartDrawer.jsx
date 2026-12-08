@@ -41,18 +41,16 @@ export default function CartDrawer() {
     };
   }, [open, setOpen]);
 
-  // CHECKOUT: connect Shopify Buy Button / Shopify Storefront API checkout URL, or Stripe Payment Link.
-  // The URL is resolved by checkoutUrlFor() in src/lib/cart.jsx from product.json → checkout / offers[].
+  // CHECKOUT (Shopify cart permalink): URL built by checkoutUrlFor() in src/lib/cart.jsx
+  // from product.json → checkout.shopifyDomain + offers[].shopifyVariantId.
   const checkout = () => {
     const items = lines.map((l) => gaItem(offerById(l.id), l.qty));
-    track("begin_checkout", { value: +subtotal.toFixed(2), items });
     const url = checkoutUrlFor(lines);
-    if (!url) {
-      setNotice("Checkout isn't connected yet — set checkout.url (or Shopify / Stripe links) in src/data/product.json.");
-      return;
-    }
-    // Small delay lets the conversion beacon leave before navigation.
-    setTimeout(() => (window.location.href = url), 250);
+    // Navigate only once the begin_checkout hit has been sent (max 800 ms wait).
+    track("begin_checkout", { value: +subtotal.toFixed(2), items }, () => {
+      if (url) window.location.href = url;
+    });
+    if (!url) setNotice("Checkout isn't connected yet — set checkout.shopifyDomain and each offer's shopifyVariantId in src/data/product.json.");
   };
 
   return (

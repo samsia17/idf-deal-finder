@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useInView, usePrefersReducedMotion } from "../lib/hooks";
+import { useIsoLayoutEffect, useInView, usePrefersReducedMotion } from "../lib/hooks";
 
 const nf = new Intl.NumberFormat("en-US");
 
@@ -7,11 +7,20 @@ const nf = new Intl.NumberFormat("en-US");
 export default function CountUp({ value, duration = 1100, className = "" }) {
   const reduced = usePrefersReducedMotion();
   const [ref, inView] = useInView({ threshold: 0.4, once: true });
-  const [n, setN] = useState(reduced ? value : 0);
+  // Prerendered HTML shows the final value (crawlers, no-JS); the browser resets to 0
+  // before first paint and counts up when the number scrolls into view.
+  const [n, setN] = useState(value);
+  const [armed, setArmed] = useState(false);
+
+  useIsoLayoutEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    setN(0);
+    setArmed(true);
+  }, []);
 
   useEffect(() => {
     if (reduced) return setN(value);
-    if (!inView) return;
+    if (!inView || !armed) return;
     let raf;
     const start = performance.now();
     const tick = (now) => {
@@ -22,7 +31,7 @@ export default function CountUp({ value, duration = 1100, className = "" }) {
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [inView, value, duration, reduced]);
+  }, [inView, armed, value, duration, reduced]);
 
   return (
     <span ref={ref} className={`tabular-nums ${className}`}>

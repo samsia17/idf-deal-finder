@@ -144,15 +144,15 @@
   }
   .ph-label { @apply font-mono text-[10px] uppercase leading-relaxed text-crema md:text-[11px]; letter-spacing: 0.12em; max-width: 34ch; }
 
-  /* Reveal on scroll */
-  .reveal {
+  /* Reveal on scroll (only hidden when JS runs — prerendered content stays visible without it) */
+  .js .reveal {
     opacity: 0;
     transform: translate3d(0, 20px, 0);
     transition: opacity 650ms var(--ease), transform 650ms var(--ease);
     transition-delay: calc(var(--i, 0) * 75ms);
     will-change: opacity, transform;
   }
-  .reveal.is-in { opacity: 1; transform: none; will-change: auto; }
+  .js .reveal.is-in { opacity: 1; transform: none; will-change: auto; }
 
   /* Hero product float */
   .float { animation: float 7s ease-in-out infinite; }
@@ -203,7 +203,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .reveal { opacity: 1; transform: none; transition: none; }
+  .js .reveal { opacity: 1; transform: none; transition: none; }
   .float, .glow-pulse, .volt-blink, .steam path { animation: none !important; }
   .steam { display: none; }
   .btn, .btn:hover, .btn:active { transition: none; transform: none; }

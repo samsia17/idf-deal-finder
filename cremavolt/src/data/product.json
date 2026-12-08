@@ -1,5 +1,5 @@
 {
-  "_readme": "ALL editable content lives here. Anything in [BRACKETS] is a placeholder: replace it before going live. Set showConfirmTags to false once every spec has been verified on the sample.",
+  "_readme": "ALL editable content lives here. Anything in [BRACKETS] is a placeholder: replace it before going live (run `npm run check:launch` to list what's left). Set showConfirmTags to false once every spec has been verified on the sample.",
   "showSocialProof": false,
   "showConfirmTags": true,
   "meta": {
@@ -51,13 +51,13 @@
     }
   ],
   "hero": {
-    "eyebrow": "Cordless · Self-heating · Rechargeable",
+    "eyebrow": "Portable espresso maker · Self-heating",
     "headline": {
       "before": "Real ",
       "accent": "espresso.",
       "after": " No outlet required."
     },
-    "subhead": "A cordless espresso maker that heats its own water and brews at your desk, in your car, or out in the wild.",
+    "subhead": "A cordless, self-heating espresso maker that brews real espresso at your desk, in your car, or out in the wild.",
     "primaryCta": "Get yours — $84.99",
     "secondaryCta": {
       "label": "Watch it brew",
@@ -74,7 +74,7 @@
       "image": "",
       "imageWidth": 1200,
       "imageHeight": 1500,
-      "alt": "CremaVolt Portable Espresso — black cylinder with a copper ring, beside a glass of fresh espresso with crema",
+      "alt": "CremaVolt portable espresso maker — black cylinder with a copper ring, beside a glass of fresh espresso with crema",
       "placeholderLabel": "[HERO VIDEO 4:5 or 9:16 — ESPRESSO POURING INTO THE CUP, MUTED LOOP, POSTER REQUIRED · 1080×1350 / 1080×1920]"
     },
     "callouts": [
@@ -107,7 +107,7 @@
   "problem": {
     "eyebrow": "The problem",
     "heading": "Great coffee shouldn't depend on a countertop machine.",
-    "body": "Most espresso is tied to a kitchen and a wall socket. CremaVolt carries its own heat and its own power, so the shot comes to you.",
+    "body": "Most espresso is tied to a kitchen and a wall socket. CremaVolt is a portable, battery-powered espresso maker that carries its own heat and its own power, so the shot comes to you.",
     "points": [
       {
         "icon": "heat",
@@ -181,7 +181,8 @@
       "alt": "Close-up of espresso pouring into a glass as crema forms",
       "caption": "Crema, on the go.",
       "placeholderLabel": "[VIDEO LOOP — CLOSE-UP ESPRESSO POURING, CREMA FORMING · 6–10 s · 1:1 or 4:5 · 1080×1350]"
-    }
+    },
+    "sub": "Battery-powered, self-heating and built for travel: a real espresso maker that goes where you go."
   },
   "howItWorks": {
     "eyebrow": "How it works",
@@ -278,37 +279,37 @@
     "items": [
       {
         "title": "At your desk",
-        "caption": "A real shot between calls, no office kitchen required.",
+        "caption": "A portable espresso maker for the office: a real shot between calls.",
         "media": {
           "src": "",
-          "alt": "CremaVolt on a desk beside a laptop",
+          "alt": "CremaVolt portable espresso maker on a desk beside a laptop",
           "placeholderLabel": "[LIFESTYLE — DESK · 4:5 · 1080×1350]"
         }
       },
       {
         "title": "In the car",
-        "caption": "Charges from the 12 V outlet. Brew at the rest stop.",
+        "caption": "A car espresso maker that charges from the 12 V outlet. Brew once you're parked.",
         "media": {
           "src": "",
-          "alt": "CremaVolt in a car cup holder",
+          "alt": "CremaVolt portable espresso maker in a car cup holder",
           "placeholderLabel": "[LIFESTYLE — CAR · 4:5 · 1080×1350]"
         }
       },
       {
         "title": "Hotel room",
-        "caption": "Skip the pod machine in the room. Bring your own.",
+        "caption": "A travel espresso maker that beats the pod machine in the room.",
         "media": {
           "src": "",
-          "alt": "CremaVolt on a hotel nightstand",
+          "alt": "CremaVolt portable espresso maker on a hotel nightstand",
           "placeholderLabel": "[LIFESTYLE — HOTEL · 4:5 · 1080×1350]"
         }
       },
       {
         "title": "Camping & road trips",
-        "caption": "Sunrise espresso, miles from an outlet.",
+        "caption": "A camping espresso maker that needs no stove and no outlet.",
         "media": {
           "src": "",
-          "alt": "CremaVolt on a camping table at sunrise",
+          "alt": "CremaVolt portable espresso maker on a camping table at sunrise",
           "placeholderLabel": "[LIFESTYLE — CAMPING · 4:5 · 1080×1350]"
         }
       }
@@ -483,7 +484,6 @@
       "priceIsPlaceholder": false,
       "badge": "",
       "recommended": false,
-      "checkoutUrl": "",
       "shopifyVariantId": ""
     },
     {
@@ -495,8 +495,8 @@
       "priceIsPlaceholder": true,
       "badge": "One for the desk, one for the car",
       "recommended": true,
-      "checkoutUrl": "",
-      "shopifyVariantId": ""
+      "shopifyVariantId": "",
+      "_shopify": "Create this as its own Shopify variant (e.g. '2-pack') priced at the bundle price; the cart sends 1 × this variant."
     }
   ],
   "bundle": {
@@ -515,7 +515,6 @@
     "title": "[ADD-ON PLACEHOLDER — e.g. travel case]",
     "subtitle": "[ONE-LINE DESCRIPTION]",
     "price": 14.99,
-    "checkoutUrl": "",
     "shopifyVariantId": ""
   },
   "socialProof": {
@@ -619,6 +618,10 @@
         "a": "With the included USB cable from a wall adapter, laptop or power bank. A 12 V car charger is also included [CONFIRM]. A full charge takes about 3–5 hours [CONFIRM]."
       },
       {
+        "q": "Can I use it in the car?",
+        "a": "Yes. Charge it from your car's 12 V outlet with the included car charger [CONFIRM], then brew once you're parked."
+      },
+      {
         "q": "How do I clean it?",
         "a": "Disassemble the brew parts and rinse them under warm water. Wipe the main unit with a damp cloth. Do not submerge the main unit in water."
       },
@@ -628,11 +631,11 @@
       },
       {
         "q": "How long does shipping take?",
-        "a": "[SHIPS FROM A US WAREHOUSE · DELIVERY IN X–Y DAYS]. Shipping is free within the US."
+        "a": "[SHIPS FROM A US WAREHOUSE · DELIVERY IN X–Y BUSINESS DAYS]. Shipping is free within the US. See our Shipping policy for details."
       },
       {
         "q": "What is your return policy?",
-        "a": "[PLACEHOLDER — 30-day returns: confirm window, condition and process]"
+        "a": "[PLACEHOLDER — e.g. You can return it within 30 days of delivery. See our Returns policy for how to start a return.]"
       },
       {
         "q": "California Prop 65 notice",
@@ -658,16 +661,28 @@
     "note": "Taxes calculated at checkout."
   },
   "checkout": {
-    "_note": "CHECKOUT: connect Shopify Buy Button / Shopify Storefront API checkout URL, or Stripe Payment Link. Priority: (1) shopifyDomain + every line has a shopifyVariantId → Shopify cart permalink; (2) a single line whose offer has its own checkoutUrl (e.g. one Stripe Payment Link per offer); (3) the url below.",
-    "url": "[CHECKOUT_URL_PLACEHOLDER]",
-    "shopifyDomain": ""
+    "_note": "CHECKOUT = Shopify. Set shopifyDomain (ideally a subdomain of your site, e.g. shop.cremavolt.com, so Google Ads click cookies are shared) and a shopifyVariantId on every offer. The cart then sends buyers to https://{shopifyDomain}/cart/{variantId}:{qty},… (Shopify cart permalink). `fallbackUrl` is only used if a variant ID is missing.",
+    "provider": "shopify",
+    "shopifyDomain": "",
+    "fallbackUrl": "[CHECKOUT_URL_PLACEHOLDER]",
+    "passThroughParams": [
+      "gclid",
+      "gbraid",
+      "wbraid",
+      "utm_source",
+      "utm_medium",
+      "utm_campaign",
+      "utm_term",
+      "utm_content"
+    ]
   },
   "tracking": {
-    "_note": "IDs left as placeholders are ignored, nothing loads. Use EITHER GTM (then configure GA4/Ads tags inside GTM) OR direct gtag (GA4 + Ads IDs) to avoid double counting.",
-    "loadStrategy": "interaction",
+    "_note": "IDs left as placeholders are ignored, nothing loads. PURCHASE conversions come from the Shopify 'Google & YouTube' app (primary conversion). The site sends view_item, add_to_cart and begin_checkout; beginCheckoutLabel is an optional SECONDARY Ads conversion. Use EITHER GTM OR direct gtag (GA4 + Ads IDs), not both.",
+    "loadStrategy": "idle",
     "fallbackDelayMs": 3500,
     "googleAdsId": "[GOOGLE_ADS_ID — AW-XXXXXXXXX]",
-    "conversionLabel": "[CONVERSION_LABEL]",
+    "beginCheckoutLabel": "[BEGIN_CHECKOUT_CONVERSION_LABEL — optional, secondary]",
+    "addToCartLabel": "",
     "ga4Id": "[G-XXXXXXXXXX]",
     "gtmId": "[GTM-XXXXXXX]",
     "metaPixelId": "[META_PIXEL_ID]"
@@ -696,7 +711,6 @@
         "href": "/contact"
       }
     ],
-    "contactEmail": "[CONTACT EMAIL PLACEHOLDER]",
     "disclaimer": "Nespresso® is a trademark of its owner. CremaVolt is not affiliated with or endorsed by Nespresso.",
     "copyright": "© 2026 CremaVolt. All rights reserved."
   },
@@ -705,36 +719,228 @@
       "title": "Shipping",
       "updated": "[DATE]",
       "body": [
-        "[SHIPPING POLICY PLACEHOLDER — origin warehouse, processing time, delivery window X–Y business days, carriers, tracking, US-only coverage.]"
+        "We ship every CremaVolt order from a warehouse in the United States [CONFIRM].",
+        {
+          "h": "Where we ship"
+        },
+        "We currently ship to addresses in [the 48 contiguous US states / all 50 US states — CONFIRM], including APO/FPO addresses [YES/NO]. We do not ship internationally at this time.",
+        {
+          "h": "Cost"
+        },
+        "Standard shipping is free on all US orders.",
+        {
+          "h": "Processing and delivery times"
+        },
+        "Orders are processed within [X] business days of purchase (Monday–Friday, excluding US holidays). Once shipped, delivery takes [X–Y] business days. You'll receive an email with your tracking number when your order ships.",
+        {
+          "h": "Lost, delayed or damaged packages"
+        },
+        "If your tracking hasn't updated in [X] business days, or your package arrives damaged, email us at [CONTACT EMAIL PLACEHOLDER] with your order number and we'll make it right.",
+        {
+          "h": "Address changes"
+        },
+        "Need to change your address? Email us within [X] hours of ordering. We can't redirect packages that have already shipped."
       ]
     },
     "returns": {
-      "title": "Returns",
+      "title": "Returns & Refunds",
       "updated": "[DATE]",
       "body": [
-        "[RETURN POLICY PLACEHOLDER — 30-day window, item condition, how to start a return, who pays return shipping, refund timing.]"
+        {
+          "h": "30-day returns [CONFIRM]"
+        },
+        "If you're not happy with your CremaVolt, you can return it within [30] days of delivery for a refund to your original payment method.",
+        {
+          "h": "Conditions"
+        },
+        "Items must be returned with all included accessories and the original packaging. [Used items are accepted if they are clean and undamaged / Items must be unused — CONFIRM.]",
+        {
+          "h": "How to start a return"
+        },
+        "Email [CONTACT EMAIL PLACEHOLDER] with your order number and the reason for the return. We'll reply within [X] business days with a return address and instructions. Please don't send items back without contacting us first.",
+        {
+          "h": "Return shipping"
+        },
+        "[Return shipping is free / Return shipping costs are paid by the customer — CONFIRM.] Original shipping was free, so nothing is deducted for it.",
+        {
+          "h": "Refunds"
+        },
+        "Once we receive and inspect your return, we'll issue your refund within [X] business days. Your bank may take a few more days to post it.",
+        {
+          "h": "Damaged or defective items"
+        },
+        "If your CremaVolt arrives damaged or stops working, email us within [X] days of delivery with your order number and a photo or video of the issue. We'll send a replacement or a full refund at no cost to you."
       ]
     },
     "privacy-policy": {
       "title": "Privacy Policy",
       "updated": "[DATE]",
       "body": [
-        "[PRIVACY POLICY PLACEHOLDER — data collected, cookies and analytics (Google Ads, GA4, GTM, Meta), how to opt out, CCPA/CPRA rights for California residents, contact.]"
+        "This policy explains how [LEGAL BUSINESS NAME] (\"CremaVolt\", \"we\") collects and uses personal information when you visit cremavolt.com or place an order.",
+        {
+          "h": "Information we collect"
+        },
+        "Order information you give us at checkout: name, shipping and billing address, email, phone number. Payments are processed by our checkout provider (Shopify) and its payment partners; we never see or store your full card number.",
+        "Device and usage information collected automatically through cookies and similar technologies: pages viewed, the ad or link that brought you here, browser and device type, approximate location.",
+        {
+          "h": "How we use it"
+        },
+        "To process and ship your order, provide customer support, prevent fraud, and understand and improve our website and advertising.",
+        {
+          "h": "Cookies and advertising"
+        },
+        "We use Google Ads and Google Analytics to measure how our ads perform and how visitors use the site, including conversion tracking [and remarketing — CONFIRM]. Google may use cookies to collect this information. You can control ad personalization at adssettings.google.com and opt out of Google Analytics with the Google Analytics Opt-out Browser Add-on. [If you enable the Meta pixel, add Meta here.]",
+        {
+          "h": "Who we share it with"
+        },
+        "Service providers that help us run the store: our e-commerce and checkout platform (Shopify), payment processors, shipping carriers, our fulfillment partner, and analytics/advertising providers (Google). We do not sell your personal information for money.",
+        {
+          "h": "Your rights (including California residents)"
+        },
+        "Depending on where you live, you may have the right to access, correct or delete your personal information, and to opt out of the \"sale\" or \"sharing\" of personal information for cross-context behavioral advertising. We honor Global Privacy Control (GPC) signals [CONFIRM]. To make a request, email [CONTACT EMAIL PLACEHOLDER]. We won't discriminate against you for exercising your rights.",
+        {
+          "h": "Data retention"
+        },
+        "We keep order records as long as needed to fulfill orders and meet legal, tax and accounting obligations.",
+        {
+          "h": "Children"
+        },
+        "Our site is not directed to children under 13, and we do not knowingly collect their information.",
+        {
+          "h": "Changes and contact"
+        },
+        "We may update this policy; the date above shows the latest version. Questions: [CONTACT EMAIL PLACEHOLDER] · [BUSINESS ADDRESS — street, city, state, ZIP]."
       ]
     },
     "terms-of-service": {
       "title": "Terms of Service",
       "updated": "[DATE]",
       "body": [
-        "[TERMS OF SERVICE PLACEHOLDER — seller identity, pricing, payment, warranty, limitation of liability, governing law.]"
+        "These terms apply to purchases from cremavolt.com, operated by [LEGAL BUSINESS NAME], [BUSINESS ADDRESS — street, city, state, ZIP]. By placing an order you agree to them.",
+        {
+          "h": "Products"
+        },
+        "We describe our products as accurately as we can. Specifications are provided by the manufacturer and may vary slightly. Coffee and capsules are not included. Nespresso® is a trademark of its owner; CremaVolt is not affiliated with or endorsed by Nespresso.",
+        {
+          "h": "Prices and orders"
+        },
+        "Prices are in US dollars. Sales tax is calculated at checkout. We may refuse or cancel an order (for example, in case of a pricing error or suspected fraud); if we do, you'll get a full refund.",
+        {
+          "h": "Shipping and returns"
+        },
+        "Shipping and returns are covered by our Shipping and Returns policies, which are part of these terms.",
+        {
+          "h": "Warranty"
+        },
+        "[WARRANTY — e.g. CremaVolt comes with a [X]-month limited warranty against manufacturing defects — CONFIRM, or remove.]",
+        {
+          "h": "Safe use"
+        },
+        "Read the included instructions before use. The device heats water: handle hot liquids with care, never run it without water, don't submerge the main unit, and keep it away from children. Brew only when your vehicle is parked.",
+        {
+          "h": "Limitation of liability"
+        },
+        "To the extent permitted by law, our total liability for any claim related to a product is limited to the amount you paid for it. We are not liable for indirect or consequential damages.",
+        {
+          "h": "Governing law"
+        },
+        "These terms are governed by the laws of the State of [STATE].",
+        {
+          "h": "Contact"
+        },
+        "[CONTACT EMAIL PLACEHOLDER]"
       ]
     },
     "contact": {
       "title": "Contact",
       "updated": "",
       "body": [
-        "Questions about your order or the product? Email us at [CONTACT EMAIL PLACEHOLDER]. We reply within [X] business days."
+        "Questions about your order or the product? We're here to help."
       ]
+    }
+  },
+  "business": {
+    "_note": "Shown in the footer and on /contact. Google Ads rejects stores with no identifiable business behind them (Misrepresentation policy): fill these in with real details.",
+    "legalName": "[LEGAL BUSINESS NAME]",
+    "address": "[BUSINESS ADDRESS — street, city, state, ZIP]",
+    "email": "[CONTACT EMAIL PLACEHOLDER]",
+    "phone": "",
+    "hours": "[SUPPORT HOURS — e.g. Mon–Fri, 9 am–5 pm ET]",
+    "responseTime": "[X] business days"
+  },
+  "merchant": {
+    "_note": "Feeds the Product structured data (Google Merchant Center / Shopping). Blocks with null values are left out of the schema until you fill them.",
+    "gtin": "",
+    "mpn": "CV-PE-001",
+    "shipping": {
+      "country": "US",
+      "rate": 0,
+      "handlingDays": [
+        null,
+        null
+      ],
+      "transitDays": [
+        null,
+        null
+      ]
+    },
+    "returns": {
+      "days": null,
+      "fees": "ReturnShippingFees",
+      "method": "ReturnByMail"
+    }
+  },
+  "landingVariants": {
+    "_note": "Ad-specific landing pages for message match (better Quality Score). Each key becomes a prerendered page at /<key> with its own hero copy; canonical points to the home page. Point each ad group's final URL at its page.",
+    "desk": {
+      "metaTitle": "Portable Espresso Maker for the Office | CremaVolt",
+      "eyebrow": "Office espresso maker · Cordless",
+      "headline": {
+        "before": "Real ",
+        "accent": "espresso",
+        "after": " at your desk."
+      },
+      "subhead": "A cordless, self-heating espresso maker for work. Add water and coffee, press one button, brew a real shot between calls."
+    },
+    "car": {
+      "metaTitle": "Car Espresso Maker — Cordless & Self-Heating | CremaVolt",
+      "eyebrow": "Car espresso maker · 12 V charging",
+      "headline": {
+        "before": "Real ",
+        "accent": "espresso",
+        "after": " on the road."
+      },
+      "subhead": "A cordless espresso maker that charges from your car's 12 V outlet and heats its own water. Brew at the rest stop, not the drive-thru."
+    },
+    "camping": {
+      "metaTitle": "Camping Espresso Maker — No Stove, No Outlet | CremaVolt",
+      "eyebrow": "Camping espresso maker · Rechargeable",
+      "headline": {
+        "before": "Real ",
+        "accent": "espresso",
+        "after": " at the campsite."
+      },
+      "subhead": "No outlet, no stove, no fire. A rechargeable espresso maker that heats its own water, miles from the nearest socket."
+    },
+    "travel": {
+      "metaTitle": "Travel Espresso Maker — Cordless & Self-Heating | CremaVolt",
+      "eyebrow": "Travel espresso maker · Bag-sized",
+      "headline": {
+        "before": "Your ",
+        "accent": "espresso,",
+        "after": " packed."
+      },
+      "subhead": "A travel espresso maker that fits in your bag and heats its own water. Brew in the hotel room, at the office or wherever you land."
+    },
+    "gift": {
+      "metaTitle": "Gift for Coffee Lovers — Portable Espresso Maker | CremaVolt",
+      "eyebrow": "Gift for coffee lovers",
+      "headline": {
+        "before": "The ",
+        "accent": "gift",
+        "after": " for coffee people."
+      },
+      "subhead": "A cordless, self-heating espresso maker for the coffee lover who's always on the move. Works with grounds and capsules."
     }
   }
 }

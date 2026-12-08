@@ -41,7 +41,7 @@ export default function Benefits() {
   return (
     <section id="features" aria-labelledby="features-title" className="section bg-base2">
       <div className="container-x">
-        <SectionHead eyebrow={b.eyebrow} heading={b.heading} id="features-title" />
+        <SectionHead eyebrow={b.eyebrow} heading={b.heading} sub={b.sub} id="features-title" />
         <div className="mt-12 grid grid-cols-2 gap-3 md:mt-16 md:gap-4 lg:grid-cols-4 lg:grid-rows-[repeat(3,minmax(210px,auto))]">
           <Reveal id="watch" className="relative col-span-2 overflow-hidden rounded-card border border-white/10 lg:row-span-2" style={{ scrollMarginTop: 96 }}>
             <Media

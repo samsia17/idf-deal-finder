@@ -13,8 +13,8 @@ export default function HowItWorks() {
   const listRef = useRef(null);
   const pathRef = useRef(null);
   const headRef = useRef(null);
-  const [active, setActive] = useState(reduced ? hw.steps.length - 1 : -1);
-  const [done, setDone] = useState(reduced);
+  const [active, setActive] = useState(-1);
+  const [done, setDone] = useState(false);
 
   useEffect(() => {
     if (reduced) {

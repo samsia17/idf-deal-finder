@@ -3,6 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <script>document.documentElement.classList.add("js")</script>
     <!--SEO-->
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 
@@ -34,16 +35,15 @@
          CONSENT: if you serve regions that require consent, set Google Consent Mode defaults in tracking.js
          (see the CONSENT comment there) and wire a CMP before enabling ad_storage. -->
 
-    <!-- CHECKOUT: connect Shopify Buy Button / Shopify Storefront API checkout URL, or Stripe Payment Link.
-         Configured in src/data/product.json → checkout; logic in src/lib/cart.jsx (checkoutUrlFor). -->
+    <!-- CHECKOUT: Shopify cart permalink (https://{shopifyDomain}/cart/{variantId}:{qty}).
+         Configured in src/data/product.json → checkout + offers[].shopifyVariantId; logic in src/lib/cart.jsx (checkoutUrlFor).
+         PURCHASE conversions are sent from the Shopify checkout by the "Google & YouTube" app. -->
   </head>
   <body class="bg-base text-fg antialiased">
     <a href="#main" class="skip-link">Skip to content</a>
-    <div id="root"></div>
+    <div id="root"><!--app--></div>
     <noscript>
-      <p style="padding:24px;font-family:sans-serif;color:#F6F1EB">
-        CremaVolt Portable Espresso — cordless, self-heating espresso maker. $84.99, free US shipping. Please enable JavaScript to order.
-      </p>
+      <p style="padding:24px;font-family:sans-serif;color:#F6F1EB">Please enable JavaScript to add CremaVolt to your cart.</p>
     </noscript>
     <script type="module" src="/src/main.jsx"></script>
   </body>

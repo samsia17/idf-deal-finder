@@ -2,13 +2,58 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
+  "trailingSlash": false,
   "rewrites": [
-    { "source": "/(shipping|returns|privacy-policy|terms-of-service|contact)", "destination": "/index.html" }
+    {
+      "source": "/desk",
+      "destination": "/desk/index.html"
+    },
+    {
+      "source": "/car",
+      "destination": "/car/index.html"
+    },
+    {
+      "source": "/camping",
+      "destination": "/camping/index.html"
+    },
+    {
+      "source": "/travel",
+      "destination": "/travel/index.html"
+    },
+    {
+      "source": "/gift",
+      "destination": "/gift/index.html"
+    },
+    {
+      "source": "/shipping",
+      "destination": "/shipping/index.html"
+    },
+    {
+      "source": "/returns",
+      "destination": "/returns/index.html"
+    },
+    {
+      "source": "/privacy-policy",
+      "destination": "/privacy-policy/index.html"
+    },
+    {
+      "source": "/terms-of-service",
+      "destination": "/terms-of-service/index.html"
+    },
+    {
+      "source": "/contact",
+      "destination": "/contact/index.html"
+    }
   ],
   "headers": [
     {
       "source": "/assets/(.*)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
     }
   ]
 }

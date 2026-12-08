@@ -3,7 +3,10 @@
 Premium one-page store for **CremaVolt Portable Espresso**. It's built for mobile visitors arriving from Google Ads and short video ads.
 Stack: React 18 + Vite 5 + Tailwind CSS 3. No 3D or animation libraries: the hero "render", the steam, the parallax and the extraction line are CSS/SVG, with IntersectionObserver for reveals.
 
-Lighthouse (mobile, production build, placeholder media): **Performance 99 · Accessibility 100 · Best Practices 100 · SEO 100**.
+Every page is **prerendered to static HTML** at build time, then hydrated by React. Google, AdsBot and visitors get the full content before JavaScript runs.
+Checkout runs on **Shopify** (cart permalink), and Google Ads purchase tracking comes from Shopify's Google & YouTube app. **The full Google Ads setup is in [`GOOGLE_ADS.md`](GOOGLE_ADS.md).**
+
+Lighthouse (mobile, production build, placeholder media), on `/` and `/car`: **Performance 99 · Accessibility 100 · Best Practices 100 · SEO 100** (LCP 1.4 s).
 Re-check after adding real images and videos.
 
 ## Run
@@ -12,8 +15,9 @@ Re-check after adding real images and videos.
 cd cremavolt
 npm install
 npm run dev       # http://localhost:5173
-npm run build     # production build → dist/
-npm run preview   # serve dist/ locally
+npm run build     # client build + SSR build + prerender of every page → dist/
+npm run preview   # serve dist/ locally (same routing as Vercel/Netlify)
+npm run check:launch   # lists everything still blocking an ad launch (exits 1 if any)
 ```
 
 ## Deploy
@@ -21,12 +25,12 @@ npm run preview   # serve dist/ locally
 - **Vercel:** import the repo, set **Root Directory = `cremavolt`**. `vercel.json` already sets the build command, the output folder, the policy-page rewrites and asset caching.
 - **Netlify:** set **Base directory = `cremavolt`**. `netlify.toml` already sets the build command, the publish folder, the redirects and the headers.
 
-Policy pages are served at real paths (`/shipping`, `/returns`, `/privacy-policy`, `/terms-of-service`, `/contact`) through SPA rewrites. Google Ads reviewers can open them directly.
+Pages built: `/`, ad landing pages `/desk`, `/car`, `/camping`, `/travel`, `/gift`, and policy pages `/shipping`, `/returns`, `/privacy-policy`, `/terms-of-service`, `/contact`. Each is written to `dist/<page>/index.html` with its own title, canonical and structured data.
 
 ## Edit content — one file
 
 **Everything editable is in [`src/data/product.json`](src/data/product.json):** copy, price, bundles, add-on, specs, FAQ, comparison, policies, media paths, checkout and tracking IDs.
-In dev the page reloads when you save it. At build time, `vite.config.js` reads the same file to write the `<title>`, meta description, canonical URL, Open Graph and Twitter tags, plus JSON-LD `Product` and `FAQPage` into `index.html`. Crawlers see them without running JavaScript.
+In dev the page reloads when you save it. At build time, `scripts/seo.js` reads the same file to write each page's `<title>`, meta description, canonical, Open Graph and Twitter tags, and JSON-LD: `Product` (with shipping and return details for Merchant Center once `merchant.*` is filled), `FAQPage` (answers without placeholders only) and `Organization` (once `business.*` is real).
 
 Useful switches:
 
@@ -38,6 +42,9 @@ Useful switches:
 | `addOn.enabled` | Shows the optional add-on checkbox in the bundle block. |
 | `offers[].recommended` | The offer preselected in the bundle block. |
 | `proof.logos` | Press/creator logos. The strip stays hidden while the array is empty. |
+| `landingVariants.*` | One ad landing page per key (`/car`…): eyebrow, H1, subhead, meta title. Add a key to add a page (also add it to `vercel.json` rewrites). |
+| `business.*` | Legal name, address, email, hours: shown in the footer and on `/contact` (needed for Google Ads approval). |
+| `merchant.*` | Shipping and return figures for the Product structured data. |
 
 ### Media
 
@@ -60,41 +67,46 @@ After swapping in a real anatomy photo, adjust `anatomy.callouts[].x/y` (percent
 
 Until real photography exists, the hero, anatomy, bundle, sticky bar and cart show a vector render of the product (`ProductRender.jsx`).
 
-## Checkout
+## Checkout (Shopify)
 
-The **CHECKOUT** comments are in `index.html`, `src/lib/cart.jsx` (`checkoutUrlFor`) and `src/components/CartDrawer.jsx`. Configure it in `product.json → checkout`:
-
-1. **Shopify cart permalink:** set `checkout.shopifyDomain` (e.g. `yourstore.myshopify.com`) and each `offers[].shopifyVariantId`. The cart sends the buyer to `https://domain/cart/VARIANT:QTY,...`.
-2. **Stripe Payment Links:** put one link per offer in `offers[].checkoutUrl`. This is used when the cart holds a single line.
-3. **Any hosted checkout:** set `checkout.url` (replaces `[CHECKOUT_URL_PLACEHOLDER]`).
-
-While all three are placeholders, the Checkout button shows an inline notice instead of navigating.
+`product.json → checkout.shopifyDomain` + `offers[].shopifyVariantId` (+ `addOn.shopifyVariantId`). The cart sends the buyer to the Shopify cart permalink
+`https://{shopifyDomain}/cart/{variantId}:{qty},…` and appends the landing page's `gclid`, `gbraid`, `wbraid` and `utm_*` for attribution.
+The 2-pack is its own Shopify variant priced at the bundle price. Logic: `checkoutUrlFor()` in `src/lib/cart.jsx`.
+While nothing is set, the Checkout button shows an inline notice instead of navigating. Step-by-step Shopify setup: [`GOOGLE_ADS.md`](GOOGLE_ADS.md#2-shopify-setup-about-1-hour).
 
 ## Tracking
 
 IDs go in `product.json → tracking`; the logic is in `src/lib/tracking.js`. IDs left as placeholders are ignored, so nothing loads until you add real ones.
 
-- `googleAdsId` (`AW-XXXXXXXXX`) + `conversionLabel` → Google Ads conversion fires on **begin_checkout**.
-- `ga4Id` (`G-XXXXXXXXXX`) → GA4 events: `view_item` (page load), `add_to_cart`, `begin_checkout`, with ecommerce `items`.
-- `gtmId` (`GTM-XXXXXXX`) → the same events are pushed to `window.dataLayer` in GA4 ecommerce format.
-  **Use either GTM or direct gtag, not both,** to avoid double counting.
-- `metaPixelId` → the Meta pixel code is present but commented out in `tracking.js`. Uncomment it to enable.
-- Scripts load async after the first interaction (scroll, tap or key) or after `fallbackDelayMs` (3.5 s). Set `loadStrategy: "load"` to load them straight away.
-- **Consent:** there is a Consent Mode v2 default block in `tracking.js` (look for the `CONSENT` comment). Wire a CMP before running ads in regions that require opt-in.
+- **Purchase** (primary Google Ads conversion) is sent by Shopify's *Google & YouTube* app from the checkout, with Enhanced Conversions.
+- The site sends GA4 ecommerce events `view_item`, `add_to_cart` and `begin_checkout`, with `items`. Optional **secondary** Ads conversions: `beginCheckoutLabel`, `addToCartLabel`.
+- `gtmId` → the same events are pushed to `window.dataLayer`. **Use either GTM or direct gtag, not both.**
+- The Begin checkout hit is sent before the redirect to Shopify (beacon + callback, 800 ms max).
+- Attribution: run Shopify on a subdomain (`shop.cremavolt.com`) so the Google click cookie is shared; the click and UTM parameters are also passed in the checkout URL.
+- Loading (`loadStrategy`): `idle` (default: after page load when the browser is idle, or at the first interaction), `interaction`, or `load`.
+- `metaPixelId` → the code is in `tracking.js`, commented out. **Consent:** there is a Consent Mode v2 block in `tracking.js` (`CONSENT` comment), needed only for EEA/UK traffic.
 
 ## Project structure
 
 ```
 cremavolt/
-├── index.html               # SEO tags injected at build; fonts; CHECKOUT/TRACKING notes
-├── vite.config.js           # React + SEO/JSON-LD injection from product.json
+├── GOOGLE_ADS.md            # Shopify + Google Ads setup, keywords, ad copy, assets
+├── index.html               # template: <!--SEO--> and <!--app--> filled per page at build
+├── vite.config.js           # React; dev-time SEO head; preview routing
+├── scripts/
+│   ├── seo.js               # <head> tags + JSON-LD per page
+│   ├── prerender.js         # writes dist/<page>/index.html from the SSR build
+│   └── launch-check.js      # `npm run check:launch`
 ├── tailwind.config.js       # design tokens (palette, fonts)
 ├── vercel.json / netlify.toml
 ├── public/                  # favicon, robots.txt, sitemap.xml, media/
 └── src/
     ├── data/product.json    # ← ALL CONTENT
     ├── index.css            # base styles, buttons, glass, reveal, steam, grain, reduced-motion
-    ├── main.jsx / App.jsx   # page assembly + policy-page routing
+    ├── main.jsx             # hydrates the prerendered HTML
+    ├── entry-server.jsx     # renderToString for the prerender
+    ├── routes.js            # home / ad variants / policy pages
+    ├── App.jsx              # page assembly
     ├── lib/                 # content helpers, cart (context + checkout URL), tracking, hooks
     └── components/          # one file per section + primitives (Media, Reveal, CountUp, Icons…)
 ```
@@ -118,13 +130,16 @@ cremavolt/
 - [ ] What's in the box `[LIST]` (specs)
 - [ ] No supplier logo visible in any photo or video
 
+Run `npm run check:launch` at any time to get the exact list of what's left.
+
 **Commercial and legal**
 - [ ] Shipping origin and delivery window `[X–Y DAYS]` (guarantee card, FAQ, shipping policy)
 - [ ] Return policy (announcement bar, hero trust row, bundle perks, guarantee card, FAQ, returns page)
 - [ ] 2-pack bundle price (`offers[1].price`, then set `priceIsPlaceholder: false`)
 - [ ] Add-on (optional: `addOn.*`, `enabled: true`)
-- [ ] Shipping, Returns, Privacy Policy, Terms of Service and Contact text (`policies.*`)
-- [ ] Contact email (`footer.contactEmail`)
+- [ ] Policies (`policies.*`): drafts are written. Fill in the `[…]` and have them reviewed (they are not legal advice)
+- [ ] Business identity (`business.*`: legal name, address, email, hours)
+- [ ] Merchant Center figures (`merchant.shipping.*`, `merchant.returns.days`)
 - [ ] Airline/battery answer in the FAQ (check the rules first)
 - [ ] California Prop 65 notice, if applicable
 - [ ] Payment icons: replace the text pills with official marks once your processor confirms the methods
@@ -132,7 +147,7 @@ cremavolt/
 **Media:** hero video + poster · benefits video · how-it-works · anatomy photo · 4 lifestyle shots · OG image 1200×630
 
 **Tech**
-- [ ] Checkout: Shopify domain + variant IDs, or Stripe links, or `checkout.url`
-- [ ] Google Ads ID + conversion label · GA4 ID **or** GTM ID · Meta pixel (optional) · consent setup
+- [ ] Shopify: store, `shop.` subdomain, variant IDs, payments, free US shipping, Google & YouTube app (see GOOGLE_ADS.md)
+- [ ] Google Ads ID + GA4 ID (direct gtag) · Purchase = primary conversion · auto-tagging · Meta pixel (optional)
 - [ ] Register cremavolt.com (it is used in canonical/OG/sitemap/robots: update `meta.siteUrl`, `public/sitemap.xml` and `public/robots.txt` if the domain changes)
 - [ ] Social proof: only once real reviews exist → `showSocialProof: true`

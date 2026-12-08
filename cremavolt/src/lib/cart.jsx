@@ -1,6 +1,6 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import data, { gaItem, isUnset, offerById } from "./content";
-import { track } from "./tracking";
+import { getLandingParams, track } from "./tracking";
 
 const CartContext = createContext(null);
 const KEY = "cremavolt.cart.v1";
@@ -15,30 +15,47 @@ function readStored() {
 }
 
 /**
- * CHECKOUT: connect Shopify Buy Button / Shopify Storefront API checkout URL, or Stripe Payment Link.
- * Resolution order:
- *  1. checkout.shopifyDomain set AND every line has a shopifyVariantId → Shopify cart permalink
- *     https://{domain}/cart/{variantId}:{qty},{variantId}:{qty}
- *  2. A single line whose offer has its own checkoutUrl (e.g. one Stripe Payment Link per offer)
- *  3. checkout.url (generic hosted checkout)
- * Returns null while everything is still a placeholder.
+ * CHECKOUT (Shopify): builds a Shopify cart permalink
+ *   https://{shopifyDomain}/cart/{variantId}:{qty},{variantId}:{qty}?gclid=…&utm_source=…
+ * from product.json → checkout.shopifyDomain and offers[].shopifyVariantId / addOn.shopifyVariantId.
+ * The 2-pack is its own Shopify variant, so a line of "duo" × 1 = one 2-pack.
+ * Falls back to checkout.fallbackUrl if a variant ID is missing; returns null while unset.
  */
 export function checkoutUrlFor(lines) {
   const c = data.checkout;
   const offers = lines.map((l) => ({ ...l, offer: offerById(l.id) }));
+  let url = null;
   if (c.shopifyDomain && offers.length && offers.every((l) => l.offer.shopifyVariantId)) {
-    const path = offers.map((l) => `${l.offer.shopifyVariantId}:${l.qty}`).join(",");
-    return `https://${c.shopifyDomain.replace(/^https?:\/\//, "").replace(/\/$/, "")}/cart/${path}`;
+    const host = c.shopifyDomain.replace(/^https?:\/\//, "").replace(/\/.*$/, "");
+    url = `https://${host}/cart/${offers.map((l) => `${l.offer.shopifyVariantId}:${l.qty}`).join(",")}`;
+  } else if (!isUnset(c.fallbackUrl)) {
+    url = c.fallbackUrl;
   }
-  if (offers.length === 1 && !isUnset(offers[0].offer.checkoutUrl)) return offers[0].offer.checkoutUrl;
-  return isUnset(c.url) ? null : c.url;
+  if (!url) return null;
+
+  // Carry the ad click / UTM parameters into the checkout for attribution.
+  const params = getLandingParams();
+  if (Object.keys(params).length) {
+    const u = new URL(url);
+    Object.entries(params).forEach(([k, v]) => u.searchParams.set(k, v));
+    url = u.toString();
+  }
+  return url;
 }
 
 export function CartProvider({ children }) {
-  const [lines, setLines] = useState(readStored);
+  // Start empty so the prerendered HTML and the first client render match; load storage after.
+  const [lines, setLines] = useState([]);
   const [open, setOpen] = useState(false);
+  const loaded = useRef(false);
 
   useEffect(() => {
+    setLines(readStored());
+    loaded.current = true;
+  }, []);
+
+  useEffect(() => {
+    if (!loaded.current) return;
     try {
       localStorage.setItem(KEY, JSON.stringify(lines));
     } catch {

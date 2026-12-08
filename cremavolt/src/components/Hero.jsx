@@ -67,7 +67,8 @@ function Callout({ c, className = "" }) {
   );
 }
 
-export default function Hero() {
+export default function Hero({ variant }) {
+  const copy = { ...h, ...(variant || {}) };
   const { add } = useCart();
   const reduced = usePrefersReducedMotion();
   const sectionRef = useRef(null);
@@ -167,15 +168,15 @@ export default function Hero() {
 
         {/* Copy + buy box */}
         <div className="order-2 lg:order-1 lg:col-span-6 lg:pr-6">
-          <p className="eyebrow eyebrow-dot mb-2.5 md:mb-5">{h.eyebrow}</p>
+          <p className="eyebrow eyebrow-dot mb-2.5 md:mb-5">{copy.eyebrow}</p>
           <h1 id="hero-title" className="h1 text-fg">
-            {h.headline.before}
+            {copy.headline.before}
             <em className="font-serif font-normal not-italic text-crema" style={{ fontStyle: "italic", letterSpacing: "-0.01em" }}>
-              {h.headline.accent}
+              {copy.headline.accent}
             </em>
-            {h.headline.after}
+            {copy.headline.after}
           </h1>
-          <p className="mt-3 max-w-[46ch] text-[14.5px] leading-normal text-fg2 md:mt-6 md:text-lg md:leading-relaxed">{h.subhead}</p>
+          <p className="mt-3 max-w-[46ch] text-[14.5px] leading-normal text-fg2 md:mt-6 md:text-lg md:leading-relaxed">{copy.subhead}</p>
 
           <div className="mt-4 flex items-baseline gap-3 md:mt-8">
             <span className="font-display text-[28px] font-medium tracking-tight text-fg md:text-4xl">{money(data.pricing.price)}</span>

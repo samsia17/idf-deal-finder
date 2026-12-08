@@ -1,17 +1,18 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import data from "../lib/content";
 import Icon from "./Icons";
 
 const KEY = "cremavolt.announce.dismissed";
 
 export default function AnnouncementBar() {
-  const [hidden, setHidden] = useState(() => {
+  const [hidden, setHidden] = useState(false);
+  useEffect(() => {
     try {
-      return sessionStorage.getItem(KEY) === "1";
+      if (sessionStorage.getItem(KEY) === "1") setHidden(true);
     } catch {
-      return false;
+      /* ignore */
     }
-  });
+  }, []);
   if (!data.announcement.enabled || hidden) return null;
 
   const dismiss = () => {

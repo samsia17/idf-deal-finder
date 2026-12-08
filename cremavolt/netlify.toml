@@ -2,30 +2,8 @@
   command = "npm run build"
   publish = "dist"
 
-[[redirects]]
-  from = "/shipping"
-  to = "/index.html"
-  status = 200
-
-[[redirects]]
-  from = "/returns"
-  to = "/index.html"
-  status = 200
-
-[[redirects]]
-  from = "/privacy-policy"
-  to = "/index.html"
-  status = 200
-
-[[redirects]]
-  from = "/terms-of-service"
-  to = "/index.html"
-  status = 200
-
-[[redirects]]
-  from = "/contact"
-  to = "/index.html"
-  status = 200
+# Every page (/, /desk, /car, /camping, /travel, /gift, /shipping, /returns, /privacy-policy,
+# /terms-of-service, /contact) is prerendered to dist/<page>/index.html, which Netlify serves directly.
 
 [[headers]]
   for = "/assets/*"

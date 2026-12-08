@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import data, { gaItem } from "./lib/content";
 import { CartProvider } from "./lib/cart";
 import { track } from "./lib/tracking";
+import { resolveRoute } from "./routes";
 import AnnouncementBar from "./components/AnnouncementBar";
 import Header from "./components/Header";
 import Hero from "./components/Hero";
@@ -24,29 +25,28 @@ import StickyBar from "./components/StickyBar";
 import CartDrawer from "./components/CartDrawer";
 import PolicyPage from "./components/PolicyPage";
 
-const slug = window.location.pathname.replace(/^\/|\/$/g, "");
-const policySlug = data.policies[slug] ? slug : null;
-
-export default function App() {
+export default function App({ path = "/" }) {
   const footerRef = useRef(null);
+  const route = resolveRoute(path);
+  const isPolicy = route.type === "policy";
 
   useEffect(() => {
-    if (policySlug) return;
+    if (isPolicy) return;
     const single = data.offers[0];
     track("view_item", { value: single.price, items: [gaItem(single, 1)] });
-  }, []);
+  }, [isPolicy]);
 
   return (
     <CartProvider>
       <div className="grain" aria-hidden="true" />
       <AnnouncementBar />
-      <Header home={!policySlug} />
-      <main id="main" className={policySlug ? "" : "pb-[68px] md:pb-0"}>
-        {policySlug ? (
-          <PolicyPage slug={policySlug} />
+      <Header home={!isPolicy} />
+      <main id="main" className={isPolicy ? "" : "pb-[68px] md:pb-0"}>
+        {isPolicy ? (
+          <PolicyPage slug={route.slug} />
         ) : (
           <>
-            <Hero />
+            <Hero variant={route.variant} />
             <ProofStrip />
             <ProblemSolution />
             <Benefits />
@@ -65,7 +65,7 @@ export default function App() {
         )}
       </main>
       <Footer ref={footerRef} />
-      {!policySlug && <StickyBar footerRef={footerRef} />}
+      {!isPolicy && <StickyBar footerRef={footerRef} />}
       <CartDrawer />
     </CartProvider>
   );
