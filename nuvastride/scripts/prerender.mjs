@@ -19,7 +19,7 @@ html = html.replace('<!--app-html-->', render())
 
 const assets = readdirSync(join(dist, 'assets'))
 const font = assets.find((f) => /space-grotesk-latin-wght-normal.*\.woff2$/.test(f))
-const preload = font ? `<link rel="preload" href="/assets/${font}" as="font" type="font/woff2" crossorigin />` : ''
+const preload = font ? `<link rel="preload" href="./assets/${font}" as="font" type="font/woff2" crossorigin />` : ''
 html = html.replace('<!--preload-fonts-->', preload)
 
 writeFileSync(htmlPath, html)

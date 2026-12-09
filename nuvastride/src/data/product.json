@@ -333,8 +333,8 @@
     "links": [
       { "label": "Shipping", "href": "#shipping" },
       { "label": "Returns", "href": "#shipping" },
-      { "label": "Privacy Policy", "href": "/privacy.html" },
-      { "label": "Terms of Service", "href": "/terms.html" },
+      { "label": "Privacy Policy", "href": "privacy.html" },
+      { "label": "Terms of Service", "href": "terms.html" },
       { "label": "Contact", "href": "mailto:{contactEmail}" }
     ],
     "disclaimer": "Seated use only. Read all instructions before use. Calorie readings are estimates.",

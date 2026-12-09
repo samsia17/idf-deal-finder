@@ -76,6 +76,7 @@ function productHead() {
 
       const head = `
     <title>${esc(seo.title)}</title>
+    <meta name="claude:search" content="Product landing page for an electric under-desk mini elliptical. Visitors read features, specs and FAQ, pick a single unit or a two-pack and add it to a cart. Dark, premium tech-brand look with lime accents and amber LED-style numbers. A DTC single-product store page." />
     <meta name="description" content="${esc(seo.description)}" />
     <link rel="canonical" href="${esc(url)}" />
     <meta name="theme-color" content="${esc(site.themeColor)}" />
@@ -106,5 +107,6 @@ function productHead() {
 
 export default defineConfig({
   plugins: [react(), tailwindcss(), productHead()],
+  base: './', // relative asset paths: works at a domain root, in a sub-folder or as a hosted preview
   build: { target: 'es2020', cssCodeSplit: false },
 })
