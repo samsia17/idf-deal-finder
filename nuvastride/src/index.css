@@ -88,16 +88,17 @@
   .h3 { @apply text-xl md:text-2xl font-medium; letter-spacing: -0.015em; }
   .lead { @apply text-fg-2 text-base md:text-lg max-w-[68ch]; }
 
+  /* Section label: sentence case, warm and human (not "tech" caps) */
   .eyebrow {
-    @apply font-mono text-[11px] md:text-xs uppercase text-fg-2 inline-flex items-center gap-2;
-    letter-spacing: 0.12em;
+    @apply font-sans text-sm md:text-[15px] font-medium text-lime inline-flex items-center gap-2.5;
   }
   .eyebrow::before {
     content: '';
-    @apply inline-block h-px w-6 bg-lime;
+    @apply inline-block h-1.5 w-1.5 rounded-full bg-lime;
+    box-shadow: 0 0 10px rgb(200 255 61 / 0.7);
   }
-  .on-light .eyebrow { color: #4a4f57; }
-  .on-light .eyebrow::before { background: var(--color-paper-ink); }
+  .on-light .eyebrow { color: var(--color-lime-deep); }
+  .on-light .eyebrow::before { background: var(--color-lime-deep); box-shadow: none; }
 
   .mono-label {
     @apply font-mono text-[11px] uppercase;
@@ -201,7 +202,7 @@
   row-gap: 12px;
 }
 .hero-media { display: flex; justify-content: center; }
-.hero-media > * { height: clamp(130px, 22svh, 300px); width: auto; max-width: 100%; }
+.hero-media > * { height: clamp(120px, 20svh, 300px); width: auto; max-width: 100%; }
 @media (min-width: 1024px) {
   .hero-grid {
     grid-template-columns: 1.05fr 1fr;

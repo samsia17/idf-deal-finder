@@ -152,7 +152,7 @@ export default function Hero() {
             <div className="flex items-baseline gap-3">
               <span className="font-mono text-2xl md:text-3xl text-fg tabular-nums">{money(d.pricing.price)}</span>
               {d.pricing.compareAtPrice && <s className="font-mono text-fg-2">{money(d.pricing.compareAtPrice)}</s>}
-              <span className="mono-label text-lime text-[10px] sm:text-[11px]">
+              <span className="text-sm text-lime">
                 · <Txt>{h.priceNote}</Txt>
               </span>
             </div>

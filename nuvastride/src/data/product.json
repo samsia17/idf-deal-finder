@@ -15,7 +15,7 @@
 
   "seo": {
     "title": "Nuvastride Desk Elliptical | Electric Under-Desk Elliptical with Remote & LED Display",
-    "description": "A compact electric under-desk elliptical with 12 speeds, remote control and LED display. Keep moving through your workday. Free US shipping.",
+    "description": "Sit less, move more. A quiet-by-design under-desk elliptical with 12 speeds and a remote, so you stay active through your workday. Free US shipping.",
     "ogImage": "/og-placeholder.png",
     "ogImageAlt": "Nuvastride Desk Elliptical, a matte black under-desk elliptical with lime light strips",
     "twitterHandle": "",
@@ -71,9 +71,9 @@
   "headerCta": "Shop now",
 
   "hero": {
-    "eyebrow": "Under-desk electric elliptical",
+    "eyebrow": "Move more, even on your busiest days",
     "title": "Keep moving. Stay in flow.",
-    "subtitle": "A compact electric elliptical that slides under your desk, so your legs keep moving through calls, emails and editing sessions.",
+    "subtitle": "Nuvastride slides under your desk and keeps your legs gently moving while you work. Sitting time, turned into moving time.",
     "primaryCta": "Get yours — {price}",
     "secondaryCta": "Watch it in action",
     "secondaryHref": "#features",
@@ -111,22 +111,54 @@
   },
 
   "problem": {
-    "eyebrow": "The desk day",
-    "title": "Sitting all day is the default. It doesn't have to be.",
-    "body": "Back-to-back calls. A long edit. One more email thread. Desk days stack up, and most of them happen in the same chair, legs parked under the same desk. Nuvastride gives your legs something to do while your hands and head stay on the work.",
+    "eyebrow": "Why it matters",
+    "title": "Your body wasn't made to sit all day.",
+    "body": "Most of us spend the day in a chair: commute, desk, couch. It's not a lack of willpower, it's how modern days are built. The good news from the research is simple: you don't need a gym session to start feeling the difference. Small amounts of movement, spread across the day, count.",
+    "media": {
+      "src": "",
+      "width": 1200,
+      "height": 1500,
+      "alt": "Person working at a home desk with their feet on the Nuvastride Desk Elliptical",
+      "placeholder": "[LIFESTYLE PHOTO: someone working at a home desk, feet on the elliptical, warm daylight, smiling]",
+      "ratio": "4/5",
+      "size": "1200×1500"
+    },
+    "facts": [
+      {
+        "stat": "6½ hrs",
+        "title": "The average American sits about 6½ hours a day.",
+        "text": "And that's before evenings on the couch. Sitting time has gone up, not down, over the last decade.",
+        "source": { "label": "Yang et al., JAMA 2019", "url": "https://doi.org/10.1001/jama.2019.3636" }
+      },
+      {
+        "stat": "Any",
+        "title": "Any movement beats sitting still.",
+        "text": "The World Health Organization says replacing sitting time with activity of any intensity, even light, brings health benefits.",
+        "source": { "label": "WHO Guidelines on Physical Activity and Sedentary Behaviour, 2020", "url": "https://www.who.int/publications/i/item/9789240015128" }
+      },
+      {
+        "stat": "150 min",
+        "title": "The weekly goal can be split into small pieces.",
+        "text": "The CDC recommends 150 minutes of moderate activity a week, and says short sessions add up. Some is better than none.",
+        "source": { "label": "CDC, Physical Activity Guidelines for Adults", "url": "https://www.cdc.gov/physical-activity-basics/guidelines/adults.html" }
+      }
+    ],
+    "helpsTitle": "How Nuvastride helps",
     "points": [
-      { "icon": "motion", "title": "Move while you work", "text": "Steady, low-effort motion under the desk while you type, read or talk." },
-      { "icon": "remote", "title": "Change speed from the remote", "text": "Start, stop and adjust pace without reaching under the desk." },
-      { "icon": "desk", "title": "Fits under most desks [CONFIRM CLEARANCE]", "text": "A low profile designed to slide beneath a standard desk. Unit height: [H]." }
-    ]
+      { "icon": "motion", "title": "Turn sitting time into moving time", "text": "Keep your legs moving through calls, emails and long sessions, without leaving your desk." },
+      { "icon": "grip", "title": "Gentle, low-impact motion", "text": "Your feet stay on the footplates the whole time, for a smooth stride with no pounding." },
+      { "icon": "gauge", "title": "Supports your fitness goals", "text": "Staying active through the day is one part of keeping in shape and managing your weight, alongside how you eat, sleep and exercise. The console tracks estimated calories so you can watch your movement add up." },
+      { "icon": "desk", "title": "Easy to stick with", "text": "No gym trip, no changing clothes, no extra time in your day. Press start and keep working." }
+    ],
+    "disclaimer": "Nuvastride is not a medical device and is not intended to diagnose, treat or prevent any condition. Individual results vary. Talk to your doctor before starting a new activity routine."
   },
 
   "benefits": {
     "eyebrow": "Features",
-    "title": "Everything you need. Nothing you'll trip over.",
+    "title": "Made to fit into your day, not take it over.",
     "feature": {
-      "title": "Built for the workday",
-      "text": "Keep a steady rhythm under the desk while you stay on the call.",
+      "title": "Stay active without stepping away",
+      "text": "Keep a steady, comfortable rhythm under the desk while you stay on the call.",
       "media": {
         "src": "",
         "poster": "",
@@ -136,12 +168,12 @@
       }
     },
     "cards": [
-      { "icon": "gauge", "title": "12 speed levels", "text": "Find your pace, from gentle to brisk.", "stat": 12 },
-      { "icon": "remote", "title": "Remote control", "text": "Start, stop, change mode and direction without bending down." },
-      { "icon": "display", "title": "LED console", "text": "Time, distance, speed, count and estimated calories at a glance." },
-      { "icon": "direction", "title": "Forward or reverse", "text": "Switch direction with the remote." },
-      { "icon": "grip", "title": "Textured non-slip footplates", "text": "Stable footing, session after session." },
-      { "icon": "layers", "title": "Low-profile design", "text": "Sits under the desk and out of the way." }
+      { "icon": "gauge", "title": "12 speed levels", "text": "Start gentle on busy days, pick up the pace when you have more energy.", "stat": 12 },
+      { "icon": "remote", "title": "Remote control", "text": "Start, stop or change pace without bending down or breaking your focus." },
+      { "icon": "display", "title": "LED console", "text": "See your time, distance and estimated calories grow over the day." },
+      { "icon": "direction", "title": "Forward or reverse", "text": "Switch direction with the remote to vary the motion." },
+      { "icon": "grip", "title": "Textured non-slip footplates", "text": "Textured surfaces keep your feet steady and comfortable." },
+      { "icon": "layers", "title": "Low-profile design", "text": "Sits quietly under the desk and out of the way." }
     ]
   },
 
@@ -310,6 +342,8 @@
     "title": "Questions, answered.",
     "items": [
       { "q": "Will it fit under my desk?", "a": "Measure from the floor to the underside of your desk. The unit is [HEIGHT] high and [LENGTH] long, and you'll want some extra room for your knees at the top of each stride. See the desk fit guide above." },
+      { "q": "Can it help me lose weight?", "a": "It can be one helpful part of a healthier routine. Moving instead of sitting uses more energy than sitting still, and the console shows estimated calories so you can see it add up. Weight depends on many things, including what you eat, how you sleep and your overall activity, so it's not a stand-alone weight-loss solution and results vary from person to person." },
+      { "q": "I don't really exercise. Is it for me?", "a": "That's exactly who it's designed for: people who want to move more without carving out gym time. Start at a low speed for short sessions and build up. If you have a health condition, joint issues or are pregnant, check with your doctor first." },
       { "q": "Is it quiet enough for calls?", "a": "It's designed for seated desk use and designed to be quiet. [CONFIRM NOISE LEVEL ON SAMPLE]" },
       { "q": "Does the motor move my legs, or do I pedal?", "a": "In auto mode the motor drives the footplates at the speed you choose and your legs follow the motion. [CONFIRM MANUAL MODE BEHAVIOR ON SAMPLE]" },
       { "q": "How many speeds are there?", "a": "12 speed levels, adjustable from the console or the remote." },
@@ -324,12 +358,12 @@
 
   "finalCta": {
     "title": "Your desk. Your pace.",
-    "text": "Free US shipping. 30-day returns [PLACEHOLDER].",
+    "text": "Small moves, every day. Your body will thank you. Free US shipping, 30-day returns [PLACEHOLDER].",
     "cta": "Get yours — {price}"
   },
 
   "footer": {
-    "tagline": "Motion for the desk generation.",
+    "tagline": "Sit less. Move more. Feel more like yourself.",
     "links": [
       { "label": "Shipping", "href": "#shipping" },
       { "label": "Returns", "href": "#shipping" },
@@ -337,7 +371,7 @@
       { "label": "Terms of Service", "href": "terms.html" },
       { "label": "Contact", "href": "mailto:{contactEmail}" }
     ],
-    "disclaimer": "Seated use only. Read all instructions before use. Calorie readings are estimates.",
+    "disclaimer": "Seated use only. Read all instructions before use. Calorie readings are estimates. Not a medical device. Consult your doctor before starting a new activity routine.",
     "smallPrint": "Nuvastride is not affiliated with any other elliptical brand."
   },
 
