@@ -11,7 +11,14 @@ const c = data.cart;
 const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
 export default function CartDrawer() {
-  const { lines, open, setOpen, setQty, remove, subtotal } = useCart();
+  const { lines, open, setOpen, setQty, remove, subtotal, add } = useCart();
+  const duo = data.offers.find((o) => o.qty > 1);
+  const save = duo ? +(data.offers[0].price * duo.qty - duo.price).toFixed(2) : 0;
+  const canUpsell = duo && save > 0 && !lines.some((l) => l.id === duo.id) && lines.some((l) => l.id === "single" && l.qty === 1);
+  const upgrade = () => {
+    remove("single");
+    add(duo.id, 1);
+  };
   const panelRef = useRef(null);
   const lastFocus = useRef(null);
   const [notice, setNotice] = useState("");
@@ -74,11 +81,17 @@ export default function CartDrawer() {
           </button>
         </div>
 
+        {lines.length > 0 && (
+          <p className="flex items-center gap-2 bg-deal-soft px-6 py-2.5 text-[13.5px] font-semibold text-deal">
+            <Icon name="truck" size={16} strokeWidth={2} />
+            {c.freeShip}
+          </p>
+        )}
         <div className="flex-1 overflow-y-auto px-6 py-4">
           {lines.length === 0 ? (
             <div className="flex h-full flex-col items-center justify-center text-center">
               <p className="text-fg2">{c.empty}</p>
-              <a href="#shop" onClick={() => setOpen(false)} className="btn btn-ghost btn-sm mt-6">Shop CremaVolt</a>
+              <a href="#top" onClick={() => setOpen(false)} className="btn btn-ghost btn-sm mt-6">Shop CremaVolt</a>
             </div>
           ) : (
             <ul className="divide-y divide-fg/[0.08]">
@@ -117,20 +130,37 @@ export default function CartDrawer() {
               })}
             </ul>
           )}
+          {canUpsell && (
+            <div className="mt-2 flex items-center gap-3 rounded-2xl border-2 border-dashed border-copper/50 bg-white p-4">
+              <div className="min-w-0 flex-1">
+                <p className="text-[14.5px] font-bold text-fg">{c.upsell.title.replace("{save}", money(save))}</p>
+                <p className="text-[13px] text-fg2">{c.upsell.body}</p>
+              </div>
+              <button type="button" onClick={upgrade} className="btn btn-primary btn-sm shrink-0">{c.upsell.cta}</button>
+            </div>
+          )}
         </div>
 
         {lines.length > 0 && (
           <div className="border-t hairline px-6 pb-[max(24px,env(safe-area-inset-bottom))] pt-5">
             <dl className="space-y-2 text-[15px]">
               <div className="flex justify-between text-fg2"><dt>Subtotal</dt><dd className="text-fg">{money(subtotal)}</dd></div>
-              <div className="flex justify-between text-fg2"><dt>{c.shippingLabel}</dt><dd className="text-copper">{c.shippingValue}</dd></div>
+              <div className="flex justify-between text-fg2"><dt>{c.shippingLabel}</dt><dd className="font-semibold text-deal">{c.shippingValue}</dd></div>
             </dl>
             <button type="button" onClick={checkout} className="btn btn-primary mt-5 w-full">
               {c.checkoutLabel} — {money(subtotal)}
-              <span className="charge-dot" aria-hidden="true" />
+              <Icon name="lock" size={17} strokeWidth={2} />
             </button>
             {notice && <p role="status" className="mt-3 rounded-xl border border-dashed border-copper/40 p-3 text-[13px] leading-relaxed text-copper">{notice}</p>}
-            <p className="mt-3 text-center text-[12.5px] text-muted">{c.note}</p>
+            <ul className="mt-3 flex flex-wrap justify-center gap-x-4 gap-y-1">
+              {c.trust.map((t) => (
+                <li key={t} className="flex items-center gap-1.5 text-[12.5px] text-fg2">
+                  <Icon name="check" size={13} strokeWidth={2.4} className="text-deal" />
+                  {t}
+                </li>
+              ))}
+            </ul>
+            <p className="mt-2 text-center text-[12.5px] text-muted">{c.note}</p>
             <PaymentIcons className="mt-4 justify-center" />
           </div>
         )}

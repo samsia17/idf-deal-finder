@@ -113,6 +113,16 @@ cremavolt/
 
 ## Design and accessibility notes
 
+- **v3: conversion-first layout.** The page is built like an e-commerce product page; it's about 40% shorter than v2.
+  - **Hero = buy box.** The iconic visual sits in a gallery with photo slots (`hero.gallery`). Next to it: benefit bullets, the pack picker with the computed saving, the CTA, delivery, returns and payment info, and accordions for box contents, specs and shipping.
+  - **Sections:** trust bar, "Why it's worth it", savings calculator (`savings`), how it works, comparison against coffee shop, instant coffee and manual makers, use cases, 30-day risk-free, good to know, FAQ (first 6 questions, then "show all"), final CTA.
+  - **Cart:** free-shipping confirmation, and a one-click upgrade to the 2-pack whenever the cart holds a single unit.
+  - **Colors:** one vivid orange `#C2410C` for every buy action (5.2:1 with white), green `#15803D` for savings and trust ticks, a dark espresso `#1C1210` stage and bands, cream backgrounds.
+  - **Compliance rules kept:**
+    - no fake urgency, scarcity or countdowns;
+    - no invented reviews;
+    - "Best value" is backed by the per-unit price;
+    - savings come only from the visitor's own numbers.
 - **v2 look (warm and welcoming).** At the owner's request, the dark "tech" palette from the original brief was replaced with a lighter, everyday style aimed at a broad audience:
   - cream backgrounds `#FBF6EF` / `#F3EADF`;
   - espresso-brown text `#2B1E16` (about 15:1);

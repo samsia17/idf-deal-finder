@@ -21,18 +21,18 @@ function Text({ children }) {
 export default function GoodToKnow() {
   if (!g) return null;
   return (
-    <section id="good-to-know" aria-labelledby="gtk-title" className="section bg-base2">
+    <section id="good-to-know" aria-labelledby="gtk-title" className="section bg-base">
       <div className="container-x">
         <SectionHead eyebrow={g.eyebrow} heading={g.heading} sub={g.sub} id="gtk-title" />
-        <ul className="mt-10 grid gap-3 md:mt-14 md:grid-cols-2 md:gap-4">
+        <ul className="mt-8 grid gap-x-8 gap-y-5 md:mt-10 md:grid-cols-2">
           {g.items.map((it, i) => (
-            <Reveal as="li" key={it.title} i={i % 4} className="flex gap-4 rounded-card bg-white p-5 shadow-card md:p-6">
-              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-copper/[0.1] text-copper">
-                <Icon name={it.icon} size={19} />
+            <Reveal as="li" key={it.title} i={i % 4} className="flex gap-3.5">
+              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-base3 text-fg2">
+                <Icon name={it.icon} size={18} />
               </span>
               <div>
-                <h3 className="text-[16px] font-semibold leading-snug text-fg md:text-[17px]"><Text>{it.title}</Text></h3>
-                <p className="mt-1.5 text-[14.5px] leading-relaxed text-fg2"><Text>{it.body}</Text></p>
+                <h3 className="text-[15.5px] font-semibold leading-snug text-fg"><Text>{it.title}</Text></h3>
+                <p className="mt-1 text-[14px] leading-relaxed text-fg2"><Text>{it.body}</Text></p>
               </div>
             </Reveal>
           ))}

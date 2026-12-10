@@ -6,17 +6,13 @@ import { resolveRoute } from "./routes";
 import AnnouncementBar from "./components/AnnouncementBar";
 import Header from "./components/Header";
 import Hero from "./components/Hero";
-import ProofStrip from "./components/ProofStrip";
-import ProblemSolution from "./components/ProblemSolution";
 import Benefits from "./components/Benefits";
 import HowItWorks from "./components/HowItWorks";
-import Anatomy from "./components/Anatomy";
 import UseCases from "./components/UseCases";
-import Specs from "./components/Specs";
-import Compatibility from "./components/Compatibility";
 import Comparison from "./components/Comparison";
+import TrustBar from "./components/TrustBar";
+import Savings from "./components/Savings";
 import GoodToKnow from "./components/GoodToKnow";
-import Bundles from "./components/Bundles";
 import SocialProof from "./components/SocialProof";
 import Guarantee from "./components/Guarantee";
 import FAQ from "./components/FAQ";
@@ -47,19 +43,15 @@ export default function App({ path = "/" }) {
         ) : (
           <>
             <Hero variant={route.variant} />
-            <ProofStrip />
-            <ProblemSolution />
+            <TrustBar />
             <Benefits />
+            <Savings />
             <HowItWorks />
-            <Anatomy />
-            <UseCases />
-            <Specs />
-            <Compatibility />
             <Comparison />
-            <GoodToKnow />
-            <Bundles />
+            <UseCases />
             <SocialProof />
             <Guarantee />
+            <GoodToKnow />
             <FAQ />
             <FinalCTA />
           </>

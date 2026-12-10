@@ -67,7 +67,7 @@ export default function HowItWorks() {
                 <defs>
                   <linearGradient id="flow-grad" x1="0" x2="0" y1="0" y2="1">
                     <stop offset="0" stopColor="#3b1f0f" />
-                    <stop offset="0.7" stopColor="#9a4f22" />
+                    <stop offset="0.7" stopColor="#c2410c" />
                     <stop offset="1" stopColor="#c98a5b" />
                   </linearGradient>
                 </defs>
@@ -98,9 +98,9 @@ export default function HowItWorks() {
                   <span
                     className="relative z-10 grid h-12 w-12 shrink-0 place-items-center rounded-full border font-sans text-[15px] font-semibold transition-colors duration-500"
                     style={{
-                      borderColor: on ? "#9A4F22" : "rgba(43,30,22,0.15)",
-                      background: on ? "#9A4F22" : "#FFFFFF",
-                      color: on ? "#FFF8F0" : "#7A6454",
+                      borderColor: on ? "#c2410c" : "rgba(43,30,22,0.15)",
+                      background: on ? "#c2410c" : "#FFFFFF",
+                      color: on ? "#ffffff" : "#7A6454",
                     }}
                   >
                     {Number(s.num)}

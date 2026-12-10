@@ -40,7 +40,7 @@ export function launchIssues(d) {
     ["hero.media.poster|image", d.hero.media.poster || d.hero.media.image],
     ["benefits.video.src", d.benefits.video.src],
     ["howItWorks.media.src", d.howItWorks.media.src],
-    ["anatomy.media.src", d.anatomy.media.src],
+    ...d.hero.gallery.map((g, i) => [`hero.gallery[${i}].src`, g.src]),
     ...d.useCases.items.map((it, i) => [`useCases.items[${i}].media.src`, it.media.src]),
   ];
   media.forEach(([p, v]) => !v && issues.push(`${p}: no media yet`));

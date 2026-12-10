@@ -35,6 +35,8 @@ function Item({ q, a, open, onToggle }) {
 
 export default function FAQ() {
   const [open, setOpen] = useState(0);
+  const [all, setAll] = useState(false);
+  const shown = all ? f.items : f.items.slice(0, f.initialCount || 6);
   return (
     <section id="faq" aria-labelledby="faq-title" className="section on-light bg-ivory text-ink">
       <div className="container-x grid gap-10 lg:grid-cols-12 lg:gap-16">
@@ -46,9 +48,14 @@ export default function FAQ() {
           </Reveal>
         </div>
         <Reveal i={1} className="border-t border-ink/15 lg:col-span-8">
-          {f.items.map((it, i) => (
+          {shown.map((it, i) => (
             <Item key={it.q} q={it.q} a={it.a} open={open === i} onToggle={() => setOpen(open === i ? -1 : i)} />
           ))}
+          {!all && f.items.length > shown.length && (
+            <button type="button" onClick={() => setAll(true)} className="btn btn-ghost btn-sm mt-6">
+              Show all {f.items.length} questions
+            </button>
+          )}
         </Reveal>
       </div>
     </section>

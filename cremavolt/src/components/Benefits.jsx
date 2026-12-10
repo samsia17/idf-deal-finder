@@ -16,7 +16,7 @@ function Card({ item, i, wide }) {
     >
       <div aria-hidden="true" className="pointer-events-none absolute -right-16 -top-16 h-40 w-40 rounded-full opacity-0 transition-opacity duration-500 group-hover:opacity-100" style={{ background: "radial-gradient(circle, rgba(201,138,91,0.18), transparent 70%)" }} />
       <div className="flex items-start justify-between">
-        <span className="grid h-10 w-10 place-items-center rounded-full bg-copper/[0.08] text-copper md:h-11 md:w-11">
+        <span className="grid h-10 w-10 place-items-center rounded-full bg-copper text-white md:h-11 md:w-11">
           <Icon name={item.icon} size={20} />
         </span>
         {item.stat && (
@@ -26,7 +26,7 @@ function Card({ item, i, wide }) {
           </span>
         )}
       </div>
-      <div className="mt-8 md:mt-12">
+      <div className="mt-5 md:mt-8">
         <h3 className="text-[17px] font-medium leading-snug text-fg md:text-xl">
           {item.title}
           {item.confirm && <Confirm />}
@@ -42,7 +42,7 @@ export default function Benefits() {
     <section id="features" aria-labelledby="features-title" className="section bg-base2">
       <div className="container-x">
         <SectionHead eyebrow={b.eyebrow} heading={b.heading} sub={b.sub} id="features-title" />
-        <div className="mt-12 grid grid-cols-2 gap-3 md:mt-16 md:gap-4 lg:grid-cols-4 lg:grid-rows-[repeat(3,minmax(210px,auto))]">
+        <div className="mt-8 grid grid-cols-2 gap-3 md:mt-10 md:gap-4 lg:grid-cols-4 lg:grid-rows-[repeat(3,minmax(170px,auto))]">
           <Reveal id="watch" className="relative col-span-2 overflow-hidden rounded-card border border-fg/10 lg:row-span-2" style={{ scrollMarginTop: 96 }}>
             <Media
               src={b.video.src}

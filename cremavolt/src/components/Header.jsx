@@ -27,7 +27,7 @@ export default function Header({ home = true }) {
         </nav>
 
         <div className="flex items-center gap-2">
-          <a href={link("#shop")} className="btn btn-primary btn-sm hidden md:inline-flex">
+          <a href={link("#top")} className="btn btn-primary btn-sm hidden md:inline-flex">
             Shop now
             <span className="charge-dot" aria-hidden="true" />
           </a>

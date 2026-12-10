@@ -44,12 +44,11 @@ export default function StickyBar({ footerRef }) {
           <div className="min-w-0 flex-1">
             <p className="truncate text-[13.5px] font-medium text-fg md:text-[15px]">{data.stickyBar.label}</p>
             <p className="truncate whitespace-nowrap font-mono text-[13px] text-fg2 md:text-[13px]">
-              {money(data.pricing.price)} <span className="text-muted">·</span> <span className="text-copper">{data.pricing.shippingNote}</span>
+              {money(data.pricing.price)} <span className="text-muted">·</span> <span className="font-semibold text-deal">{data.pricing.shippingNote}</span>
             </p>
           </div>
           <button type="button" onClick={() => add("single", 1)} className="btn btn-primary btn-sm shrink-0 !min-h-[44px] md:!min-h-[48px] md:!px-7">
             {data.stickyBar.cta}
-            <span className="charge-dot" aria-hidden="true" />
           </button>
         </div>
       </div>

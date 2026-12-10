@@ -34,7 +34,7 @@
   },
   "nav": [
     {
-      "label": "Features",
+      "label": "Why CremaVolt",
       "href": "#features"
     },
     {
@@ -42,8 +42,8 @@
       "href": "#how-it-works"
     },
     {
-      "label": "Specs",
-      "href": "#specs"
+      "label": "Compare",
+      "href": "#compare"
     },
     {
       "label": "FAQ",
@@ -51,23 +51,13 @@
     }
   ],
   "hero": {
-    "eyebrow": "The espresso maker that goes where you go",
+    "eyebrow": "Portable espresso maker · Self-heating",
     "headline": {
       "before": "Real ",
-      "accent": "espresso.",
-      "after": " No outlet required."
+      "accent": "espresso",
+      "after": ", anywhere."
     },
-    "subhead": "Add water and coffee, press one button. Hot espresso at your desk, in the car or on the trail.",
-    "primaryCta": "Get yours — $84.99",
-    "secondaryCta": {
-      "label": "Watch it brew",
-      "href": "#watch"
-    },
-    "trust": [
-      "Ships from a US warehouse",
-      "30-day returns [PLACEHOLDER]",
-      "Secure checkout"
-    ],
+    "subhead": "The cordless espresso maker that heats its own water. Press one button and it does the rest: no outlet, no kettle, no coffee-shop line.",
     "media": {
       "video": "",
       "poster": "",
@@ -77,80 +67,49 @@
       "alt": "CremaVolt portable espresso maker — black cylinder with a copper ring, beside a glass of fresh espresso with crema",
       "placeholderLabel": "[HERO VIDEO 4:5 or 9:16 — ESPRESSO POURING INTO THE CUP, MUTED LOOP, POSTER REQUIRED · 1080×1350 / 1080×1920]"
     },
-    "chips": [
+    "bullets": [
       {
-        "icon": "heat",
-        "label": "Heats its own water"
+        "text": "Heats its own water: no kettle, no outlet",
+        "confirm": false
       },
       {
-        "icon": "capsule",
-        "label": "Grounds or capsules"
+        "text": "20-bar pressure for a shot with real crema",
+        "confirm": true
       },
       {
-        "icon": "bag",
-        "label": "Fits in your bag"
-      }
-    ]
-  },
-  "proof": {
-    "_note": "[PRESS / CREATOR LOGOS — ONLY IF REAL]. Leave the array empty to hide the strip.",
-    "label": "As seen on",
-    "logos": []
-  },
-  "problem": {
-    "eyebrow": "Sound familiar?",
-    "heading": "Good coffee shouldn't be this complicated.",
-    "pains": [
-      {
-        "icon": "money",
-        "title": "The coffee-shop habit adds up",
-        "body": "A few dollars here, a few there. Every single day."
+        "text": "Ground coffee or NS & DG capsules",
+        "confirm": false
       },
       {
-        "icon": "office",
-        "title": "Office coffee. Enough said.",
-        "body": "Burnt, bitter, or out of beans again."
-      },
-      {
-        "icon": "bed",
-        "title": "Hotel-room pod machines",
-        "body": "If there's one at all, and if it works."
-      },
-      {
-        "icon": "car",
-        "title": "Long drives, sad gas-station cups",
-        "body": "Hours on the road and nothing worth sipping."
-      },
-      {
-        "icon": "mountain",
-        "title": "Camping means instant coffee",
-        "body": "No outlet, no kitchen, no real espresso."
+        "text": "Charges by USB or in the car, fits in your bag",
+        "confirm": true
       }
     ],
-    "fixEyebrow": "The fix",
-    "fixHeading": "CremaVolt brings the espresso to you.",
-    "body": "A small, battery-powered espresso maker that heats its own water. No outlet, no stove, no barista line.",
-    "points": [
+    "stamp": "SELF-HEATING · CORDLESS · REAL ESPRESSO · ",
+    "gallery": [
       {
-        "icon": "heat",
-        "title": "Heats its own water",
-        "body": "Pour in cold water. It warms it up for you."
+        "label": "Lifestyle",
+        "placeholderLabel": "[PHOTO — HAND POURING A SHOT OUTDOORS · 1:1 · 1600×1600]",
+        "src": "",
+        "alt": "CremaVolt brewing an espresso outdoors"
       },
       {
-        "icon": "capsule",
-        "title": "Grounds or capsules",
-        "body": "Your favorite ground coffee, or NS and DG capsules."
+        "label": "In the box",
+        "placeholderLabel": "[PHOTO — EVERYTHING IN THE BOX, FLAT LAY · 1:1 · 1600×1600]",
+        "src": "",
+        "alt": "Everything included in the CremaVolt box"
       },
       {
-        "icon": "plug",
-        "title": "Charges by USB or in the car",
-        "body": "Top up from a laptop, a power bank or your car."
+        "label": "Size",
+        "placeholderLabel": "[PHOTO — CREMAVOLT IN HAND / IN A BAG FOR SCALE · 1:1 · 1600×1600]",
+        "src": "",
+        "alt": "CremaVolt held in one hand to show its size"
       }
     ]
   },
   "benefits": {
-    "eyebrow": "Why you'll love it",
-    "heading": "Small enough for your bag. Good enough for your morning.",
+    "eyebrow": "Why it's worth it",
+    "heading": "Everything you love about espresso. None of the hassle.",
     "items": [
       {
         "icon": "heat",
@@ -196,7 +155,7 @@
       "caption": "Crema, on the go.",
       "placeholderLabel": "[VIDEO LOOP — CLOSE-UP ESPRESSO POURING, CREMA FORMING · 6–10 s · 1:1 or 4:5 · 1080×1350]"
     },
-    "sub": "No outlet, no stove, no fuss: a real espresso maker that goes where you go."
+    "sub": ""
   },
   "howItWorks": {
     "eyebrow": "How it works",
@@ -225,67 +184,6 @@
       "alt": "Three-step sequence: filling the water tank, pressing the power button, espresso pouring",
       "placeholderLabel": "[IMAGE/VIDEO — 3-STEP SEQUENCE · 4:5 · 1080×1350]"
     }
-  },
-  "anatomy": {
-    "eyebrow": "A closer look",
-    "heading": "Thoughtful in every detail.",
-    "sub": "Simple to use, easy to clean, built to travel.",
-    "media": {
-      "src": "",
-      "alt": "Three-quarter view of the CremaVolt with labeled parts",
-      "placeholderLabel": "[PRODUCT IMAGE — EXPLODED OR 3/4 VIEW ON WARM NEUTRAL BACKGROUND · 1:1 · 1600×1600]"
-    },
-    "callouts": [
-      {
-        "id": "cup",
-        "label": "The cup",
-        "detail": "Matte black base, clear top. It doubles as the lid.",
-        "x": 50,
-        "y": 17,
-        "side": "left"
-      },
-      {
-        "id": "chamber",
-        "label": "Water tank",
-        "detail": "Holds about 60 ml [CONFIRM]: one espresso shot.",
-        "x": 50,
-        "y": 42,
-        "side": "left"
-      },
-      {
-        "id": "ring",
-        "label": "Copper ring",
-        "detail": "The twist point between the top and the body.",
-        "x": 41,
-        "y": 58,
-        "side": "left"
-      },
-      {
-        "id": "basket",
-        "label": "Coffee basket",
-        "detail": "Fill it with grounds, or pop in an NS or DG capsule.",
-        "x": 59,
-        "y": 31,
-        "side": "right"
-      },
-      {
-        "id": "button",
-        "label": "One button",
-        "detail": "Press to heat, press to brew.",
-        "x": 50,
-        "y": 71.5,
-        "side": "right"
-      },
-      {
-        "id": "port",
-        "label": "Charging port",
-        "detail": "Charge with USB, or in the car [CONFIRM].",
-        "x": 50,
-        "y": 87,
-        "side": "right"
-      }
-    ],
-    "_coords": "x/y are percentages of the product image box (0–100). Adjust them if you swap in a real photo."
   },
   "useCases": {
     "eyebrow": "Made for everyday life",
@@ -411,89 +309,70 @@
       }
     ]
   },
-  "compatibility": {
-    "eyebrow": "Your coffee, your way",
-    "heading": "Bring the coffee you already love.",
-    "cards": [
-      {
-        "icon": "grounds",
-        "title": "Ground coffee",
-        "body": "Fill the basket with your favorite fine-ground espresso. Tamp lightly and brew."
-      },
-      {
-        "icon": "capsule",
-        "title": "Capsules (NS / DG)",
-        "body": "Nespresso® Original-style (NS) and DG capsules with the included adapters [LIST ADAPTERS]."
-      }
-    ],
-    "smallPrint": "Coffee and capsules not included. Nespresso® is a trademark of its owner. CremaVolt is not affiliated with or endorsed by Nespresso."
-  },
   "comparison": {
     "eyebrow": "Compare",
-    "heading": "How it stacks up.",
+    "heading": "Better than the alternatives.",
     "columns": [
       "CremaVolt",
-      "Manual portable espresso maker",
-      "Countertop espresso machine"
+      "Coffee shop",
+      "Instant coffee",
+      "Manual portable maker"
     ],
     "rows": [
       {
-        "label": "Cordless",
+        "label": "Real espresso with crema",
         "values": [
           "yes",
-          "yes",
-          "no"
-        ]
-      },
-      {
-        "label": "Heats its own water",
-        "values": [
           "yes",
           "no",
           "yes"
         ]
       },
       {
-        "label": "Pressure extraction",
+        "label": "Heats its own water",
         "values": [
           "yes",
+          "—",
+          "no",
+          "no"
+        ]
+      },
+      {
+        "label": "Works with no outlet or kettle",
+        "values": [
           "yes",
+          "no",
+          "no",
+          "no"
+        ]
+      },
+      {
+        "label": "Brew wherever you are",
+        "values": [
+          "yes",
+          "no",
+          "no",
+          "Needs hot water"
+        ]
+      },
+      {
+        "label": "Pay once, brew for months",
+        "values": [
+          "yes",
+          "no",
+          "no",
           "yes"
-        ]
-      },
-      {
-        "label": "Grounds + capsules",
-        "values": [
-          "yes",
-          "Varies",
-          "Varies"
-        ]
-      },
-      {
-        "label": "Size / portability",
-        "values": [
-          "Bag-sized",
-          "Bag-sized",
-          "Countertop"
-        ]
-      },
-      {
-        "label": "Price",
-        "values": [
-          "$84.99",
-          "Varies",
-          "Varies"
         ]
       }
     ],
-    "note": "Generic product categories. Features vary by model."
+    "note": "Generic categories. Features vary by model."
   },
   "offers": [
     {
       "id": "single",
       "qty": 1,
       "title": "1 CremaVolt",
-      "subtitle": "Just for you",
+      "subtitle": "For your desk, car or bag",
       "price": 84.99,
       "priceIsPlaceholder": false,
       "badge": "",
@@ -504,24 +383,26 @@
       "id": "duo",
       "qty": 2,
       "title": "2 CremaVolts",
-      "subtitle": "One for you, one to give",
+      "subtitle": "One for you, one to gift",
       "price": 149.99,
       "priceIsPlaceholder": true,
-      "badge": "One for the desk, one for the car",
+      "badge": "",
       "recommended": true,
       "shopifyVariantId": "",
       "_shopify": "Create this as its own Shopify variant (e.g. '2-pack') priced at the bundle price; the cart sends 1 × this variant."
     }
   ],
   "bundle": {
-    "eyebrow": "Order",
-    "heading": "Pick your CremaVolt.",
+    "legend": "Choose your pack",
     "cta": "Add to cart",
+    "saveLabel": "Save",
+    "bestValueLabel": "Best value",
+    "delivery": "Free US shipping · [DELIVERY ESTIMATE — e.g. arrives in 5–8 business days]",
     "perks": [
-      "Free US shipping",
       "30-day returns [PLACEHOLDER]",
       "Secure checkout"
-    ]
+    ],
+    "gift": "Gifting it? Perfect for coffee lovers who travel, commute or camp."
   },
   "addOn": {
     "enabled": false,
@@ -574,8 +455,8 @@
     ]
   },
   "guarantee": {
-    "eyebrow": "Peace of mind",
-    "heading": "Shipping, returns, checkout.",
+    "eyebrow": "Risk-free",
+    "heading": "Try it for 30 days.",
     "cards": [
       {
         "icon": "truck",
@@ -593,7 +474,9 @@
         "body": "Encrypted checkout with the payment methods you already use.",
         "payments": true
       }
-    ]
+    ],
+    "body": "Love it or send it back. [PLACEHOLDER — confirm your return window and conditions before launch.]",
+    "cta": "Get your CremaVolt"
   },
   "payments": [
     "Visa",
@@ -616,20 +499,28 @@
         "a": "Not at all. Add water, add coffee, press the button. That's it."
       },
       {
-        "q": "Does it make lattes or cappuccinos?",
-        "a": "It makes espresso. For a latte or cappuccino, add your own warm or frothed milk; it doesn't froth milk itself."
-      },
-      {
         "q": "How many shots per charge?",
         "a": "[ABOUT 4 HOT SHOTS — CONFIRM]"
       },
       {
-        "q": "How long does it take to brew?",
-        "a": "[BREW TIME FROM COLD WATER — CONFIRM]"
-      },
-      {
         "q": "Which coffee can I use?",
         "a": "Ground coffee, Nespresso® Original-style (NS) capsules and DG capsules. Coffee and capsules are not included."
+      },
+      {
+        "q": "How long does shipping take?",
+        "a": "[SHIPS FROM A US WAREHOUSE · DELIVERY IN X–Y BUSINESS DAYS]. Shipping is free within the US. See our Shipping policy for details."
+      },
+      {
+        "q": "What is your return policy?",
+        "a": "[PLACEHOLDER — e.g. You can return it within 30 days of delivery. See our Returns policy for how to start a return.]"
+      },
+      {
+        "q": "Does it make lattes or cappuccinos?",
+        "a": "It makes espresso. For a latte or cappuccino, add your own warm or frothed milk; it doesn't froth milk itself."
+      },
+      {
+        "q": "How long does it take to brew?",
+        "a": "[BREW TIME FROM COLD WATER — CONFIRM]"
       },
       {
         "q": "Can I use it while charging?",
@@ -652,18 +543,11 @@
         "a": "[CONFIRM BATTERY RULES BEFORE ANSWERING — placeholder]"
       },
       {
-        "q": "How long does shipping take?",
-        "a": "[SHIPS FROM A US WAREHOUSE · DELIVERY IN X–Y BUSINESS DAYS]. Shipping is free within the US. See our Shipping policy for details."
-      },
-      {
-        "q": "What is your return policy?",
-        "a": "[PLACEHOLDER — e.g. You can return it within 30 days of delivery. See our Returns policy for how to start a return.]"
-      },
-      {
         "q": "California Prop 65 notice",
         "a": "[PLACEHOLDER — add the Prop 65 warning here if applicable to this product]"
       }
-    ]
+    ],
+    "initialCount": 6
   },
   "finalCta": {
     "heading": "Unplug your espresso.",
@@ -680,7 +564,17 @@
     "shippingLabel": "Shipping",
     "shippingValue": "Free",
     "checkoutLabel": "Checkout",
-    "note": "Taxes calculated at checkout."
+    "note": "Taxes calculated at checkout.",
+    "freeShip": "You've got free US shipping",
+    "upsell": {
+      "title": "Make it two and save {save}",
+      "body": "One for you, one to gift. Upgrade to the 2-pack.",
+      "cta": "Upgrade"
+    },
+    "trust": [
+      "30-day returns [PLACEHOLDER]",
+      "Secure checkout"
+    ]
   },
   "checkout": {
     "_note": "CHECKOUT = Shopify. Set shopifyDomain (ideally a subdomain of your site, e.g. shop.cremavolt.com, so Google Ads click cookies are shared) and a shopifyVariantId on every offer. The cart then sends buyers to https://{shopifyDomain}/cart/{variantId}:{qty},… (Shopify cart permalink). `fallbackUrl` is only used if a variant ID is missing.",
@@ -968,7 +862,7 @@
   "goodToKnow": {
     "eyebrow": "Honest answers",
     "heading": "Good to know before you buy.",
-    "sub": "We'd rather you love it than return it. Here's exactly what to expect.",
+    "sub": "",
     "items": [
       {
         "icon": "cup",
@@ -1011,5 +905,57 @@
         "body": "It takes a minute. Wipe the main unit; never put it under water."
       }
     ]
+  },
+  "details": [
+    {
+      "title": "What's in the box",
+      "fromSpec": "In the box"
+    },
+    {
+      "title": "Specifications",
+      "specs": true
+    },
+    {
+      "title": "Shipping & returns",
+      "body": [
+        "Free shipping on every US order. [SHIPS FROM A US WAREHOUSE · DELIVERY IN X–Y DAYS]",
+        "30-day returns. [PLACEHOLDER — return window, condition and who pays return shipping]"
+      ]
+    }
+  ],
+  "trustBar": [
+    {
+      "icon": "truck",
+      "title": "Free US shipping",
+      "body": "On every order"
+    },
+    {
+      "icon": "return",
+      "title": "30-day returns",
+      "body": "[PLACEHOLDER]"
+    },
+    {
+      "icon": "lock",
+      "title": "Secure checkout",
+      "body": "Cards, Apple Pay, PayPal"
+    },
+    {
+      "icon": "heart",
+      "title": "Real support",
+      "body": "[CONTACT EMAIL PLACEHOLDER]"
+    }
+  ],
+  "savings": {
+    "eyebrow": "It pays for itself",
+    "heading": "Do the math on your coffee habit.",
+    "cupsLabel": "Coffee-shop drinks per week",
+    "priceLabel": "What you usually pay per drink",
+    "cupsDefault": 5,
+    "priceDefault": 5.5,
+    "homeCostPerShot": 0.6,
+    "resultLabel": "CremaVolt pays for itself in about",
+    "yearLabel": "You could keep up to",
+    "yearSuffix": "a year",
+    "note": "An estimate based on your numbers, minus about $0.60 of your own coffee per shot [ADJUST]. Your savings depend on what you buy instead."
   }
 }

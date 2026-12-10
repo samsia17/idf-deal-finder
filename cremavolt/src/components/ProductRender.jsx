@@ -3,7 +3,7 @@ import { useId } from "react";
 /**
  * Stylized vector render of the product (black cylinder, copper ring, two-tone cup)
  * with a glass of espresso and optional steam. Used until real photography exists —
- * swap in a photo via product.json (hero.media.image / anatomy.media.src).
+ * swap in a photo via product.json (hero.media.image / hero.gallery[].src).
  */
 export default function ProductRender({ className = "", steam = true, glass = true, centered = false, title }) {
   const u = useId().replace(/:/g, "");
