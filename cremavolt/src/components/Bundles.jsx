@@ -24,16 +24,16 @@ export default function Bundles() {
     <section id="shop" aria-labelledby="shop-title" className="section bg-base2">
       <div className="container-x grid items-center gap-10 lg:grid-cols-12 lg:gap-16">
         <Reveal className="relative lg:col-span-6">
-          <div className="relative mx-auto aspect-[4/5] w-full max-w-[520px] overflow-hidden rounded-[28px] border border-white/10 bg-base">
-            <div aria-hidden="true" className="absolute inset-0" style={{ background: "radial-gradient(60% 50% at 50% 55%, rgba(201,138,91,0.28), transparent 70%)" }} />
+          <div className="relative mx-auto aspect-[4/5] w-full max-w-[520px] overflow-hidden rounded-[28px] border border-fg/10 bg-base">
+            <div aria-hidden="true" className="absolute inset-0" style={{ background: "radial-gradient(60% 50% at 50% 55%, rgba(233,201,168,0.85), transparent 70%)" }} />
             <div className="absolute inset-[8%] flex items-center justify-center gap-0">
               <ProductRender className="h-full w-full" steam={false} title="CremaVolt Portable Espresso with a glass of espresso" />
               {offer.qty > 1 && (
                 <ProductRender className="absolute h-[82%] w-[82%] -translate-x-[34%] translate-y-[6%] opacity-90" steam={false} glass={false} />
               )}
             </div>
-            <span className="glass absolute left-4 top-4 rounded-full px-3 py-1.5 font-mono text-[10px] uppercase text-fg2" style={{ letterSpacing: "0.12em" }}>
-              {offer.qty} × unit
+            <span className="glass absolute left-4 top-4 rounded-full px-3 py-1.5 font-mono text-[12px] text-fg2">
+              {offer.qty === 1 ? "1 CremaVolt" : `${offer.qty} CremaVolts`}
             </span>
           </div>
         </Reveal>
@@ -52,24 +52,24 @@ export default function Bundles() {
                   return (
                     <label
                       key={o.id}
-                      className={`relative flex cursor-pointer items-center gap-4 rounded-card border p-5 transition-all duration-200 has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-crema md:p-6 ${on ? "border-copper/70 bg-copper/[0.08]" : "border-white/10 bg-white/[0.02] hover:border-white/20"}`}
+                      className={`relative flex cursor-pointer items-center gap-4 rounded-card border p-5 transition-all duration-200 has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-crema md:p-6 ${on ? "border-copper/70 bg-copper/[0.08]" : "border-fg/10 bg-fg/[0.02] hover:border-fg/20"}`}
                     >
                       <input type="radio" name="offer" value={o.id} checked={on} onChange={() => setSelected(o.id)} className="sr-only" />
-                      <span aria-hidden="true" className={`grid h-5 w-5 shrink-0 place-items-center rounded-full border ${on ? "border-copper" : "border-white/30"}`}>
+                      <span aria-hidden="true" className={`grid h-5 w-5 shrink-0 place-items-center rounded-full border ${on ? "border-copper" : "border-fg/30"}`}>
                         <span className={`h-2.5 w-2.5 rounded-full bg-copper transition-transform ${on ? "scale-100" : "scale-0"}`} />
                       </span>
                       <span className="min-w-0 flex-1">
                         <span className="block font-medium text-fg">{o.title}</span>
                         <span className="block text-[13.5px] text-fg2">{o.subtitle}</span>
                         {o.recommended && (
-                          <span className="mt-2 inline-flex items-center gap-1.5 rounded-full border border-volt/30 px-2 py-0.5 font-mono text-[9.5px] uppercase text-volt" style={{ letterSpacing: "0.1em" }}>
-                            <span className="h-1 w-1 rounded-full bg-volt" /> Recommended
+                          <span className="mt-2 inline-flex items-center gap-1.5 rounded-full border border-copper/30 bg-copper/[0.07] px-2.5 py-0.5 font-sans text-[12px] font-semibold text-copper">
+                            Most popular
                           </span>
                         )}
                       </span>
                       <span className="text-right">
                         <span className="block font-display text-xl font-medium text-fg">{money(o.price)}</span>
-                        {o.qty > 1 && <span className="block font-mono text-[10.5px] text-fg2">{money(o.price / o.qty)} each</span>}
+                        {o.qty > 1 && <span className="block font-mono text-[13px] text-fg2">{money(o.price / o.qty)} each</span>}
                         {o.priceIsPlaceholder && <span className="confirm-tag !ml-0 mt-1">price tbd</span>}
                       </span>
                     </label>
@@ -79,7 +79,7 @@ export default function Bundles() {
             </fieldset>
 
             {data.addOn.enabled && (
-              <label className="mt-3 flex cursor-pointer items-center gap-4 rounded-card border border-dashed border-white/15 p-4 has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-crema">
+              <label className="mt-3 flex cursor-pointer items-center gap-4 rounded-card border border-dashed border-fg/15 p-4 has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-crema">
                 <input type="checkbox" checked={withAddOn} onChange={(e) => setWithAddOn(e.target.checked)} className="h-4 w-4 accent-[#C98A5B]" />
                 <span className="flex-1">
                   <span className="block text-[15px] text-fg">{data.addOn.title}</span>

@@ -16,7 +16,7 @@ export default function UseCases() {
           {u.items.map((it, i) => (
             <Reveal as="li" i={i} key={it.title} className="w-[76%] shrink-0 sm:w-[44%] lg:w-auto">
               <Media src={it.media.src} poster={it.media.poster} type={it.media.type} alt={it.media.alt} label={it.media.placeholderLabel} ratio="4 / 5" />
-              <p className="mono mt-4 text-[10.5px] text-crema">{String(i + 1).padStart(2, "0")}</p>
+              <p className="mono mt-4 text-[13px] text-copper">{String(i + 1).padStart(2, "0")}</p>
               <h3 className="mt-1 text-lg font-medium text-fg">{it.title}</h3>
               <p className="mt-1 text-[14.5px] text-fg2">{it.caption}</p>
             </Reveal>

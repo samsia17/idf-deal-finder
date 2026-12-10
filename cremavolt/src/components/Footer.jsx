@@ -26,7 +26,7 @@ const Footer = forwardRef(function Footer(_, ref) {
             </ul>
           </nav>
           <address className="not-italic md:col-span-4">
-            <p className="mono text-[10.5px] text-muted">Contact</p>
+            <p className="mono text-[13px] text-muted">Contact</p>
             <p className="mt-2 text-[14.5px] text-fg">{biz.email}</p>
             {biz.phone && <p className="mt-1 text-[14.5px] text-fg2">{biz.phone}</p>}
             <p className="mt-3 text-[13.5px] leading-relaxed text-fg2">

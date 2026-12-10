@@ -15,6 +15,7 @@ import UseCases from "./components/UseCases";
 import Specs from "./components/Specs";
 import Compatibility from "./components/Compatibility";
 import Comparison from "./components/Comparison";
+import GoodToKnow from "./components/GoodToKnow";
 import Bundles from "./components/Bundles";
 import SocialProof from "./components/SocialProof";
 import Guarantee from "./components/Guarantee";
@@ -38,7 +39,6 @@ export default function App({ path = "/" }) {
 
   return (
     <CartProvider>
-      <div className="grain" aria-hidden="true" />
       <AnnouncementBar />
       <Header home={!isPolicy} />
       <main id="main" className={isPolicy ? "" : "pb-[68px] md:pb-0"}>
@@ -56,6 +56,7 @@ export default function App({ path = "/" }) {
             <Specs />
             <Compatibility />
             <Comparison />
+            <GoodToKnow />
             <Bundles />
             <SocialProof />
             <Guarantee />

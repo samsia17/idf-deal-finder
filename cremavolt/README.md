@@ -55,7 +55,7 @@ Put files in `public/media/` and reference them as `/media/file.ext`. Wherever a
 | `hero.media.video` + `hero.media.poster` (or `hero.media.image`) | 4:5 (or 9:16), muted loop, **poster required** | 1080×1350 / 1080×1920 |
 | `benefits.video.src` + `poster` | close-up pour, crema forming, 6–10 s | 1080×1350 |
 | `howItWorks.media.src` | 3-step sequence (image or video) | 1080×1350 |
-| `anatomy.media.src` | exploded or 3/4 view on dark background | 1600×1600 |
+| `anatomy.media.src` | exploded or 3/4 view on warm neutral background | 1600×1600 |
 | `useCases.items[].media.src` | lifestyle: desk, car, hotel, camping | 1080×1350 each |
 | `socialProof.ugc[].src` | vertical customer clips | 1080×1920 |
 | `meta.ogImage` → `public/og-image.jpg` | social share image | 1200×630 |
@@ -113,7 +113,16 @@ cremavolt/
 
 ## Design and accessibility notes
 
-- Palette as briefed, except **muted text**: `#7D746B` measures about 4.3:1 on `#0A0908`, which fails WCAG AA for small text, so it's nudged to `#8E857B` (about 5.2:1). Copper `#C98A5B` on the background is about 6.9:1, and dark text `#120D0A` on copper buttons is about 6.7:1. On the ivory sections, accents use deep copper `#8A5530`, because standard copper on ivory fails AA.
+- **v2 look (warm and welcoming).** At the owner's request, the dark "tech" palette from the original brief was replaced with a lighter, everyday style aimed at a broad audience:
+  - cream backgrounds `#FBF6EF` / `#F3EADF`;
+  - espresso-brown text `#2B1E16` (about 15:1);
+  - secondary text `#5E4A3C` (about 7.7:1) and small print `#7A6454` (about 5.2:1);
+  - one caramel accent `#9A4F22` for buttons and links (about 5.6:1, with cream text on it);
+  - type: Fraunces for headings and Inter for body text, with no monospace or uppercase "spec" labels.
+- **Content added for v2:**
+  - "Sound familiar?": everyday pain points, then the fix;
+  - "Good to know before you buy": honest limits such as shot size, charges, heating time, grind, driving and flying. In this section `[...]` markers render as small CONFIRM tags.
+- Don't name a Tailwind color `base`, `sm`, `lg` and so on: `text-base` would then be both a size and a color. This bug hid the FAQ answers; it's fixed by using `text-[16px]`.
 - One `h1`, semantic landmarks, skip link and visible focus rings. The FAQ accordion uses `aria-expanded` and `aria-controls`. The cart drawer is a focus-trapped `role="dialog"`: Esc closes it and focus returns to where it was.
 - `prefers-reduced-motion` turns off the float, steam, glow pulse, scroll flow, count-up and parallax, and reveals show immediately.
 - The sticky add-to-cart bar is always on screen on mobile. On desktop it appears after the hero. It hides when the footer is visible or the cart is open.

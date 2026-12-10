@@ -12,7 +12,7 @@ export default function Wordmark({ className = "", withMark = true }) {
   return (
     <span className={`inline-flex items-center gap-2 ${className}`}>
       {withMark && <Mark />}
-      <span className="font-display text-[15px] font-semibold text-fg" style={{ letterSpacing: "0.16em" }}>
+      <span className="font-display text-[15px] font-semibold text-fg">
         CREMAVOLT
       </span>
     </span>

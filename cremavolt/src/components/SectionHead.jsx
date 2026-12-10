@@ -12,7 +12,7 @@ export default function SectionHead({ eyebrow, heading, sub, id, center = false,
         {heading}
       </Reveal>
       {sub && (
-        <Reveal as="p" i={2} className={`mt-5 text-base md:text-lg ${light ? "text-ink/70" : "text-fg2"} ${center ? "mx-auto" : ""}`} style={{ maxWidth: "60ch" }}>
+        <Reveal as="p" i={2} className={`mt-5 text-[16px] md:text-lg ${light ? "text-ink/70" : "text-fg2"} ${center ? "mx-auto" : ""}`} style={{ maxWidth: "60ch" }}>
           {sub}
         </Reveal>
       )}

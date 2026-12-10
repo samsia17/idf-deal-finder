@@ -26,7 +26,7 @@ function Item({ q, a, open, onToggle }) {
       </h3>
       <div id={`${id}-panel`} role="region" aria-labelledby={`${id}-btn`} className="acc-panel" data-open={open} hidden={!open && undefined}>
         <div>
-          <p className="max-w-[68ch] pb-6 pr-12 text-[15px] leading-relaxed text-ink/75 md:text-base">{a}</p>
+          <p className="max-w-[68ch] pb-6 pr-12 text-[15px] leading-relaxed text-ink/75 md:text-[16px]">{a}</p>
         </div>
       </div>
     </div>

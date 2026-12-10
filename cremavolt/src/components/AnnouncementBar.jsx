@@ -25,14 +25,14 @@ export default function AnnouncementBar() {
   };
 
   return (
-    <div className="relative z-50 flex h-8 items-center justify-center border-b hairline bg-base2 px-10 text-center">
-      <p className="truncate font-mono text-[10.5px] uppercase text-fg2 md:text-[11px]" style={{ letterSpacing: "0.12em" }}>
+    <div className="relative z-50 flex h-8 items-center justify-center bg-fg px-10 text-center">
+      <p className="truncate font-sans text-[13px] font-medium text-copper-ink">
         {data.announcement.text}
       </p>
       <button
         type="button"
         onClick={dismiss}
-        className="absolute right-1 top-0 grid h-8 w-8 place-items-center text-fg2 transition-colors hover:text-fg"
+        className="absolute right-1 top-0 grid h-8 w-8 place-items-center text-copper-soft transition-colors hover:text-white"
         aria-label="Dismiss announcement"
       >
         <Icon name="close" size={14} />

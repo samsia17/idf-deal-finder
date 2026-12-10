@@ -36,15 +36,15 @@ export default function StickyBar({ footerRef }) {
       aria-hidden={hidden || undefined}
       inert={hidden ? "" : undefined}
     >
-      <div className="glass border-x-0 border-b-0" style={{ background: "rgba(18,16,14,0.82)", paddingBottom: "env(safe-area-inset-bottom)" }}>
+      <div className="glass border-x-0 border-b-0" style={{ background: "rgba(255,255,255,0.94)", backdropFilter: "blur(14px)", WebkitBackdropFilter: "blur(14px)", paddingBottom: "env(safe-area-inset-bottom)" }}>
         <div className="container-x flex h-[68px] items-center gap-3 md:h-[76px]">
-          <span className="grid h-11 w-11 shrink-0 place-items-center overflow-hidden rounded-xl border border-white/10 bg-base md:h-12 md:w-12">
+          <span className="grid h-11 w-11 shrink-0 place-items-center overflow-hidden rounded-xl border border-fg/10 bg-base md:h-12 md:w-12">
             <ProductRender className="h-[120%] w-[120%]" steam={false} glass={false} />
           </span>
           <div className="min-w-0 flex-1">
             <p className="truncate text-[13.5px] font-medium text-fg md:text-[15px]">{data.stickyBar.label}</p>
-            <p className="truncate whitespace-nowrap font-mono text-[11px] text-fg2 md:text-[11.5px]">
-              {money(data.pricing.price)} <span className="text-muted">·</span> <span className="text-crema">{data.pricing.shippingNote}</span>
+            <p className="truncate whitespace-nowrap font-mono text-[13px] text-fg2 md:text-[13px]">
+              {money(data.pricing.price)} <span className="text-muted">·</span> <span className="text-copper">{data.pricing.shippingNote}</span>
             </p>
           </div>
           <button type="button" onClick={() => add("single", 1)} className="btn btn-primary btn-sm shrink-0 !min-h-[44px] md:!min-h-[48px] md:!px-7">

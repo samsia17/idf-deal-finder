@@ -56,7 +56,7 @@ export default function CartDrawer() {
   return (
     <div className={`fixed inset-0 z-[70] ${open ? "" : "pointer-events-none"}`} aria-hidden={!open || undefined} inert={open ? undefined : ""}>
       <div
-        className={`absolute inset-0 bg-black/60 transition-opacity duration-300 ${open ? "opacity-100" : "opacity-0"}`}
+        className={`absolute inset-0 bg-fg/40 transition-opacity duration-300 ${open ? "opacity-100" : "opacity-0"}`}
         onClick={() => setOpen(false)}
       />
       <aside
@@ -65,11 +65,11 @@ export default function CartDrawer() {
         aria-modal="true"
         aria-labelledby="cart-title"
         className={`glass absolute right-0 top-0 flex h-full w-full max-w-[440px] flex-col border-y-0 border-r-0 transition-transform duration-500 ease-out ${open ? "translate-x-0" : "translate-x-full"}`}
-        style={{ background: "rgba(18,16,14,0.92)" }}
+        style={{ background: "#FBF6EF" }}
       >
         <div className="flex h-16 items-center justify-between border-b hairline px-6">
           <h2 id="cart-title" className="font-display text-lg font-medium text-fg">{c.title}</h2>
-          <button type="button" onClick={() => setOpen(false)} className="grid h-10 w-10 place-items-center rounded-full text-fg2 hover:bg-white/5 hover:text-fg" aria-label="Close cart">
+          <button type="button" onClick={() => setOpen(false)} className="grid h-10 w-10 place-items-center rounded-full text-fg2 hover:bg-fg/[0.06] hover:text-fg" aria-label="Close cart">
             <Icon name="close" size={18} />
           </button>
         </div>
@@ -81,12 +81,12 @@ export default function CartDrawer() {
               <a href="#shop" onClick={() => setOpen(false)} className="btn btn-ghost btn-sm mt-6">Shop CremaVolt</a>
             </div>
           ) : (
-            <ul className="divide-y divide-white/[0.08]">
+            <ul className="divide-y divide-fg/[0.08]">
               {lines.map((l) => {
                 const o = offerById(l.id);
                 return (
                   <li key={l.id} className="flex gap-4 py-5">
-                    <span className="grid h-20 w-20 shrink-0 place-items-center overflow-hidden rounded-2xl border border-white/10 bg-base">
+                    <span className="grid h-20 w-20 shrink-0 place-items-center overflow-hidden rounded-2xl border border-fg/10 bg-base">
                       <ProductRender className="h-[110%] w-[110%]" steam={false} glass={!o.isAddOn} />
                     </span>
                     <div className="min-w-0 flex-1">
@@ -98,7 +98,7 @@ export default function CartDrawer() {
                         <p className="shrink-0 font-medium text-fg">{money(o.price * l.qty)}</p>
                       </div>
                       <div className="mt-3 flex items-center justify-between">
-                        <div className="flex items-center rounded-full border border-white/15" role="group" aria-label="Quantity">
+                        <div className="flex items-center rounded-full border border-fg/15" role="group" aria-label="Quantity">
                           <button type="button" onClick={() => setQty(l.id, l.qty - 1)} className="grid h-9 w-9 place-items-center text-fg2 hover:text-fg" aria-label="Decrease quantity">
                             <Icon name="minus" size={14} />
                           </button>
@@ -123,13 +123,13 @@ export default function CartDrawer() {
           <div className="border-t hairline px-6 pb-[max(24px,env(safe-area-inset-bottom))] pt-5">
             <dl className="space-y-2 text-[15px]">
               <div className="flex justify-between text-fg2"><dt>Subtotal</dt><dd className="text-fg">{money(subtotal)}</dd></div>
-              <div className="flex justify-between text-fg2"><dt>{c.shippingLabel}</dt><dd className="text-crema">{c.shippingValue}</dd></div>
+              <div className="flex justify-between text-fg2"><dt>{c.shippingLabel}</dt><dd className="text-copper">{c.shippingValue}</dd></div>
             </dl>
             <button type="button" onClick={checkout} className="btn btn-primary mt-5 w-full">
               {c.checkoutLabel} — {money(subtotal)}
               <span className="charge-dot" aria-hidden="true" />
             </button>
-            {notice && <p role="status" className="mt-3 rounded-xl border border-dashed border-crema/40 p-3 font-mono text-[11px] leading-relaxed text-crema">{notice}</p>}
+            {notice && <p role="status" className="mt-3 rounded-xl border border-dashed border-copper/40 p-3 text-[13px] leading-relaxed text-copper">{notice}</p>}
             <p className="mt-3 text-center text-[12.5px] text-muted">{c.note}</p>
             <PaymentIcons className="mt-4 justify-center" />
           </div>

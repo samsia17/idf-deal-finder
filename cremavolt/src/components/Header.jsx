@@ -8,7 +8,7 @@ export default function Header({ home = true }) {
   const link = (href) => (home ? href : `/${href}`);
 
   return (
-    <header className="glass sticky top-0 z-40 border-x-0 border-t-0" style={{ background: "rgba(10,9,8,0.72)" }}>
+    <header className="glass sticky top-0 z-40 border-x-0 border-t-0" style={{ background: "rgba(251,246,239,0.88)", backdropFilter: "blur(14px)", WebkitBackdropFilter: "blur(14px)", boxShadow: "none" }}>
       <div className="container-x flex h-16 items-center justify-between gap-6">
         <a href={home ? "#top" : "/"} aria-label={`${data.brand.name} — home`} className="rounded-md">
           <Wordmark />
@@ -34,12 +34,12 @@ export default function Header({ home = true }) {
           <button
             type="button"
             onClick={() => setOpen(true)}
-            className="relative grid h-11 w-11 place-items-center rounded-full text-fg transition-colors hover:bg-white/5"
+            className="relative grid h-11 w-11 place-items-center rounded-full text-fg transition-colors hover:bg-fg/[0.06]"
             aria-label={`Open cart, ${count} ${count === 1 ? "item" : "items"}`}
           >
             <Icon name="cart" size={22} />
             {count > 0 && (
-              <span className="absolute right-1 top-1 grid h-[18px] min-w-[18px] place-items-center rounded-full bg-copper px-1 font-mono text-[10px] font-medium text-copper-ink">
+              <span className="absolute right-1 top-1 grid h-[18px] min-w-[18px] place-items-center rounded-full bg-copper px-1 font-mono text-[12px] font-medium text-copper-ink">
                 {count}
               </span>
             )}

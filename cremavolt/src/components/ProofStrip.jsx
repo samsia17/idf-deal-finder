@@ -8,7 +8,7 @@ export default function ProofStrip() {
   return (
     <section aria-label={data.proof.label} className="border-y hairline bg-base2 py-8">
       <div className="container-x flex flex-col items-center gap-5 md:flex-row md:justify-between">
-        <p className="mono text-[11px] text-muted">{data.proof.label}</p>
+        <p className="mono text-[13px] text-muted">{data.proof.label}</p>
         <ul className="flex flex-wrap items-center justify-center gap-x-10 gap-y-4 opacity-70 grayscale">
           {logos.map((l) => (
             <li key={l.src}>

@@ -43,8 +43,8 @@ export default function Specs() {
           <dl className="border-t border-ink/15">
             {s.rows.map((r) => (
               <div key={r.label} className="grid grid-cols-1 gap-1 border-b border-ink/10 py-4 sm:grid-cols-[minmax(180px,38%)_1fr] sm:gap-6 md:py-5">
-                <dt className="font-mono text-[11px] uppercase text-ink/60" style={{ letterSpacing: "0.12em" }}>{r.label}</dt>
-                <dd className="text-[15px] text-ink md:text-base">
+                <dt className="font-sans text-[14px] font-medium text-ink/65">{r.label}</dt>
+                <dd className="text-[15px] text-ink md:text-[16px]">
                   {r.value}
                   {r.confirm && <Confirm />}
                 </dd>

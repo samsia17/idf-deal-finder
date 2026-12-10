@@ -16,7 +16,7 @@ function ContactCard() {
           .filter(Boolean)
           .map(([k, v]) => (
             <div key={k} className={k === "Business" ? "sm:col-span-2" : ""}>
-              <dt className="mono text-[10.5px] text-muted">{k}</dt>
+              <dt className="mono text-[13px] text-muted">{k}</dt>
               <dd className="mt-1 text-fg">{v}</dd>
             </div>
           ))}
@@ -31,9 +31,9 @@ export default function PolicyPage({ slug }) {
   return (
     <section className="section bg-base">
       <div className="container-x max-w-text">
-        <a href="/" className="mono text-[11px] text-crema hover:text-fg">← Back to {data.brand.name}</a>
+        <a href="/" className="mono text-[13px] text-copper hover:text-fg">← Back to {data.brand.name}</a>
         <h1 className="h2 mt-6 text-fg">{p.title}</h1>
-        {p.updated && <p className="mono mt-3 text-[11px] text-muted">Last updated {p.updated}</p>}
+        {p.updated && <p className="mono mt-3 text-[13px] text-muted">Last updated {p.updated}</p>}
         <div className="mt-10 space-y-4 text-fg2">
           {p.body.map((block, i) =>
             typeof block === "string" ? (

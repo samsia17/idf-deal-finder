@@ -8,7 +8,7 @@ const c = data.comparison;
 function Cell({ v, highlight }) {
   if (v === "yes")
     return (
-      <span className={`inline-grid h-7 w-7 place-items-center rounded-full ${highlight ? "bg-copper text-copper-ink" : "border border-white/15 text-fg"}`}>
+      <span className={`inline-grid h-7 w-7 place-items-center rounded-full ${highlight ? "bg-copper text-copper-ink" : "border border-fg/15 text-fg"}`}>
         <Icon name="check" size={15} strokeWidth={2} label="Yes" />
       </span>
     );
@@ -38,7 +38,7 @@ export default function Comparison() {
                     scope="col"
                     className={`px-4 pb-5 pt-5 align-bottom text-center ${i === 0 ? "rounded-t-2xl border-x border-t border-copper/40 bg-copper/[0.07]" : ""}`}
                   >
-                    <span className={i === 0 ? "font-display text-[17px] font-semibold text-fg" : "mono block text-[10px] leading-relaxed text-fg2"}>{col}</span>
+                    <span className={i === 0 ? "font-display text-[17px] font-semibold text-fg" : "block text-[13px] font-semibold leading-snug text-fg2"}>{col}</span>
                   </th>
                 ))}
               </tr>
@@ -48,11 +48,11 @@ export default function Comparison() {
                 const last = ri === c.rows.length - 1;
                 return (
                   <tr key={r.label}>
-                    <th scope="row" className="border-t border-white/[0.08] py-4 pr-4 text-[14.5px] font-normal text-fg">{r.label}</th>
+                    <th scope="row" className="border-t border-fg/[0.08] py-4 pr-4 text-[14.5px] font-normal text-fg">{r.label}</th>
                     {r.values.map((v, i) => (
                       <td
                         key={i}
-                        className={`border-t px-4 py-4 text-center ${i === 0 ? `border-x border-copper/40 border-t-white/[0.08] bg-copper/[0.07] ${last ? "rounded-b-2xl border-b" : ""}` : "border-white/[0.08]"}`}
+                        className={`border-t px-4 py-4 text-center ${i === 0 ? `border-x border-copper/40 border-t-fg/[0.08] bg-copper/[0.07] ${last ? "rounded-b-2xl border-b" : ""}` : "border-fg/[0.08]"}`}
                       >
                         <Cell v={v} highlight={i === 0} />
                       </td>

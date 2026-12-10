@@ -13,14 +13,14 @@ export default function SocialProof() {
     <section aria-labelledby="reviews-title" className="section bg-base">
       <div className="container-x">
         <SectionHead eyebrow={s.eyebrow} heading={s.heading} id="reviews-title" />
-        <p className="mono mt-4 text-[11px] text-crema">{s.rating}</p>
+        <p className="mono mt-4 text-[13px] text-copper">{s.rating}</p>
       </div>
       <div className="mx-auto mt-12 max-w-content lg:px-10">
         <ul className="snap-row px-6 lg:grid lg:grid-cols-3 lg:px-0">
           {s.testimonials.map((t, i) => (
             <Reveal as="li" i={i} key={i} className="glass w-[82%] shrink-0 rounded-card p-7 sm:w-[46%] lg:w-auto">
               <blockquote className="text-lg leading-relaxed text-fg">“{t.quote}”</blockquote>
-              <p className="mono mt-6 text-[11px] text-fg2">{t.name} · {t.city}</p>
+              <p className="mono mt-6 text-[13px] text-fg2">{t.name} · {t.city}</p>
             </Reveal>
           ))}
         </ul>

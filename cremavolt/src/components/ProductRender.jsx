@@ -76,7 +76,7 @@ export default function ProductRender({ className = "", steam = true, glass = tr
           <stop offset="1" stopColor="#7b4a2a" />
         </linearGradient>
         <radialGradient id={id("shadow")} cx="0.5" cy="0.5" r="0.5">
-          <stop offset="0" stopColor="#000" stopOpacity="0.85" />
+          <stop offset="0" stopColor="#2B1E16" stopOpacity="0.4" />
           <stop offset="1" stopColor="#000" stopOpacity="0" />
         </radialGradient>
         <radialGradient id={id("led")} cx="0.5" cy="0.5" r="0.5">
@@ -135,15 +135,15 @@ export default function ProductRender({ className = "", steam = true, glass = tr
           <ellipse cx="284" cy="404" rx="34.5" ry="5" fill="#e8c49a" />
           <ellipse cx="280" cy="403.4" rx="18" ry="2.2" fill="#f5dcbc" opacity="0.7" />
           {/* glass */}
-          <path d="M244 372 L254.6 468 Q256 478 266 478 L302 478 Q312 478 313.4 468 L324 372" stroke="#fff" strokeOpacity="0.34" strokeWidth="1.2" fill="#fff" fillOpacity="0.035" />
-          <ellipse cx="284" cy="372" rx="40" ry="6" stroke="#fff" strokeOpacity="0.4" strokeWidth="1" />
-          <path d="M251 382 L259 462" stroke="#fff" strokeOpacity="0.28" strokeWidth="2.4" strokeLinecap="round" />
+          <path d="M244 372 L254.6 468 Q256 478 266 478 L302 478 Q312 478 313.4 468 L324 372" stroke="#5E4A3C" strokeOpacity="0.45" strokeWidth="1.2" fill="#fff" fillOpacity="0.3" />
+          <ellipse cx="284" cy="372" rx="40" ry="6" stroke="#5E4A3C" strokeOpacity="0.45" strokeWidth="1" />
+          <path d="M251 382 L259 462" stroke="#fff" strokeOpacity="0.85" strokeWidth="2.4" strokeLinecap="round" />
           <path d="M316 384 L311 440" stroke="#fff" strokeOpacity="0.12" strokeWidth="1.4" strokeLinecap="round" />
         </g>
       )}
 
       {glass && steam && (
-        <g className="steam" filter={url("blur")} stroke="#F6F1EB" strokeWidth="3.2" strokeLinecap="round">
+        <g className="steam" filter={url("blur")} stroke="#A88B76" strokeWidth="3.2" strokeLinecap="round">
           <path d="M272 360c-8-14 8-22 0-36s6-22 2-34" />
           <path d="M286 362c7-12-6-22 2-34s-4-20 3-32" />
           <path d="M298 360c-6-10 6-18 0-28" />

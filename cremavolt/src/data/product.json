@@ -9,7 +9,7 @@
     "ogImage": "/og-image.jpg",
     "ogImageAlt": "CremaVolt Portable Espresso, a black cylinder with a copper ring, next to a glass of espresso",
     "twitterHandle": "",
-    "themeColor": "#0A0908",
+    "themeColor": "#FBF6EF",
     "locale": "en_US"
   },
   "brand": {
@@ -51,13 +51,13 @@
     }
   ],
   "hero": {
-    "eyebrow": "Portable espresso maker · Self-heating",
+    "eyebrow": "The espresso maker that goes where you go",
     "headline": {
       "before": "Real ",
       "accent": "espresso.",
       "after": " No outlet required."
     },
-    "subhead": "A cordless, self-heating espresso maker that brews real espresso at your desk, in your car, or out in the wild.",
+    "subhead": "Add water and coffee, press one button. Hot espresso at your desk, in the car or on the trail.",
     "primaryCta": "Get yours — $84.99",
     "secondaryCta": {
       "label": "Watch it brew",
@@ -77,25 +77,18 @@
       "alt": "CremaVolt portable espresso maker — black cylinder with a copper ring, beside a glass of fresh espresso with crema",
       "placeholderLabel": "[HERO VIDEO 4:5 or 9:16 — ESPRESSO POURING INTO THE CUP, MUTED LOOP, POSTER REQUIRED · 1080×1350 / 1080×1920]"
     },
-    "callouts": [
+    "chips": [
       {
-        "value": 20,
-        "unit": "BAR",
-        "label": "Extraction",
-        "confirm": true
+        "icon": "heat",
+        "label": "Heats its own water"
       },
       {
-        "value": 7500,
-        "unit": "mAh",
-        "label": "Battery",
-        "confirm": true,
-        "battery": true
+        "icon": "capsule",
+        "label": "Grounds or capsules"
       },
       {
-        "value": 176,
-        "unit": "°F",
-        "label": "Heats to 80 °C",
-        "confirm": true
+        "icon": "bag",
+        "label": "Fits in your bag"
       }
     ]
   },
@@ -105,73 +98,94 @@
     "logos": []
   },
   "problem": {
-    "eyebrow": "The problem",
-    "heading": "Great coffee shouldn't depend on a countertop machine.",
-    "body": "Most espresso is tied to a kitchen and a wall socket. CremaVolt is a portable, battery-powered espresso maker that carries its own heat and its own power, so the shot comes to you.",
+    "eyebrow": "Sound familiar?",
+    "heading": "Good coffee shouldn't be this complicated.",
+    "pains": [
+      {
+        "icon": "money",
+        "title": "The coffee-shop habit adds up",
+        "body": "A few dollars here, a few there. Every single day."
+      },
+      {
+        "icon": "office",
+        "title": "Office coffee. Enough said.",
+        "body": "Burnt, bitter, or out of beans again."
+      },
+      {
+        "icon": "bed",
+        "title": "Hotel-room pod machines",
+        "body": "If there's one at all, and if it works."
+      },
+      {
+        "icon": "car",
+        "title": "Long drives, sad gas-station cups",
+        "body": "Hours on the road and nothing worth sipping."
+      },
+      {
+        "icon": "mountain",
+        "title": "Camping means instant coffee",
+        "body": "No outlet, no kitchen, no real espresso."
+      }
+    ],
+    "fixEyebrow": "The fix",
+    "fixHeading": "CremaVolt brings the espresso to you.",
+    "body": "A small, battery-powered espresso maker that heats its own water. No outlet, no stove, no barista line.",
     "points": [
       {
         "icon": "heat",
         "title": "Heats its own water",
-        "body": "Pour in cold water. The built-in heater takes it from there."
+        "body": "Pour in cold water. It warms it up for you."
       },
       {
         "icon": "capsule",
-        "title": "Works with grounds or capsules",
-        "body": "Your favorite ground coffee, NS or DG capsules."
+        "title": "Grounds or capsules",
+        "body": "Your favorite ground coffee, or NS and DG capsules."
       },
       {
         "icon": "plug",
         "title": "Charges by USB or in the car",
-        "body": "Top up from a laptop, a power bank or a 12 V outlet."
+        "body": "Top up from a laptop, a power bank or your car."
       }
     ]
   },
   "benefits": {
-    "eyebrow": "Features",
-    "heading": "Everything a shot needs. Nothing it doesn't.",
+    "eyebrow": "Why you'll love it",
+    "heading": "Small enough for your bag. Good enough for your morning.",
     "items": [
       {
         "icon": "heat",
-        "title": "Self-heating",
-        "body": "Add cold water — the built-in heater does the rest.",
+        "title": "Heats its own water",
+        "body": "Pour in cold water. CremaVolt warms it up for you.",
         "confirm": false
       },
       {
         "icon": "gauge",
-        "title": "20-bar extraction",
-        "body": "Pressure for a rich shot with crema.",
-        "stat": {
-          "value": 20,
-          "unit": "bar"
-        },
+        "title": "Real pressure, real crema",
+        "body": "A 20-bar pump pulls a rich shot with a golden top.",
         "confirm": true
       },
       {
         "icon": "battery",
-        "title": "Rechargeable battery",
-        "body": "7500 mAh — about 4 hot shots per charge.",
-        "stat": {
-          "value": 7500,
-          "unit": "mAh"
-        },
+        "title": "Charge it, then brew",
+        "body": "About 4 hot shots per charge, then plug it back in.",
         "confirm": true
       },
       {
         "icon": "capsule",
         "title": "Grounds or capsules",
-        "body": "Ground coffee, NS and DG capsules.",
+        "body": "Use your favorite ground coffee, or NS and DG capsules.",
         "confirm": false
       },
       {
         "icon": "car",
-        "title": "Charge anywhere",
-        "body": "USB cable and 12 V car charger included.",
+        "title": "Charge it anywhere",
+        "body": "USB cable and car charger included.",
         "confirm": true
       },
       {
         "icon": "shield",
-        "title": "Dry-burn protection",
-        "body": "Shuts the heater off if there's no water inside.",
+        "title": "Safe by design",
+        "body": "Turns the heater off if there's no water inside.",
         "confirm": true
       }
     ],
@@ -182,26 +196,26 @@
       "caption": "Crema, on the go.",
       "placeholderLabel": "[VIDEO LOOP — CLOSE-UP ESPRESSO POURING, CREMA FORMING · 6–10 s · 1:1 or 4:5 · 1080×1350]"
     },
-    "sub": "Battery-powered, self-heating and built for travel: a real espresso maker that goes where you go."
+    "sub": "No outlet, no stove, no fuss: a real espresso maker that goes where you go."
   },
   "howItWorks": {
     "eyebrow": "How it works",
-    "heading": "Three steps. One button.",
+    "heading": "As easy as one, two, three.",
     "steps": [
       {
         "num": "01",
-        "title": "Fill",
-        "body": "Add water and your coffee — grounds or capsule."
+        "title": "Fill it",
+        "body": "Add water and your coffee — grounds or a capsule."
       },
       {
         "num": "02",
-        "title": "Heat",
-        "body": "Press the power button to heat."
+        "title": "Press the button",
+        "body": "One press and it starts heating the water."
       },
       {
         "num": "03",
-        "title": "Brew",
-        "body": "Brew and enjoy — [BREW TIME FROM COLD WATER: CONFIRM]."
+        "title": "Enjoy",
+        "body": "Your espresso is ready in [X MIN — CONFIRM]. Sip it straight from the cup."
       }
     ],
     "media": {
@@ -213,27 +227,27 @@
     }
   },
   "anatomy": {
-    "eyebrow": "Anatomy",
-    "heading": "Engineered for the road.",
-    "sub": "One sealed cylinder. Every part has one job.",
+    "eyebrow": "A closer look",
+    "heading": "Thoughtful in every detail.",
+    "sub": "Simple to use, easy to clean, built to travel.",
     "media": {
       "src": "",
       "alt": "Three-quarter view of the CremaVolt with labeled parts",
-      "placeholderLabel": "[PRODUCT IMAGE — EXPLODED OR 3/4 VIEW ON DARK BACKGROUND · 1:1 · 1600×1600]"
+      "placeholderLabel": "[PRODUCT IMAGE — EXPLODED OR 3/4 VIEW ON WARM NEUTRAL BACKGROUND · 1:1 · 1600×1600]"
     },
     "callouts": [
       {
         "id": "cup",
-        "label": "Cup",
-        "detail": "Matte black base, clear upper half. Doubles as the lid.",
+        "label": "The cup",
+        "detail": "Matte black base, clear top. It doubles as the lid.",
         "x": 50,
         "y": 17,
         "side": "left"
       },
       {
         "id": "chamber",
-        "label": "Water chamber",
-        "detail": "60 ml tank [CONFIRM], heated in place.",
+        "label": "Water tank",
+        "detail": "Holds about 60 ml [CONFIRM]: one espresso shot.",
         "x": 50,
         "y": 42,
         "side": "left"
@@ -241,23 +255,23 @@
       {
         "id": "ring",
         "label": "Copper ring",
-        "detail": "Twist point between the brew head and the body.",
+        "detail": "The twist point between the top and the body.",
         "x": 41,
         "y": 58,
         "side": "left"
       },
       {
         "id": "basket",
-        "label": "Grounds / capsule basket",
-        "detail": "Swap between ground coffee and NS or DG capsules.",
+        "label": "Coffee basket",
+        "detail": "Fill it with grounds, or pop in an NS or DG capsule.",
         "x": 59,
         "y": 31,
         "side": "right"
       },
       {
         "id": "button",
-        "label": "Power button",
-        "detail": "One touch to heat, one touch to brew.",
+        "label": "One button",
+        "detail": "Press to heat, press to brew.",
         "x": 50,
         "y": 71.5,
         "side": "right"
@@ -265,7 +279,7 @@
       {
         "id": "port",
         "label": "Charging port",
-        "detail": "USB charging; 12 V car charger included [CONFIRM].",
+        "detail": "Charge with USB, or in the car [CONFIRM].",
         "x": 50,
         "y": 87,
         "side": "right"
@@ -274,43 +288,43 @@
     "_coords": "x/y are percentages of the product image box (0–100). Adjust them if you swap in a real photo."
   },
   "useCases": {
-    "eyebrow": "Where it goes",
-    "heading": "Wherever the day takes you.",
+    "eyebrow": "Made for everyday life",
+    "heading": "For early risers, road-trippers and everyone in between.",
     "items": [
       {
         "title": "At your desk",
-        "caption": "A portable espresso maker for the office: a real shot between calls.",
+        "caption": "A real espresso between meetings. No office kitchen needed.",
         "media": {
           "src": "",
           "alt": "CremaVolt portable espresso maker on a desk beside a laptop",
-          "placeholderLabel": "[LIFESTYLE — DESK · 4:5 · 1080×1350]"
+          "placeholderLabel": "[LIFESTYLE — WOMAN AT HER DESK, MORNING LIGHT · 4:5 · 1080×1350]"
         }
       },
       {
         "title": "In the car",
-        "caption": "A car espresso maker that charges from the 12 V outlet. Brew once you're parked.",
+        "caption": "Charges from the car. Brew once you're parked at the rest stop.",
         "media": {
           "src": "",
           "alt": "CremaVolt portable espresso maker in a car cup holder",
-          "placeholderLabel": "[LIFESTYLE — CAR · 4:5 · 1080×1350]"
+          "placeholderLabel": "[LIFESTYLE — MAN BREWING IN A PARKED CAR · 4:5 · 1080×1350]"
         }
       },
       {
         "title": "Hotel room",
-        "caption": "A travel espresso maker that beats the pod machine in the room.",
+        "caption": "Skip the lobby coffee. Brew in your room, your way.",
         "media": {
           "src": "",
           "alt": "CremaVolt portable espresso maker on a hotel nightstand",
-          "placeholderLabel": "[LIFESTYLE — HOTEL · 4:5 · 1080×1350]"
+          "placeholderLabel": "[LIFESTYLE — COUPLE IN A HOTEL ROOM · 4:5 · 1080×1350]"
         }
       },
       {
         "title": "Camping & road trips",
-        "caption": "A camping espresso maker that needs no stove and no outlet.",
+        "caption": "Sunrise, a view and a real espresso. No stove needed.",
         "media": {
           "src": "",
           "alt": "CremaVolt portable espresso maker on a camping table at sunrise",
-          "placeholderLabel": "[LIFESTYLE — CAMPING · 4:5 · 1080×1350]"
+          "placeholderLabel": "[LIFESTYLE — FRIENDS AT A CAMPSITE AT SUNRISE · 4:5 · 1080×1350]"
         }
       }
     ]
@@ -398,7 +412,7 @@
     ]
   },
   "compatibility": {
-    "eyebrow": "Compatibility",
+    "eyebrow": "Your coffee, your way",
     "heading": "Bring the coffee you already love.",
     "cards": [
       {
@@ -490,7 +504,7 @@
       "id": "duo",
       "qty": 2,
       "title": "2 CremaVolts",
-      "subtitle": "One for the desk, one for the car",
+      "subtitle": "One for you, one to give",
       "price": 149.99,
       "priceIsPlaceholder": true,
       "badge": "One for the desk, one for the car",
@@ -501,7 +515,7 @@
   ],
   "bundle": {
     "eyebrow": "Order",
-    "heading": "Choose your setup.",
+    "heading": "Pick your CremaVolt.",
     "cta": "Add to cart",
     "perks": [
       "Free US shipping",
@@ -598,6 +612,14 @@
         "a": "Yes. CremaVolt is self-heating: pour in cold water and the built-in heater warms it before brewing."
       },
       {
+        "q": "Is it hard to use?",
+        "a": "Not at all. Add water, add coffee, press the button. That's it."
+      },
+      {
+        "q": "Does it make lattes or cappuccinos?",
+        "a": "It makes espresso. For a latte or cappuccino, add your own warm or frothed milk; it doesn't froth milk itself."
+      },
+      {
         "q": "How many shots per charge?",
         "a": "[ABOUT 4 HOT SHOTS — CONFIRM]"
       },
@@ -645,7 +667,7 @@
   },
   "finalCta": {
     "heading": "Unplug your espresso.",
-    "sub": "Cordless. Self-heating. Ready when you are.",
+    "sub": "Real espresso, wherever your day takes you.",
     "cta": "Get yours — $84.99"
   },
   "stickyBar": {
@@ -942,5 +964,52 @@
       },
       "subhead": "A cordless, self-heating espresso maker for the coffee lover who's always on the move. Works with grounds and capsules."
     }
+  },
+  "goodToKnow": {
+    "eyebrow": "Honest answers",
+    "heading": "Good to know before you buy.",
+    "sub": "We'd rather you love it than return it. Here's exactly what to expect.",
+    "items": [
+      {
+        "icon": "cup",
+        "title": "It makes espresso, not a big mug of coffee.",
+        "body": "The tank holds about 60 ml [CONFIRM]: one rich shot. Want a latte or an americano? Add your own milk or hot water."
+      },
+      {
+        "icon": "battery",
+        "title": "About 4 hot shots per charge [CONFIRM].",
+        "body": "Then it needs 3–5 hours to recharge [CONFIRM]. Away for the weekend? Bring a power bank or charge it in the car."
+      },
+      {
+        "icon": "clock",
+        "title": "Heating takes a few minutes.",
+        "body": "From cold water, count about [X MIN — CONFIRM]. Quick, but not instant."
+      },
+      {
+        "icon": "heat",
+        "title": "Hot, not boiling.",
+        "body": "It heats water to about 176 °F / 80 °C [CONFIRM]: warm enough for a good espresso, cooler than a kettle."
+      },
+      {
+        "icon": "grounds",
+        "title": "Use a fine espresso grind.",
+        "body": "Coarse or filter coffee makes a weak, watery shot. Coffee and capsules aren't included."
+      },
+      {
+        "icon": "car",
+        "title": "In the car, brew once you're parked.",
+        "body": "Never brew while driving. Charging on the go is fine."
+      },
+      {
+        "icon": "plane",
+        "title": "Flying with it?",
+        "body": "It has a lithium battery. Check your airline's rules before you pack it [CONFIRM]."
+      },
+      {
+        "icon": "return",
+        "title": "A quick rinse after each use.",
+        "body": "It takes a minute. Wipe the main unit; never put it under water."
+      }
+    ]
   }
 }
