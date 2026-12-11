@@ -23,7 +23,7 @@
   },
   "pricing": {
     "currency": "USD",
-    "price": 84.99,
+    "price": 59.99,
     "sku": "CV-PE-001",
     "availability": "InStock",
     "shippingNote": "Free US shipping"
@@ -373,7 +373,7 @@
       "qty": 1,
       "title": "1 CremaVolt",
       "subtitle": "For your desk, car or bag",
-      "price": 84.99,
+      "price": 59.99,
       "priceIsPlaceholder": false,
       "badge": "",
       "recommended": false,
@@ -384,7 +384,7 @@
       "qty": 2,
       "title": "2 CremaVolts",
       "subtitle": "One for you, one to gift",
-      "price": 149.99,
+      "price": 99.99,
       "priceIsPlaceholder": true,
       "badge": "",
       "recommended": true,
@@ -554,7 +554,7 @@
   "finalCta": {
     "heading": "Unplug your espresso.",
     "sub": "Real espresso, wherever your day takes you.",
-    "cta": "Get yours — $84.99"
+    "cta": "Get yours — $59.99"
   },
   "stickyBar": {
     "label": "CremaVolt Portable Espresso",

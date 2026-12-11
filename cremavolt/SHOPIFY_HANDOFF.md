@@ -1,0 +1,45 @@
+# Handoff: build CremaVolt as a Shopify theme
+
+These are the decisions so far. A new session should read this file first.
+
+- **Store:** `rsgmux-40.myshopify.com`, newly created and empty. The Shopify connector is authorized on claude.ai.
+- **Market:** United States, prices in **USD**.
+- **Prices:**
+  - 1 CremaVolt **$59.99**;
+  - 2-pack **$99.99**, which saves $19.99 against two singles (bundle price still to be confirmed by the owner).
+- **Product:** "CremaVolt Portable Espresso". Variants: `1-pack` and `2-pack`. Free US shipping, 30-day returns (conditions still to be confirmed).
+- **Design and copy source:** this React site.
+  - Copy: `src/data/product.json`.
+  - Components: `src/components/*.jsx`.
+  - Colours:
+    - cream `#FBF6EF` / `#F3EADF`;
+    - text `#2B1E16`;
+    - orange CTA `#C2410C`;
+    - green savings `#15803D`;
+    - espresso stage `#1C1210`.
+  - Fonts: Fraunces (headings) and Inter (body).
+- **Goal:** rebuild the page as Online Store 2.0 sections the owner can edit in the theme editor, on an **unpublished** copy of the theme. Publish only after the owner says yes.
+  - Product page:
+    - gallery with the "stage" visual (orange sun, rotating stamp);
+    - buy box: bullets, 1/2-pack picker with the saving, Buy now + dynamic checkout buttons (Shop Pay / Apple Pay), delivery, returns, payment;
+    - accordions: in the box, specs, shipping and returns.
+  - Then:
+    - trust bar;
+    - benefits;
+    - savings calculator;
+    - how it works;
+    - comparison (coffee shop / instant / manual);
+    - use cases;
+    - 30-day risk-free;
+    - good to know (honest limits);
+    - FAQ;
+    - final CTA.
+  - Home page = the product page.
+- **Rules:**
+  - no fake urgency, countdowns or scarcity;
+  - no invented reviews or certifications;
+  - no supplier brand;
+  - keep the Nespresso non-affiliation note;
+  - specs marked `confirm: true` are supplier figures to verify.
+- **Checkout settings:** see `CHECKOUT.md`.
+- **Ad copy:** see `GOOGLE_ADS.md`. End cards: `marketing/`.

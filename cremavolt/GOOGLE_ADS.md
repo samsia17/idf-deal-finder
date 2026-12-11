@@ -21,8 +21,8 @@ The site stays as the landing page (fast, prerendered). Shopify is used **only f
 ## 2. Shopify setup (about 1 hour)
 
 1. **Store:** Basic plan. Create the product *CremaVolt Portable Espresso* with **2 variants**:
-   - `Single`: $84.99
-   - `2-pack`: bundle price (e.g. $149.99). The site sends 1 × this variant for the 2-pack offer.
+   - `Single`: $59.99
+   - `2-pack`: bundle price (e.g. $99.99). The site sends 1 × this variant for the 2-pack offer.
    - (Optional add-on: a separate product.)
 2. **Domain:** connect `shop.cremavolt.com` as the store's primary domain (CNAME `shop` → `shops.myshopify.com`). The root `cremavolt.com` points to Vercel/Netlify (the site).
    → Same root domain = the Google click cookie (`_gcl_aw`) is shared between the site and the checkout, so attribution holds without extra setup.
@@ -109,7 +109,7 @@ Common to all ad groups:
 10. Ships From a US Warehouse ⚑
 11. 30-Day Returns ⚑
 12. CremaVolt Portable Espresso
-13. $84.99 With Free Shipping
+13. $59.99 With Free Shipping
 14. One Button. Real Espresso.
 15. Rechargeable Espresso Maker
 
@@ -141,7 +141,7 @@ Pin "Cordless Espresso Maker" (or the ad group's keyword headline) to position 1
 - **Sitelinks** (real pages, not #anchors): For the Car → `/car` · For Camping → `/camping` · For Travel → `/travel` · For the Office → `/desk` · Shipping → `/shipping` · Returns → `/returns`
 - **Callouts** (≤ 25 characters): Free US Shipping · Ships From the US · Grounds or Capsules · USB & Car Charging · One-Button Brewing · Secure Checkout · 30-Day Returns · Self-Heating
 - **Structured snippet**: header *Types*: Ground Coffee, NS Capsules, DG Capsules
-- **Price**: CremaVolt (1): $84.99 · CremaVolt 2-Pack: bundle price
+- **Price**: CremaVolt (1): $59.99 · CremaVolt 2-Pack: bundle price
 - **Images**: add your real product and lifestyle photos (square 1:1 and landscape 1.91:1) once you have them.
 
 ### Rules to follow in ads
@@ -162,7 +162,7 @@ Once purchases are coming in from Search (about 15–30 conversions):
 
 - [ ] `npm run check:launch` → 0 items
 - [ ] Real policies (`/shipping`, `/returns`, `/privacy-policy`, `/terms-of-service`) and real contact details (`/contact`, footer)
-- [ ] Same price on the ad, the page and the Shopify checkout ($84.99 / bundle)
+- [ ] Same price on the ad, the page and the Shopify checkout ($59.99 / bundle)
 - [ ] Shopify checkout tested with a real order (then refunded)
 - [ ] Purchase conversion seen in Google Ads (status "Recording conversions")
 - [ ] Auto-tagging on, final URL suffix set
