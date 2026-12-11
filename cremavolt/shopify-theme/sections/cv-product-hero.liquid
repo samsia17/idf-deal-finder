@@ -1,5 +1,5 @@
 {{ 'cremavolt.css' | asset_url | stylesheet_tag }}
-{{ settings.type_heading_font | font_modify: 'style', 'italic' | font_face: font_display: 'swap' }}
+<style>{{ settings.type_heading_font | font_modify: 'style', 'italic' | font_face: font_display: 'swap' }}</style>
 {%- liquid
   assign p = product
   if p == blank
