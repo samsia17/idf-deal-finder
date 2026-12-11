@@ -8,7 +8,7 @@ import ProductRender from "./ProductRender";
  * Hides whenever the footer is on screen (never covers it) or the cart is open.
  */
 export default function StickyBar({ footerRef }) {
-  const { add, open } = useCart();
+  const { buyNow, open } = useCart();
   const [pastHero, setPastHero] = useState(false);
   const [footerVisible, setFooterVisible] = useState(false);
 
@@ -47,7 +47,7 @@ export default function StickyBar({ footerRef }) {
               {money(data.pricing.price)} <span className="text-muted">·</span> <span className="font-semibold text-deal">{data.pricing.shippingNote}</span>
             </p>
           </div>
-          <button type="button" onClick={() => add("single", 1)} className="btn btn-primary btn-sm shrink-0 !min-h-[44px] md:!min-h-[48px] md:!px-7">
+          <button type="button" onClick={() => buyNow("single", 1)} className="btn btn-primary btn-sm shrink-0 !min-h-[44px] md:!min-h-[48px] md:!px-7">
             {data.stickyBar.cta}
           </button>
         </div>

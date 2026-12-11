@@ -21,6 +21,7 @@ import Footer from "./components/Footer";
 import StickyBar from "./components/StickyBar";
 import CartDrawer from "./components/CartDrawer";
 import PolicyPage from "./components/PolicyPage";
+import ExpressPage from "./components/ExpressPage";
 
 export default function App({ path = "/" }) {
   const footerRef = useRef(null);
@@ -32,6 +33,16 @@ export default function App({ path = "/" }) {
     const single = data.offers[0];
     track("view_item", { value: single.price, items: [gaItem(single, 1)] });
   }, [isPolicy]);
+
+  if (route.express) {
+    return (
+      <CartProvider>
+        <ExpressPage footerRef={footerRef} />
+        <Footer ref={footerRef} />
+        <CartDrawer />
+      </CartProvider>
+    );
+  }
 
   return (
     <CartProvider>

@@ -5,6 +5,10 @@
   "trailingSlash": false,
   "rewrites": [
     {
+      "source": "/go",
+      "destination": "/go/index.html"
+    },
+    {
       "source": "/desk",
       "destination": "/desk/index.html"
     },

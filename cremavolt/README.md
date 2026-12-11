@@ -113,6 +113,10 @@ cremavolt/
 
 ## Design and accessibility notes
 
+- **Video-ad traffic → `/go`.** The express page is one screen: visual, price, pack, **Buy now**, every key fact in one list, 4 FAQs, and a sticky buy bar.
+  - **Buy now** (on `/go`, in the home hero and in the sticky bar) skips the cart and opens the Shopify checkout directly, keeping the UTM and click IDs.
+  - **"or add to cart"** keeps the cart and its 2-pack upsell available.
+  - Shopify settings for a short, one-page checkout with Apple Pay / Google Pay / Shop Pay are in [`CHECKOUT.md`](CHECKOUT.md).
 - **v3: conversion-first layout.** The page is built like an e-commerce product page; it's about 40% shorter than v2.
   - **Hero = buy box.** The iconic visual sits in a gallery with photo slots (`hero.gallery`). Next to it: benefit bullets, the pack picker with the computed saving, the CTA, delivery, returns and payment info, and accordions for box contents, specs and shipping.
   - **Sections:** trust bar, "Why it's worth it", savings calculator (`savings`), how it works, comparison against coffee shop, instant coffee and manual makers, use cases, 30-day risk-free, good to know, FAQ (first 6 questions, then "show all"), final CTA.

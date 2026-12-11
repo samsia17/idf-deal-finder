@@ -75,6 +75,23 @@ export function CartProvider({ children }) {
     setOpen(true);
   }, []);
 
+  /**
+   * BUY NOW: skips the cart and sends this one offer straight to the Shopify checkout
+   * (cart permalink). Until checkout is connected it falls back to the cart drawer.
+   */
+  const buyNow = useCallback((id, qty = 1) => {
+    const offer = offerById(id);
+    if (!offer) return;
+    const url = checkoutUrlFor([{ id, qty }]);
+    if (!url) return add(id, qty);
+    const items = [gaItem(offer, qty)];
+    const value = +(offer.price * qty).toFixed(2);
+    track("add_to_cart", { value, items });
+    track("begin_checkout", { value, items }, () => {
+      window.location.href = url;
+    });
+  }, [add]);
+
   const setQty = useCallback((id, qty) => {
     setLines((prev) => (qty <= 0 ? prev.filter((l) => l.id !== id) : prev.map((l) => (l.id === id ? { ...l, qty: Math.min(qty, 10) } : l))));
   }, []);
@@ -84,8 +101,8 @@ export function CartProvider({ children }) {
   const value = useMemo(() => {
     const subtotal = lines.reduce((s, l) => s + offerById(l.id).price * l.qty, 0);
     const count = lines.reduce((s, l) => s + offerById(l.id).qty * l.qty, 0);
-    return { lines, add, setQty, remove, open, setOpen, subtotal, count };
-  }, [lines, add, setQty, remove, open]);
+    return { lines, add, buyNow, setQty, remove, open, setOpen, subtotal, count };
+  }, [lines, add, buyNow, setQty, remove, open]);
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
 }

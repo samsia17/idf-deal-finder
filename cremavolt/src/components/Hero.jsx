@@ -78,7 +78,7 @@ function Stage({ title }) {
 }
 
 /* ---------- Gallery: stage (or real hero media) + photo slots ---------- */
-function Gallery() {
+export function Gallery() {
   const m = h.media;
   const reduced = usePrefersReducedMotion();
   const [i, setI] = useState(0);
@@ -141,7 +141,7 @@ function Gallery() {
 }
 
 /* ---------- Buy box ---------- */
-function OfferPicker({ selected, setSelected }) {
+export function OfferPicker({ selected, setSelected, name = "hero-offer" }) {
   return (
     <fieldset className="mt-6">
       <legend className="mb-2.5 text-[14px] font-semibold text-fg">{b.legend}</legend>
@@ -154,7 +154,7 @@ function OfferPicker({ selected, setSelected }) {
               key={o.id}
               className={`relative flex cursor-pointer items-center gap-3.5 rounded-2xl border-2 bg-white px-4 py-3.5 transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-copper ${on ? "border-copper shadow-card" : "border-fg/10 hover:border-fg/25"}`}
             >
-              <input type="radio" name="hero-offer" value={o.id} checked={on} onChange={() => setSelected(o.id)} className="sr-only" />
+              <input type="radio" name={name} value={o.id} checked={on} onChange={() => setSelected(o.id)} className="sr-only" />
               <span aria-hidden="true" className={`grid h-5 w-5 shrink-0 place-items-center rounded-full border-2 ${on ? "border-copper" : "border-fg/30"}`}>
                 <span className={`h-2.5 w-2.5 rounded-full bg-copper transition-transform ${on ? "scale-100" : "scale-0"}`} />
               </span>
@@ -216,7 +216,7 @@ function Details() {
 
 export default function Hero({ variant }) {
   const copy = { ...h, ...(variant || {}) };
-  const { add } = useCart();
+  const { add, buyNow } = useCart();
   const initial = (data.offers.find((o) => o.recommended) || data.offers[0]).id;
   const [selected, setSelected] = useState(initial);
   const offer = data.offers.find((o) => o.id === selected);
@@ -260,9 +260,12 @@ export default function Hero({ variant }) {
 
           <OfferPicker selected={selected} setSelected={setSelected} />
 
-          <button type="button" className="btn btn-buy mt-4" onClick={() => add(offer.id, 1)}>
-            <Icon name="cart" size={20} strokeWidth={2} />
-            {b.cta} — {money(offer.price)}
+          <button type="button" className="btn btn-buy mt-4" onClick={() => buyNow(offer.id, 1)}>
+            <Icon name="lock" size={19} strokeWidth={2} />
+            {b.buyNow} — {money(offer.price)}
+          </button>
+          <button type="button" onClick={() => add(offer.id, 1)} className="mx-auto mt-2 block py-1.5 text-[14px] font-medium text-fg2 underline decoration-fg/30 underline-offset-4 hover:text-fg">
+            {b.addToCart}
           </button>
 
           <p className="mt-3 flex items-start justify-center gap-2 text-center text-[13.5px] text-fg2">

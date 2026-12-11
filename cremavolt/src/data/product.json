@@ -402,7 +402,9 @@
       "30-day returns [PLACEHOLDER]",
       "Secure checkout"
     ],
-    "gift": "Gifting it? Perfect for coffee lovers who travel, commute or camp."
+    "gift": "Gifting it? Perfect for coffee lovers who travel, commute or camp.",
+    "buyNow": "Buy now",
+    "addToCart": "or add to cart"
   },
   "addOn": {
     "enabled": false,
@@ -556,7 +558,7 @@
   },
   "stickyBar": {
     "label": "CremaVolt Portable Espresso",
-    "cta": "Add to cart"
+    "cta": "Buy now"
   },
   "cart": {
     "title": "Your cart",
@@ -957,5 +959,64 @@
     "yearLabel": "You could keep up to",
     "yearSuffix": "a year",
     "note": "An estimate based on your numbers, minus about $0.60 of your own coffee per shot [ADJUST]. Your savings depend on what you buy instead."
+  },
+  "express": {
+    "_note": "Short, checkout-first page for video-ad traffic at /go. Point TikTok / Instagram / YouTube ads here.",
+    "metaTitle": "CremaVolt Portable Espresso Maker | Order",
+    "eyebrow": "As seen in our video",
+    "headline": {
+      "before": "Real ",
+      "accent": "espresso",
+      "after": ", anywhere."
+    },
+    "subhead": "Cordless espresso maker that heats its own water. One button, real crema.",
+    "defaultOffer": "single",
+    "cta": "Buy now",
+    "secondaryCta": "or add to cart",
+    "secureNote": "You'll pay on our secure Shopify checkout. Shop Pay, Apple Pay, Google Pay and PayPal accepted.",
+    "infoHeading": "Everything you need to know",
+    "info": [
+      {
+        "icon": "truck",
+        "label": "Shipping",
+        "value": "Free to the US · [DELIVERY ESTIMATE — e.g. 5–8 business days]"
+      },
+      {
+        "icon": "return",
+        "label": "Returns",
+        "value": "30 days [PLACEHOLDER — confirm conditions]"
+      },
+      {
+        "icon": "bag",
+        "label": "In the box",
+        "fromSpec": "In the box"
+      },
+      {
+        "icon": "capsule",
+        "label": "Works with",
+        "value": "Ground coffee · NS capsules · DG capsules (coffee not included)"
+      },
+      {
+        "icon": "battery",
+        "label": "Battery",
+        "value": "About 4 hot shots per charge · USB or car charging [CONFIRM]"
+      },
+      {
+        "icon": "cup",
+        "label": "Makes",
+        "value": "One espresso shot (about 60 ml) [CONFIRM], not a large mug"
+      },
+      {
+        "icon": "lock",
+        "label": "Payment",
+        "value": "Secure checkout by Shopify"
+      },
+      {
+        "icon": "heart",
+        "label": "Questions",
+        "value": "[CONTACT EMAIL PLACEHOLDER]"
+      }
+    ],
+    "faqCount": 4
   }
 }
