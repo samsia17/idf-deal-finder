@@ -1,0 +1,28 @@
+{{ 'cremavolt.css' | asset_url | stylesheet_tag }}
+<div class="cv">
+  <section class="cv--dark cv-trust" aria-label="{{ section.settings.label | escape }}">
+    <div class="cv-wrap">
+      <ul>
+        {%- for block in section.blocks -%}
+          <li {{ block.shopify_attributes }}>
+            <span class="cv-trust__icon">{% render 'cv-icon', name: block.settings.icon, size: 22 %}</span>
+            <span><b>{{ block.settings.title | escape }}</b><span class="cv-trust__body">{{ block.settings.body | escape }}</span></span>
+          </li>
+        {%- endfor -%}
+      </ul>
+    </div>
+  </section>
+</div>
+{% schema %}
+{
+  "name": "CremaVolt – Trust bar",
+  "settings": [{ "type": "text", "id": "label", "label": "Label (screen readers)", "default": "Why shop with us" }],
+  "blocks": [{ "type": "item", "name": "Item", "settings": [
+    { "type": "select", "id": "icon", "label": "Icon", "options": [{"value":"truck","label":"Truck"},{"value":"return","label":"Return"},{"value":"lock","label":"Lock"},{"value":"heart","label":"Heart"},{"value":"heat","label":"Flame"},{"value":"gauge","label":"Gauge"},{"value":"battery","label":"Battery"},{"value":"capsule","label":"Capsule"},{"value":"grounds","label":"Coffee bean"},{"value":"car","label":"Car"},{"value":"shield","label":"Shield"},{"value":"cup","label":"Cup"},{"value":"clock","label":"Clock"},{"value":"plane","label":"Plane"},{"value":"office","label":"Office"},{"value":"bed","label":"Bed"},{"value":"mountain","label":"Mountain"},{"value":"bag","label":"Bag"},{"value":"power","label":"Power"}], "default": "truck" },
+    { "type": "text", "id": "title", "label": "Title", "default": "Free US shipping" },
+    { "type": "text", "id": "body", "label": "Text", "default": "On every order" }
+  ]}],
+  "max_blocks": 4,
+  "presets": [{ "name": "CremaVolt – Trust bar" }]
+}
+{% endschema %}

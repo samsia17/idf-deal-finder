@@ -1,0 +1,373 @@
+{{ 'cremavolt.css' | asset_url | stylesheet_tag }}
+{{ settings.type_heading_font | font_modify: 'style', 'italic' | font_face: font_display: 'swap' }}
+{%- liquid
+  assign p = product
+  if p == blank
+    assign p = section.settings.product
+  endif
+  assign form_id = 'cv-buy-form-' | append: section.id
+  assign show_verify = section.settings.show_verify
+
+  assign single_price = nil
+  assign default_variant = nil
+  assign first_variant = nil
+  for block in section.blocks
+    if block.type == 'offer'
+      for v in p.variants
+        if v.title == block.settings.variant_name
+          if first_variant == nil
+            assign first_variant = v
+          endif
+          if block.settings.qty == 1 and single_price == nil
+            assign single_price = v.price
+          endif
+          if block.settings.selected and default_variant == nil
+            assign default_variant = v
+          endif
+        endif
+      endfor
+    endif
+  endfor
+  if first_variant == nil
+    assign first_variant = p.selected_or_first_available_variant
+  endif
+  if default_variant == nil
+    assign default_variant = first_variant
+  endif
+  if single_price == nil
+    assign single_price = first_variant.price
+  endif
+-%}
+
+<div class="cv" id="cv-hero-{{ section.id }}" data-cv-hero>
+  <section class="cv-hero" aria-labelledby="cv-title-{{ section.id }}">
+    <div class="cv-wrap cv-hero__grid">
+
+      {%- comment -%} Gallery {%- endcomment -%}
+      <div class="cv-hero__media">
+        <div class="cv-hero__media-inner" data-cv-gallery>
+          <div class="cv-gallery__main">
+            <div class="cv-slide" data-slide="0">
+              {%- if section.settings.hero_video != blank -%}
+                {{ section.settings.hero_video | video_tag: autoplay: true, loop: true, muted: true, playsinline: true, controls: false, image_size: '1200x', class: 'cv-hero-video', alt: section.settings.hero_alt }}
+              {%- elsif section.settings.hero_image != blank -%}
+                {{ section.settings.hero_image | image_url: width: 1400 | image_tag: loading: 'eager', fetchpriority: 'high', sizes: '(min-width: 990px) 600px, 100vw', widths: '600, 900, 1200, 1400', alt: section.settings.hero_alt }}
+              {%- else -%}
+                <div class="cv-stage">
+                  <div class="cv-stage__sun" aria-hidden="true"></div>
+                  <p class="cv-stage__word" aria-hidden="true">{{ section.settings.stage_word | escape }}</p>
+                  <svg class="cv-bean" style="width:7%;left:9%;top:14%;--r:-25deg" viewBox="0 0 40 52" aria-hidden="true"><ellipse cx="20" cy="26" rx="17" ry="23" fill="#4A2C1E"/><path d="M20 4c-7 9 7 15 0 22s7 15 0 22" stroke="#24140D" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+                  <svg class="cv-bean" style="width:5%;right:12%;top:30%;--r:30deg;animation-delay:-3s" viewBox="0 0 40 52" aria-hidden="true"><ellipse cx="20" cy="26" rx="17" ry="23" fill="#4A2C1E"/><path d="M20 4c-7 9 7 15 0 22s7 15 0 22" stroke="#24140D" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+                  <svg class="cv-bean" style="width:6%;right:7%;bottom:26%;--r:70deg;animation-delay:-5s" viewBox="0 0 40 52" aria-hidden="true"><ellipse cx="20" cy="26" rx="17" ry="23" fill="#4A2C1E"/><path d="M20 4c-7 9 7 15 0 22s7 15 0 22" stroke="#24140D" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+                  <svg class="cv-bean" style="width:4.5%;left:14%;bottom:30%;--r:10deg;animation-delay:-1.5s" viewBox="0 0 40 52" aria-hidden="true"><ellipse cx="20" cy="26" rx="17" ry="23" fill="#4A2C1E"/><path d="M20 4c-7 9 7 15 0 22s7 15 0 22" stroke="#24140D" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+                  <div class="cv-stage__product">
+                    {% render 'cv-product-render', uid: 'cvhero', title: section.settings.hero_alt %}
+                  </div>
+                  {%- if section.settings.stamp != blank -%}
+                    <div class="cv-stamp" aria-hidden="true">
+                      <svg class="cv-stamp__ring" viewBox="0 0 120 120">
+                        <defs><path id="cv-stamp-{{ section.id }}" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1 -92 0"/></defs>
+                        <circle cx="60" cy="60" r="58" fill="#FBF6EF"/>
+                        <text fill="#1C1210" font-size="9.6" font-weight="700" letter-spacing="1.1" font-family="Inter, Arial, sans-serif"><textPath href="#cv-stamp-{{ section.id }}">{{ section.settings.stamp | escape }}</textPath></text>
+                      </svg>
+                      <span class="cv-stamp__icon">{% render 'cv-icon', name: 'heat', size: 26, stroke: 1.8 %}</span>
+                    </div>
+                  {%- endif -%}
+                </div>
+              {%- endif -%}
+            </div>
+            {%- assign slide_index = 0 -%}
+            {%- for block in section.blocks -%}
+              {%- if block.type == 'gallery_image' -%}
+                {%- assign slide_index = slide_index | plus: 1 -%}
+                <div class="cv-slide" data-slide="{{ slide_index }}" hidden {{ block.shopify_attributes }}>
+                  {%- if block.settings.image != blank -%}
+                    {{ block.settings.image | image_url: width: 1400 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 600px, 100vw', widths: '600, 900, 1200, 1400' }}
+                  {%- else -%}
+                    {% render 'cv-placeholder', label: block.settings.placeholder_label %}
+                  {%- endif -%}
+                </div>
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+          {%- if slide_index > 0 -%}
+            <div class="cv-thumbs" role="group" aria-label="{{ section.settings.gallery_label | escape }}">
+              <button type="button" class="cv-thumb" data-thumb="0" aria-pressed="true" aria-label="{{ section.settings.gallery_show_label | escape }} 1: {{ p.title | default: 'CremaVolt' | escape }}">
+                {%- if section.settings.hero_image != blank -%}
+                  {{ section.settings.hero_image | image_url: width: 120 | image_tag: alt: '' }}
+                {%- else -%}
+                  <span class="cv-thumb__stage">{% render 'cv-product-render', uid: 'cvthumb', glass: false, steam: false %}</span>
+                {%- endif -%}
+              </button>
+              {%- assign t_index = 0 -%}
+              {%- for block in section.blocks -%}
+                {%- if block.type == 'gallery_image' -%}
+                  {%- assign t_index = t_index | plus: 1 -%}
+                  <button type="button" class="cv-thumb" data-thumb="{{ t_index }}" aria-pressed="false" aria-label="{{ section.settings.gallery_show_label | escape }} {{ t_index | plus: 1 }}: {{ block.settings.label | escape }}">
+                    {%- if block.settings.image != blank -%}
+                      {{ block.settings.image | image_url: width: 120 | image_tag: alt: '' }}
+                    {%- else -%}
+                      <span class="cv-thumb__label">{{ block.settings.label | escape }}</span>
+                    {%- endif -%}
+                  </button>
+                {%- endif -%}
+              {%- endfor -%}
+            </div>
+          {%- endif -%}
+        </div>
+      </div>
+
+      {%- comment -%} Buy box {%- endcomment -%}
+      <div class="cv-buy" id="buy">
+        {%- if section.settings.eyebrow != blank -%}<p class="cv-eyebrow">{{ section.settings.eyebrow | escape }}</p>{%- endif -%}
+        <h1 class="cv-h1" id="cv-title-{{ section.id }}">{{ section.settings.heading_before | escape }}<em>{{ section.settings.heading_accent | escape }}</em>{{ section.settings.heading_after | escape }}</h1>
+        {%- if section.settings.subhead != blank -%}<p class="cv-buy__sub">{{ section.settings.subhead | escape }}</p>{%- endif -%}
+
+        <div class="cv-price-row">
+          <span class="cv-price">{{ single_price | money }}</span>
+          {%- if section.settings.ship_badge != blank -%}
+            <span class="cv-badge-ship">{% render 'cv-icon', name: 'truck', size: 15, stroke: 2 %}{{ section.settings.ship_badge | escape }}</span>
+          {%- endif -%}
+        </div>
+
+        <ul class="cv-bullets">
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'bullet' -%}
+              <li {{ block.shopify_attributes }}><span class="cv-tick">{% render 'cv-icon', name: 'check', size: 12, stroke: 3 %}</span><span>{{ block.settings.text | escape }}{% if show_verify and block.settings.verify %}<span class="cv-verify">{{ section.settings.verify_label | escape }}</span>{% endif %}</span></li>
+            {%- endif -%}
+          {%- endfor -%}
+        </ul>
+
+        {%- if p != blank -%}
+          {%- form 'product', p, id: form_id, class: 'cv-form', novalidate: 'novalidate' -%}
+            <input type="hidden" name="id" value="{{ default_variant.id }}" data-cv-variant>
+            <input type="hidden" name="quantity" value="1">
+            <fieldset class="cv-offers">
+              <legend>{{ section.settings.offers_legend | escape }}</legend>
+              <div class="cv-offers__list">
+                {%- for block in section.blocks -%}
+                  {%- if block.type == 'offer' -%}
+                    {%- for v in p.variants -%}
+                      {%- if v.title == block.settings.variant_name -%}
+                        {%- liquid
+                          assign full = single_price | times: block.settings.qty
+                          assign save = full | minus: v.price
+                          assign each = v.price | divided_by: block.settings.qty
+                        -%}
+                        <label class="cv-offer" {{ block.shopify_attributes }}>
+                          <input type="radio" name="cv-offer-{{ section.id }}" value="{{ v.id }}" data-price="{{ v.price | money | escape }}" {% if v.id == default_variant.id %}checked{% endif %} {% unless v.available %}disabled{% endunless %}>
+                          <span class="cv-radio" aria-hidden="true"></span>
+                          <span class="cv-offer__main">
+                            <span class="cv-offer__title">{{ block.settings.title | escape }}{% if save > 0 %}<span class="cv-save">{{ section.settings.save_label | escape }} {{ save | money }}</span>{% endif %}</span>
+                            {%- if block.settings.subtitle != blank -%}<span class="cv-offer__subtitle">{{ block.settings.subtitle | escape }}</span>{%- endif -%}
+                          </span>
+                          <span class="cv-offer__price">
+                            <strong>{{ v.price | money }}</strong>
+                            {%- if block.settings.qty > 1 -%}
+                              <span>{{ each | money }} {{ section.settings.each_label | escape }}</span>
+                              {%- if save > 0 -%}<s><span class="cv-sr">{{ section.settings.instead_of_label | escape }} </span>{{ full | money }}</s>{%- endif -%}
+                            {%- endif -%}
+                          </span>
+                          {%- if block.settings.best_value and section.settings.best_label != blank -%}<span class="cv-best">{{ section.settings.best_label | escape }}</span>{%- endif -%}
+                        </label>
+                      {%- endif -%}
+                    {%- endfor -%}
+                  {%- endif -%}
+                {%- endfor -%}
+              </div>
+            </fieldset>
+
+            <div class="cv-buy__actions" data-cv-actions>
+              <button type="submit" name="return_to" value="/checkout" class="cv-btn cv-btn--primary cv-btn--buy" {% unless p.available %}disabled{% endunless %}>
+                {% render 'cv-icon', name: 'lock', size: 19, stroke: 2 %}
+                <span>{{ section.settings.buy_label | escape }} — <span data-cv-price>{{ default_variant.price | money }}</span></span>
+              </button>
+              {%- if section.settings.show_dynamic_checkout -%}
+                {{ form | payment_button }}
+              {%- endif -%}
+              {%- if section.settings.add_label != blank -%}
+                <button type="submit" name="return_to" value="/cart" class="cv-link">{{ section.settings.add_label | escape }}</button>
+              {%- endif -%}
+            </div>
+          {%- endform -%}
+        {%- else -%}
+          <p class="cv-gift">Choose the product to sell in this section's settings (Product).</p>
+        {%- endif -%}
+
+        {%- if section.settings.delivery != blank -%}
+          <p class="cv-delivery">{% render 'cv-icon', name: 'truck', size: 16, stroke: 2 %}<span>{{ section.settings.delivery | escape }}</span></p>
+        {%- endif -%}
+        <ul class="cv-perks">
+          {%- if section.settings.perk_1 != blank -%}<li>{% render 'cv-icon', name: 'check', size: 14, stroke: 2.4 %}{{ section.settings.perk_1 | escape }}</li>{%- endif -%}
+          {%- if section.settings.perk_2 != blank -%}<li>{% render 'cv-icon', name: 'check', size: 14, stroke: 2.4 %}{{ section.settings.perk_2 | escape }}</li>{%- endif -%}
+        </ul>
+        {%- if section.settings.show_payment_icons and shop.enabled_payment_types.size > 0 -%}
+          <ul class="cv-pay" aria-label="{{ section.settings.payment_label | escape }}">
+            {%- for type in shop.enabled_payment_types -%}<li>{{ type | payment_type_svg_tag }}</li>{%- endfor -%}
+          </ul>
+        {%- endif -%}
+        {%- if section.settings.gift != blank -%}
+          <p class="cv-gift">{% render 'cv-icon', name: 'heart', size: 18, stroke: 1.8 %}<span>{{ section.settings.gift | escape }}</span></p>
+        {%- endif -%}
+
+        <div class="cv-acc">
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'detail' -%}
+              <details {% if block.settings.open %}open{% endif %} {{ block.shopify_attributes }}>
+                <summary>{{ block.settings.title | escape }}{% render 'cv-icon', name: 'plus', size: 16, stroke: 2 %}</summary>
+                <div class="cv-acc__body">
+                  {{ block.settings.content }}
+                  {%- if block.settings.show_specs -%}
+                    <dl class="cv-specs">
+                      {%- for s in section.blocks -%}
+                        {%- if s.type == 'spec' -%}
+                          <dt {{ s.shopify_attributes }}>{{ s.settings.label | escape }}</dt>
+                          <dd>{{ s.settings.value | escape }}{% if show_verify and s.settings.verify %}<span class="cv-verify">{{ section.settings.verify_label | escape }}</span>{% endif %}</dd>
+                        {%- endif -%}
+                      {%- endfor -%}
+                    </dl>
+                    {%- if section.settings.specs_note != blank -%}<p class="cv-specs__note">{{ section.settings.specs_note | escape }}</p>{%- endif -%}
+                  {%- endif -%}
+                </div>
+              </details>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {%- if section.settings.show_sticky and p != blank -%}
+    <div class="cv-sticky" data-cv-sticky data-past="false" data-hidden="false">
+      <div class="cv-wrap cv-sticky__inner">
+        <span class="cv-sticky__thumb" aria-hidden="true">{% render 'cv-product-render', uid: 'cvsticky', glass: false, steam: false %}</span>
+        <div class="cv-sticky__text">
+          <p class="cv-sticky__name">{{ p.title | escape }}</p>
+          <p class="cv-sticky__meta"><span data-cv-price>{{ default_variant.price | money }}</span> · <b>{{ section.settings.ship_badge | escape }}</b></p>
+        </div>
+        <button type="submit" form="{{ form_id }}" name="return_to" value="/checkout" class="cv-btn cv-btn--primary">{{ section.settings.sticky_label | escape }}</button>
+      </div>
+    </div>
+  {%- endif -%}
+</div>
+
+<script>
+  (function () {
+    var root = document.getElementById('cv-hero-{{ section.id }}');
+    if (!root) return;
+    // Gallery thumbnails
+    var slides = root.querySelectorAll('.cv-slide');
+    root.querySelectorAll('[data-thumb]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var i = btn.getAttribute('data-thumb');
+        slides.forEach(function (s) { s.hidden = s.getAttribute('data-slide') !== i; });
+        root.querySelectorAll('[data-thumb]').forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+      });
+    });
+    // Pack picker -> variant + price
+    var hidden = root.querySelector('[data-cv-variant]');
+    root.querySelectorAll('input[name="cv-offer-{{ section.id }}"]').forEach(function (r) {
+      r.addEventListener('change', function () {
+        if (!r.checked) return;
+        hidden.value = r.value;
+        root.querySelectorAll('[data-cv-price]').forEach(function (el) { el.textContent = r.getAttribute('data-price'); });
+      });
+    });
+    // Sticky bar: desktop shows once the buy box is passed; hides over the footer
+    var bar = root.querySelector('[data-cv-sticky]');
+    var actions = root.querySelector('[data-cv-actions]');
+    if (bar && 'IntersectionObserver' in window) {
+      if (actions) new IntersectionObserver(function (e) {
+        bar.setAttribute('data-past', (!e[0].isIntersecting && e[0].boundingClientRect.top < 0) ? 'true' : 'false');
+      }).observe(actions);
+      var footer = document.querySelector('footer');
+      if (footer) new IntersectionObserver(function (e) {
+        var hide = e[0].isIntersecting;
+        bar.setAttribute('data-hidden', hide ? 'true' : 'false');
+        if (hide) bar.setAttribute('inert', ''); else bar.removeAttribute('inert');
+      }).observe(footer);
+    }
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "CremaVolt – Product hero",
+  "tag": "div",
+  "class": "cv-section-hero",
+  "settings": [
+    { "type": "product", "id": "product", "label": "Product", "info": "Used on the home page. On the product page, the page's own product is used." },
+    { "type": "header", "content": "Main visual" },
+    { "type": "paragraph", "content": "Leave both empty to show the animated stage (machine, orange sun and rotating stamp). Add your hero photo or video here when ready: 4:5, 1080×1350." },
+    { "type": "image_picker", "id": "hero_image", "label": "Hero photo (replaces the stage)" },
+    { "type": "video", "id": "hero_video", "label": "Hero video (muted loop, replaces the stage)" },
+    { "type": "text", "id": "hero_alt", "label": "Hero description (alt text)", "default": "CremaVolt portable espresso maker, a black cylinder with a copper ring, beside a glass of fresh espresso" },
+    { "type": "text", "id": "stamp", "label": "Rotating stamp text", "default": "SELF-HEATING · CORDLESS · REAL ESPRESSO · " },
+    { "type": "text", "id": "stage_word", "label": "Background word", "default": "espresso" },
+    { "type": "text", "id": "gallery_label", "label": "Gallery label (screen readers)", "default": "Product images" },
+    { "type": "text", "id": "gallery_show_label", "label": "Thumbnail label (screen readers)", "default": "Show image" },
+    { "type": "header", "content": "Text" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Portable espresso maker · Self-heating" },
+    { "type": "text", "id": "heading_before", "label": "Heading – start", "default": "Real " },
+    { "type": "text", "id": "heading_accent", "label": "Heading – orange italic word", "default": "espresso" },
+    { "type": "text", "id": "heading_after", "label": "Heading – end", "default": ", anywhere." },
+    { "type": "textarea", "id": "subhead", "label": "Subheading", "default": "The cordless espresso maker that heats its own water. Press one button and it does the rest: no outlet, no kettle, no coffee-shop line." },
+    { "type": "text", "id": "ship_badge", "label": "Shipping badge", "default": "Free US shipping" },
+    { "type": "header", "content": "Pack picker" },
+    { "type": "text", "id": "offers_legend", "label": "Picker title", "default": "Choose your pack" },
+    { "type": "text", "id": "save_label", "label": "Savings label", "default": "Save" },
+    { "type": "text", "id": "best_label", "label": "Best value label", "default": "Best value" },
+    { "type": "text", "id": "each_label", "label": "Per-unit label", "default": "each" },
+    { "type": "text", "id": "instead_of_label", "label": "Crossed-out price label (screen readers)", "default": "Instead of" },
+    { "type": "header", "content": "Buttons" },
+    { "type": "text", "id": "buy_label", "label": "Buy button", "default": "Buy now" },
+    { "type": "checkbox", "id": "show_dynamic_checkout", "label": "Show express checkout buttons (Shop Pay, Apple Pay…)", "default": true },
+    { "type": "text", "id": "add_label", "label": "Add to cart link", "default": "or add to cart" },
+    { "type": "header", "content": "Reassurance" },
+    { "type": "text", "id": "delivery", "label": "Delivery line", "default": "Free US shipping · [DELIVERY ESTIMATE — e.g. arrives in 5–8 business days]" },
+    { "type": "text", "id": "perk_1", "label": "Perk 1", "default": "30-day returns" },
+    { "type": "text", "id": "perk_2", "label": "Perk 2", "default": "Secure checkout" },
+    { "type": "checkbox", "id": "show_payment_icons", "label": "Show payment icons", "default": true },
+    { "type": "text", "id": "payment_label", "label": "Payment icons label (screen readers)", "default": "Accepted payment methods" },
+    { "type": "text", "id": "gift", "label": "Gift note", "default": "Gifting it? Perfect for coffee lovers who travel, commute or camp." },
+    { "type": "header", "content": "Specifications" },
+    { "type": "checkbox", "id": "show_verify", "label": "Show 'to verify' tags", "info": "Untick once every figure has been checked on your sample.", "default": true },
+    { "type": "text", "id": "verify_label", "label": "'To verify' tag text", "default": "to verify" },
+    { "type": "text", "id": "specs_note", "label": "Specs note", "default": "Specifications are supplier figures pending verification on our own sample." },
+    { "type": "header", "content": "Sticky bar" },
+    { "type": "checkbox", "id": "show_sticky", "label": "Show sticky buy bar", "default": true },
+    { "type": "text", "id": "sticky_label", "label": "Sticky button", "default": "Buy now" }
+  ],
+  "blocks": [
+    { "type": "gallery_image", "name": "Gallery photo", "settings": [
+      { "type": "image_picker", "id": "image", "label": "Photo (1:1, 1600×1600)" },
+      { "type": "text", "id": "label", "label": "Thumbnail label", "default": "Photo" },
+      { "type": "text", "id": "placeholder_label", "label": "Placeholder note (shown until a photo is added)", "default": "[PHOTO · 1:1 · 1600×1600]" }
+    ]},
+    { "type": "bullet", "name": "Checked bullet", "settings": [
+      { "type": "text", "id": "text", "label": "Text", "default": "Heats its own water: no kettle, no outlet" },
+      { "type": "checkbox", "id": "verify", "label": "Figure still to verify", "default": false }
+    ]},
+    { "type": "offer", "name": "Pack option", "settings": [
+      { "type": "text", "id": "variant_name", "label": "Variant name (exactly as in Shopify)", "default": "1-pack" },
+      { "type": "text", "id": "title", "label": "Title", "default": "1 CremaVolt" },
+      { "type": "text", "id": "subtitle", "label": "Subtitle", "default": "For your desk, car or bag" },
+      { "type": "number", "id": "qty", "label": "Machines in this pack", "default": 1 },
+      { "type": "checkbox", "id": "best_value", "label": "Show 'Best value' badge", "default": false },
+      { "type": "checkbox", "id": "selected", "label": "Selected by default", "default": false }
+    ]},
+    { "type": "detail", "name": "Fold-out panel", "settings": [
+      { "type": "text", "id": "title", "label": "Title", "default": "Details" },
+      { "type": "richtext", "id": "content", "label": "Content" },
+      { "type": "checkbox", "id": "show_specs", "label": "Show the specification list here", "default": false },
+      { "type": "checkbox", "id": "open", "label": "Open by default", "default": false }
+    ]},
+    { "type": "spec", "name": "Specification", "settings": [
+      { "type": "text", "id": "label", "label": "Label", "default": "Pressure" },
+      { "type": "text", "id": "value", "label": "Value", "default": "20 bar" },
+      { "type": "checkbox", "id": "verify", "label": "Still to verify on sample", "default": true }
+    ]}
+  ],
+  "presets": [{ "name": "CremaVolt – Product hero" }]
+}
+{% endschema %}

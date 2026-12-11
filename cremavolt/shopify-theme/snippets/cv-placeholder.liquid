@@ -1,0 +1,9 @@
+{%- doc -%}
+  Clearly marked slot for a photo or video the merchant still has to add.
+  @param {string} label - What to put here (shown on the slot)
+  @param {string} [ratio] - CSS aspect-ratio, e.g. "4 / 5"
+{%- enddoc -%}
+<div class="cv-ph" {% if ratio != blank %}style="aspect-ratio: {{ ratio }};"{% endif %}>
+  <span class="cv-ph__icon">{% render 'cv-icon', name: 'play', size: 20 %}</span>
+  <span class="cv-ph__label">{{ label | escape }}</span>
+</div>

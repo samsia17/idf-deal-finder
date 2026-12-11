@@ -1,0 +1,49 @@
+{{ 'cremavolt.css' | asset_url | stylesheet_tag }}
+<div class="cv">
+  <section class="cv-section cv--sand" id="how-it-works" aria-labelledby="cv-how-{{ section.id }}">
+    <div class="cv-wrap">
+      <div class="cv-head">
+        <p class="cv-eyebrow">{{ section.settings.eyebrow | escape }}</p>
+        <h2 class="cv-h2" id="cv-how-{{ section.id }}">{{ section.settings.heading | escape }}</h2>
+      </div>
+      <div class="cv-steps__layout">
+        <ol class="cv-steps">
+          {%- for block in section.blocks -%}
+            <li class="cv-step" {{ block.shopify_attributes }}>
+              <span class="cv-step__num" aria-hidden="true">{{ forloop.index | prepend: '0' }}</span>
+              <div><h3><span class="cv-sr">{{ forloop.index }}. </span>{{ block.settings.title | escape }}</h3><p>{{ block.settings.body | escape }}</p></div>
+            </li>
+          {%- endfor -%}
+        </ol>
+        <figure class="cv-media-card">
+          {%- if section.settings.video != blank -%}
+            {{ section.settings.video | video_tag: autoplay: true, loop: true, muted: true, playsinline: true, controls: false, image_size: '900x', alt: section.settings.media_alt }}
+          {%- elsif section.settings.image != blank -%}
+            {{ section.settings.image | image_url: width: 900 | image_tag: loading: 'lazy', alt: section.settings.media_alt, sizes: '(min-width: 990px) 560px, 100vw', widths: '480, 720, 900' }}
+          {%- else -%}
+            {% render 'cv-placeholder', label: section.settings.placeholder_label %}
+          {%- endif -%}
+        </figure>
+      </div>
+    </div>
+  </section>
+</div>
+{% schema %}
+{
+  "name": "CremaVolt – How it works",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "How it works" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "As easy as one, two, three." },
+    { "type": "video", "id": "video", "label": "Video (4:5)" },
+    { "type": "image_picker", "id": "image", "label": "Or a photo (4:5)" },
+    { "type": "text", "id": "media_alt", "label": "Media description (alt text)", "default": "Filling the water tank, pressing the power button, espresso pouring" },
+    { "type": "text", "id": "placeholder_label", "label": "Placeholder note", "default": "[IMAGE/VIDEO — 3-STEP SEQUENCE · 4:5 · 1080×1350]" }
+  ],
+  "blocks": [{ "type": "step", "name": "Step", "settings": [
+    { "type": "text", "id": "title", "label": "Title", "default": "Fill it" },
+    { "type": "textarea", "id": "body", "label": "Text", "default": "Add water and your coffee — grounds or a capsule." }
+  ]}],
+  "max_blocks": 6,
+  "presets": [{ "name": "CremaVolt – How it works" }]
+}
+{% endschema %}

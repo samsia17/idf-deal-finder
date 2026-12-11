@@ -1,0 +1,56 @@
+{{ 'cremavolt.css' | asset_url | stylesheet_tag }}
+<div class="cv">
+  <section class="cv-section" id="features" aria-labelledby="cv-ben-{{ section.id }}">
+    <div class="cv-wrap">
+      <div class="cv-head">
+        <p class="cv-eyebrow">{{ section.settings.eyebrow | escape }}</p>
+        <h2 class="cv-h2" id="cv-ben-{{ section.id }}">{{ section.settings.heading | escape }}</h2>
+      </div>
+      <div class="cv-benefits__layout">
+        <figure class="cv-media-card">
+          {%- if section.settings.video != blank -%}
+            {{ section.settings.video | video_tag: autoplay: true, loop: true, muted: true, playsinline: true, controls: false, image_size: '900x', alt: section.settings.media_alt }}
+          {%- elsif section.settings.image != blank -%}
+            {{ section.settings.image | image_url: width: 900 | image_tag: loading: 'lazy', alt: section.settings.media_alt, sizes: '(min-width: 990px) 480px, 100vw', widths: '480, 720, 900' }}
+          {%- else -%}
+            {% render 'cv-placeholder', label: section.settings.placeholder_label %}
+          {%- endif -%}
+          {%- if section.settings.caption != blank -%}<figcaption>{{ section.settings.caption | escape }}</figcaption>{%- endif -%}
+        </figure>
+        <ul class="cv-grid cv-grid--2">
+          {%- for block in section.blocks -%}
+            <li class="cv-card" {{ block.shopify_attributes }}>
+              <span class="cv-card__icon">{% render 'cv-icon', name: block.settings.icon, size: 24 %}</span>
+              <h3>{{ block.settings.title | escape }}</h3>
+              <p>{{ block.settings.body | escape }}{% if section.settings.show_verify and block.settings.verify %}<span class="cv-verify">{{ section.settings.verify_label | escape }}</span>{% endif %}</p>
+            </li>
+          {%- endfor -%}
+        </ul>
+      </div>
+    </div>
+  </section>
+</div>
+{% schema %}
+{
+  "name": "CremaVolt – Benefits",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Why it's worth it" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Everything you love about espresso. None of the hassle." },
+    { "type": "header", "content": "Media" },
+    { "type": "video", "id": "video", "label": "Video loop (4:5, 6–10 s)" },
+    { "type": "image_picker", "id": "image", "label": "Or a photo (4:5)" },
+    { "type": "text", "id": "media_alt", "label": "Media description (alt text)", "default": "Close-up of espresso pouring into a glass as crema forms" },
+    { "type": "text", "id": "caption", "label": "Caption", "default": "Crema, on the go." },
+    { "type": "text", "id": "placeholder_label", "label": "Placeholder note", "default": "[VIDEO LOOP — CLOSE-UP ESPRESSO POURING, CREMA FORMING · 6–10 s · 4:5 · 1080×1350]" },
+    { "type": "checkbox", "id": "show_verify", "label": "Show 'to verify' tags", "default": true },
+    { "type": "text", "id": "verify_label", "label": "'To verify' tag text", "default": "to verify" }
+  ],
+  "blocks": [{ "type": "benefit", "name": "Benefit", "settings": [
+    { "type": "select", "id": "icon", "label": "Icon", "options": [{"value":"truck","label":"Truck"},{"value":"return","label":"Return"},{"value":"lock","label":"Lock"},{"value":"heart","label":"Heart"},{"value":"heat","label":"Flame"},{"value":"gauge","label":"Gauge"},{"value":"battery","label":"Battery"},{"value":"capsule","label":"Capsule"},{"value":"grounds","label":"Coffee bean"},{"value":"car","label":"Car"},{"value":"shield","label":"Shield"},{"value":"cup","label":"Cup"},{"value":"clock","label":"Clock"},{"value":"plane","label":"Plane"},{"value":"office","label":"Office"},{"value":"bed","label":"Bed"},{"value":"mountain","label":"Mountain"},{"value":"bag","label":"Bag"},{"value":"power","label":"Power"}], "default": "heat" },
+    { "type": "text", "id": "title", "label": "Title", "default": "Heats its own water" },
+    { "type": "textarea", "id": "body", "label": "Text", "default": "Pour in cold water. CremaVolt warms it up for you." },
+    { "type": "checkbox", "id": "verify", "label": "Figure still to verify", "default": false }
+  ]}],
+  "presets": [{ "name": "CremaVolt – Benefits" }]
+}
+{% endschema %}

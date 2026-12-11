@@ -1,0 +1,83 @@
+{{ 'cremavolt.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign p = product
+  if p == blank
+    assign p = section.settings.product
+  endif
+  assign price_cents = p.price | default: 5999
+-%}
+<div class="cv" id="cv-sav-{{ section.id }}">
+  <section class="cv-section" id="savings" aria-labelledby="cv-sav-t-{{ section.id }}">
+    <div class="cv-wrap">
+      <div class="cv-calc" data-price="{{ price_cents }}" data-home="{{ section.settings.home_cost | times: 100 | round }}" data-money="{{ shop.money_format | strip_html | escape }}">
+        <div class="cv-calc__in">
+          <p class="cv-eyebrow">{{ section.settings.eyebrow | escape }}</p>
+          <h2 class="cv-h2" id="cv-sav-t-{{ section.id }}" style="margin-top:8px">{{ section.settings.heading | escape }}</h2>
+          <div class="cv-calc__fields">
+            <div>
+              <label for="cv-cups-{{ section.id }}">{{ section.settings.cups_label | escape }} <output for="cv-cups-{{ section.id }}" data-out="cups">{{ section.settings.cups_default }}</output></label>
+              <input id="cv-cups-{{ section.id }}" type="range" min="1" max="14" step="1" value="{{ section.settings.cups_default }}" data-in="cups">
+            </div>
+            <div>
+              <label for="cv-each-{{ section.id }}">{{ section.settings.price_label | escape }} <output for="cv-each-{{ section.id }}" data-out="each">${{ section.settings.price_default }}</output></label>
+              <input id="cv-each-{{ section.id }}" type="range" min="2" max="9" step="0.25" value="{{ section.settings.price_default }}" data-in="each">
+            </div>
+          </div>
+        </div>
+        <div class="cv-calc__out" aria-live="polite">
+          <p style="color:rgba(255,255,255,.78)">{{ section.settings.result_label | escape }}</p>
+          <p class="cv-calc__big" data-out="weeks">—</p>
+          <p class="cv-calc__year" data-out="yearline">{{ section.settings.year_label | escape }} <b data-out="year">—</b> {{ section.settings.year_suffix | escape }}</p>
+          <a class="cv-btn cv-btn--primary" href="#buy">{% render 'cv-icon', name: 'cart', size: 18, stroke: 2 %}{{ section.settings.cta | escape }} — {{ price_cents | money }}</a>
+          <p class="cv-calc__note">{{ section.settings.note | escape }}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+<script>
+  (function () {
+    var root = document.getElementById('cv-sav-{{ section.id }}');
+    if (!root) return;
+    var box = root.querySelector('.cv-calc');
+    var price = +box.dataset.price / 100, home = +box.dataset.home / 100;
+    var weekWord = {{ section.settings.week_word | json }}, weeksWord = {{ section.settings.weeks_word | json }};
+    var fmt = function (n, d) { return '$' + n.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d }); };
+    var cups = root.querySelector('[data-in="cups"]'), each = root.querySelector('[data-in="each"]');
+    function update() {
+      var c = +cups.value, e = +each.value;
+      root.querySelector('[data-out="cups"]').textContent = c;
+      root.querySelector('[data-out="each"]').textContent = fmt(e, 2);
+      var perWeek = c * Math.max(e - home, 0);
+      var weeks = perWeek > 0 ? Math.max(1, Math.ceil(price / perWeek)) : null;
+      var perYear = Math.max(perWeek * 52 - price, 0);
+      root.querySelector('[data-out="weeks"]').textContent = weeks ? weeks + ' ' + (weeks > 1 ? weeksWord : weekWord) : '—';
+      root.querySelector('[data-out="year"]').textContent = fmt(Math.round(perYear), 0);
+      root.querySelector('[data-out="yearline"]').hidden = perYear <= 0;
+    }
+    cups.addEventListener('input', update); each.addEventListener('input', update); update();
+  })();
+</script>
+{% schema %}
+{
+  "name": "CremaVolt – Savings",
+  "settings": [
+    { "type": "product", "id": "product", "label": "Product (for the price)" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "It pays for itself" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Do the math on your coffee habit." },
+    { "type": "text", "id": "cups_label", "label": "Slider 1 label", "default": "Coffee-shop drinks per week" },
+    { "type": "range", "id": "cups_default", "label": "Slider 1 start value", "min": 1, "max": 14, "step": 1, "default": 5 },
+    { "type": "text", "id": "price_label", "label": "Slider 2 label", "default": "What you usually pay per drink" },
+    { "type": "range", "id": "price_default", "label": "Slider 2 start value ($)", "min": 2, "max": 9, "step": 0.5, "default": 5.5 },
+    { "type": "range", "id": "home_cost", "label": "Your coffee cost per shot ($)", "min": 0.1, "max": 2, "step": 0.1, "default": 0.6 },
+    { "type": "text", "id": "result_label", "label": "Result label", "default": "CremaVolt pays for itself in about" },
+    { "type": "text", "id": "week_word", "label": "Word: week", "default": "week" },
+    { "type": "text", "id": "weeks_word", "label": "Word: weeks", "default": "weeks" },
+    { "type": "text", "id": "year_label", "label": "Yearly line – start", "default": "You could keep up to" },
+    { "type": "text", "id": "year_suffix", "label": "Yearly line – end", "default": "a year" },
+    { "type": "text", "id": "cta", "label": "Button", "default": "Start saving" },
+    { "type": "textarea", "id": "note", "label": "Small print", "default": "An estimate based on your numbers, minus about $0.60 of your own coffee per shot. Your savings depend on what you buy instead." }
+  ],
+  "presets": [{ "name": "CremaVolt – Savings" }]
+}
+{% endschema %}

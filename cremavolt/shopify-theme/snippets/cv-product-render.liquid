@@ -1,0 +1,67 @@
+{%- doc -%}
+  Vector render of CremaVolt (black cylinder, copper ring) with an optional glass of espresso.
+  Stand-in until real product photography is added.
+  @param {string} uid - Unique id prefix for gradients
+  @param {boolean} [glass] - Show the espresso glass (default true)
+  @param {boolean} [steam] - Show steam (default true)
+  @param {string} [title] - Accessible label; omit to make it decorative
+  @param {string} [class] - Extra CSS class
+{%- enddoc -%}
+{%- liquid
+  assign u = uid | default: 'cvr'
+  assign show_glass = true
+  if glass == false
+    assign show_glass = false
+  endif
+  assign show_steam = true
+  if steam == false
+    assign show_steam = false
+  endif
+-%}
+<svg viewBox="0 0 400 520" class="cv-render {{ class }}" fill="none" {% if title != blank %}role="img" aria-label="{{ title | escape }}"{% else %}aria-hidden="true" focusable="false"{% endif %}>
+  <defs>
+    <linearGradient id="{{ u }}-body" x1="0" x2="1"><stop offset="0" stop-color="#030303"/><stop offset=".14" stop-color="#1b1815"/><stop offset=".3" stop-color="#3a342e"/><stop offset=".42" stop-color="#16130f"/><stop offset=".72" stop-color="#0b0a09"/><stop offset=".9" stop-color="#262019"/><stop offset="1" stop-color="#040404"/></linearGradient>
+    <linearGradient id="{{ u }}-bodyV" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".04"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></linearGradient>
+    <linearGradient id="{{ u }}-matte" x1="0" x2="1"><stop offset="0" stop-color="#060606"/><stop offset=".3" stop-color="#25211d"/><stop offset=".5" stop-color="#14120f"/><stop offset=".88" stop-color="#1d1915"/><stop offset="1" stop-color="#050505"/></linearGradient>
+    <linearGradient id="{{ u }}-copper" x1="0" x2="1"><stop offset="0" stop-color="#3a2212"/><stop offset=".16" stop-color="#7d4b2b"/><stop offset=".32" stop-color="#f0b585"/><stop offset=".44" stop-color="#c98a5b"/><stop offset=".7" stop-color="#7b4a2a"/><stop offset=".9" stop-color="#a86c43"/><stop offset="1" stop-color="#2e1a0d"/></linearGradient>
+    <linearGradient id="{{ u }}-glass" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".22" stop-color="#fff" stop-opacity=".32"/><stop offset=".34" stop-color="#fff" stop-opacity=".05"/><stop offset=".8" stop-color="#fff" stop-opacity=".04"/><stop offset=".93" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity=".08"/></linearGradient>
+    <linearGradient id="{{ u }}-esp" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#3b1f0f"/><stop offset="1" stop-color="#120804"/></linearGradient>
+    <linearGradient id="{{ u }}-crema" x1="0" x2="1"><stop offset="0" stop-color="#8a5530"/><stop offset=".35" stop-color="#e8c49a"/><stop offset=".7" stop-color="#c98a5b"/><stop offset="1" stop-color="#7b4a2a"/></linearGradient>
+    <radialGradient id="{{ u }}-shadow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#000" stop-opacity=".45"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+    <radialGradient id="{{ u }}-led" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#8FD3FF" stop-opacity=".9"/><stop offset="1" stop-color="#8FD3FF" stop-opacity="0"/></radialGradient>
+    <filter id="{{ u }}-blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.4"/></filter>
+  </defs>
+  <ellipse cx="165" cy="482" rx="96" ry="14" fill="url(#{{ u }}-shadow)"/>
+  {%- if show_glass -%}<ellipse cx="284" cy="480" rx="56" ry="8" fill="url(#{{ u }}-shadow)"/>{%- endif -%}
+  <path d="M111 162V474A54 11 0 0 0 219 474V162Z" fill="url(#{{ u }}-body)"/>
+  <path d="M111 162V474A54 11 0 0 0 219 474V162Z" fill="url(#{{ u }}-bodyV)"/>
+  <path d="M111 292V312A54 11 0 0 0 219 312V292A54 11 0 0 1 111 292Z" fill="url(#{{ u }}-copper)"/>
+  <path d="M111 292A54 11 0 0 0 219 292" stroke="#f6d2b0" stroke-opacity=".5" stroke-width=".8"/>
+  <path d="M111 312A54 11 0 0 0 219 312" stroke="#000" stroke-opacity=".5"/>
+  <circle cx="165" cy="372" r="13" fill="#0c0b0a" stroke="#fff" stroke-opacity=".14"/>
+  <circle cx="165" cy="372" r="9" fill="#151310"/>
+  <path d="M165 366.5v5" stroke="#B8ADA2" stroke-width="1.4" stroke-linecap="round"/>
+  <path d="M161.4 368.4a5 5 0 1 0 7.2 0" stroke="#B8ADA2" stroke-width="1.4" stroke-linecap="round"/>
+  <circle cx="165" cy="346" r="7" fill="url(#{{ u }}-led)" class="cv-blink"/>
+  <circle cx="165" cy="346" r="1.8" fill="#8FD3FF" class="cv-blink"/>
+  <rect x="158" y="452" width="14" height="4" rx="2" fill="#000" stroke="#fff" stroke-opacity=".12" stroke-width=".6"/>
+  <path d="M111 114V162A54 11 0 0 0 219 162V114A54 11 0 0 1 111 114Z" fill="url(#{{ u }}-matte)"/>
+  <path d="M111 162A54 11 0 0 0 219 162" stroke="#fff" stroke-opacity=".1"/>
+  <path d="M111 66V114A54 11 0 0 0 219 114V66A54 11 0 0 1 111 66Z" fill="#1a1512" fill-opacity=".55"/>
+  <path d="M111 66V114A54 11 0 0 0 219 114V66A54 11 0 0 1 111 66Z" fill="url(#{{ u }}-glass)"/>
+  <path d="M111 114A54 11 0 0 0 219 114" stroke="#fff" stroke-opacity=".22" stroke-width=".8"/>
+  <ellipse cx="165" cy="66" rx="54" ry="11" fill="#0f0c0a" fill-opacity=".8" stroke="#fff" stroke-opacity=".38"/>
+  <rect x="127" y="74" width="5" height="392" rx="2.5" fill="#fff" fill-opacity=".07"/>
+  <rect x="204" y="172" width="2" height="288" rx="1" fill="#fff" fill-opacity=".05"/>
+  {%- if show_glass -%}
+  <path d="M249.5 404 257.6 466Q258.6 472 265 472H303Q309.4 472 310.4 466L318.5 404Z" fill="url(#{{ u }}-esp)"/>
+  <path d="M249.5 404 251 415H317L318.5 404Z" fill="url(#{{ u }}-crema)" opacity=".95"/>
+  <ellipse cx="284" cy="404" rx="34.5" ry="5" fill="#e8c49a"/>
+  <path d="M244 372 254.6 468Q256 478 266 478H302Q312 478 313.4 468L324 372" stroke="#5E4A3C" stroke-opacity=".45" stroke-width="1.2" fill="#fff" fill-opacity=".3"/>
+  <ellipse cx="284" cy="372" rx="40" ry="6" stroke="#5E4A3C" stroke-opacity=".45"/>
+  <path d="M251 382 259 462" stroke="#fff" stroke-opacity=".85" stroke-width="2.4" stroke-linecap="round"/>
+  {%- if show_steam -%}
+  <g class="cv-steam" filter="url(#{{ u }}-blur)" stroke="#A88B76" stroke-width="3.2" stroke-linecap="round"><path d="M272 360c-8-14 8-22 0-36s6-22 2-34"/><path d="M286 362c7-12-6-22 2-34s-4-20 3-32"/><path d="M298 360c-6-10 6-18 0-28"/></g>
+  {%- endif -%}
+  {%- endif -%}
+</svg>
